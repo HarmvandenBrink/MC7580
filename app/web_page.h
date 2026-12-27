@@ -52,8 +52,7 @@ body.ddopen #cog{margin-left:auto}
 @keyframes ddbin{from{opacity:0}}
 @keyframes ddbout{to{opacity:0}}
 #dd{animation:ddin .24s cubic-bezier(.2,.9,.25,1)}
-@media(min-width:900px){#dd.cv{position:relative}#dd.cv::after,#dd.cv::before{content:'';position:absolute;right:0;bottom:0;width:240px;height:110px;box-sizing:border-box;border-radius:0 0 22px 0;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%),linear-gradient(to left,#000 0,#000 35%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%),linear-gradient(to left,#000 0,#000 35%,transparent 100%);mask-composite:intersect}#dd.cv::after{border:1px solid var(--acc);border-top:0;border-left:0}#dd.cv::before{right:1px;bottom:1px;width:239px;height:109px;border:3px solid #000;border-top:0;border-left:0;border-radius:0 0 21px 0;z-index:1}}
-@media(max-width:899px){#dd.cv::before{content:'';position:absolute;left:11px;right:11px;bottom:calc(9px + env(safe-area-inset-bottom,0px));height:119px;box-sizing:border-box;border:3px solid #000;border-top:0;border-radius:0 0 45px 45px;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%)}#dd.cv::after{content:'';position:absolute;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:190px;box-sizing:border-box;border:1px solid var(--acc);border-top:0;border-radius:0 0 46px 46px;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%),linear-gradient(to top,#000 0,#000 20%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%),linear-gradient(to top,#000 0,#000 20%,transparent 100%);-webkit-mask-size:100% 120px,50px 100%;mask-size:100% 120px,50px 100%;-webkit-mask-position:left bottom,left bottom;mask-position:left bottom,left bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}}
+#dd{scrollbar-width:none}#dd::-webkit-scrollbar{display:none}   /* the list scrolls, but without a bar */
 #ddb{animation:ddbin .2s ease-out}
 #dd.out{animation:ddout .16s ease-in forwards;pointer-events:none}
 #ddb.out{animation:ddbout .16s ease-in forwards;pointer-events:none}
@@ -332,6 +331,7 @@ form#snd #go.fly svg{animation:goa .5s linear}
 .xlk{padding:12px 16px;margin-top:8px}.xlk input{display:block;width:100%;box-sizing:border-box;height:44px;border:0;border-radius:12px;background:rgba(120,120,128,.18);padding:0 12px;font-size:16px;color:var(--fg);margin:0 0 10px}
 .xlk .xb{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:rgba(120,120,128,.24);color:var(--fg);font-size:16px;margin:0 0 10px;cursor:pointer}.xlk .xb:last-child{margin-bottom:0}
 .swrow .t{flex:1;min-width:0;font-size:15px;color:var(--fg)}
+.wm{display:block;font-style:normal;font-size:12px;color:var(--mut,#8e8e93);font-weight:400;margin-top:1px}
 .pbtn{display:block;width:100%;margin-top:22px;padding:14px;border-radius:24px;font-size:16px}
 label.sw{position:relative;display:inline-block;width:51px;height:31px;flex:none;margin:0}
 label.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:1;cursor:pointer}
@@ -463,8 +463,12 @@ body.boot #splash{opacity:1;visibility:visible;transition:none}
  #st,#vu{margin-left:calc(var(--lw) + var(--cl) - 16px)}   /* status line and activity bar line up with the channel name */
  #st{font-size:13.5px;margin-top:6px}
  #vu{height:4px;margin-top:7px}
- #dd{display:block!important;position:static;grid-column:1;grid-row:2/5;top:auto;left:auto;right:auto;bottom:auto;max-height:none;border-radius:0 0 22px 0;margin-bottom:8px;box-shadow:none;animation:none!important;transform:none;opacity:1!important;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--gb);overflow-y:auto;padding:0 0 16px}
+ #dd{display:flex!important;flex-direction:column;position:static;grid-column:1;grid-row:2/5;top:auto;left:auto;right:auto;bottom:auto;max-height:none;border-radius:0 0 22px 0;margin-bottom:8px;box-shadow:none;animation:none!important;transform:none;opacity:1!important;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--gb);overflow-y:auto;padding:0}
+ #dd>*{flex:none}
+ #dd>.ddg.fill{flex:1 0 auto;margin-bottom:12px}   /* the last tile block runs down to the foot of the column (round at its own end); while scrolling the rows slide under the round corner of the column, like the chat under the composer */   /* the last tile block runs down to the foot of the column, so the grey goes up along both sides of the tiles */
  :root[data-theme=dark] #dd{background:var(--gc)}
+ #dd::after{content:'';display:block;position:sticky;bottom:0;height:34px;margin:-34px 0 0;flex:none;pointer-events:none;--cc:var(--gb);background:radial-gradient(circle 22px at 34px 0,transparent 21px,var(--cc) 22px) left top/34px 22px no-repeat,radial-gradient(circle 22px at 0 0,transparent 21px,var(--cc) 22px) right top/34px 22px no-repeat,linear-gradient(var(--cc),var(--cc)) left bottom/100% 12px no-repeat}   /* the bar at the foot of the column stays: the rows slide under it and the block keeps its round corners above it (22 px like .ddg, 12 px side margin) */
+ :root[data-theme=dark] #dd::after{--cc:var(--gc)}
  #ddb{display:none!important}
  #rgp{display:none;position:absolute;top:60px;left:16px;width:340px;max-height:min(70vh,560px);overflow-y:auto;z-index:16;background:var(--gc);border-radius:20px;padding:0 0 10px;box-shadow:0 0 0 1px rgba(128,128,128,.25),0 16px 48px rgba(0,0,0,.45)}
  :root:not([data-theme=dark]) #rgp{background:var(--gb)}
@@ -510,6 +514,7 @@ body.dmv form#snd #atb{display:none!important}
 .dmtab{flex:1;height:38px;text-align:center;padding:0 10px;border-radius:19px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* the glass look comes from the shared rule above */
 .dmtab.on{background:var(--btn);border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
 @media(min-width:900px){#chDm{display:none!important}.dmtabs{display:flex}}
+@media(min-width:900px){.dmtw{position:sticky;top:0;z-index:3;background:var(--gb);padding:6px 0 8px}:root[data-theme=dark] .dmtw{background:var(--gc)}}
 .hr{display:flex;align-items:center;gap:14px}
 .ngf{display:flex;gap:8px;align-items:center}.ngf .nbq{flex:1;min-width:0;margin:0}.ngf .nbk{height:44px;border-radius:22px;padding:0 22px}
 body.dmv #chCh{cursor:pointer}
@@ -649,6 +654,7 @@ select option{background:var(--gc);color:var(--fg)}
 #rp .rch{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;font-size:17px}
 #rp .rch b{flex:1;font-weight:600}
 #rp .rcr{color:var(--mut);font-size:15px}
+.rpop{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}.rpop .rpb{background:var(--gc);color:var(--fg);border-radius:18px;padding:20px 20px 14px;max-width:340px;width:100%;border:1px solid var(--bd);box-shadow:0 12px 40px rgba(0,0,0,.35)}.rpop b{display:block;font-size:17px;margin-bottom:8px}.rpop p{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--mut)}.rpop button{width:100%;border:0;border-radius:12px;padding:12px;background:var(--btn);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #rp .rcf{border:0;background:none;color:var(--acc);padding:2px;display:flex;cursor:pointer}
 #rp .rcf:disabled{opacity:.4}#rp .rcf.sp:disabled{opacity:1}
 #rp .rcf.sp svg{animation:rps 1s linear infinite}@keyframes rps{to{transform:rotate(360deg)}}
@@ -734,7 +740,7 @@ select option{background:var(--gc);color:var(--fg)}
 <p class="cfh xi">Pad-hashgrootte: hoeveel bytes van elke repeater in je bericht worden bijgehouden. 2 bytes is de standaard van nieuwere netwerken: minder verwarring tussen repeaters en maximaal 32 hops. Kies alleen 1 byte als repeaters bij jou in de buurt nog oud zijn.</p>
 </div></div>
 <div class="cs" data-k="meldingen"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><span>Meldingen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
-<div class="grp"><div class="fl swrow"><span class="t">Browsermeldingen</span><label class="sw"><input type="checkbox" id="f_ntf"><span class="sl"></span></label></div></div>
+<div class="grp"><div class="fl swrow"><span class="t">Browsermeldingen<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_ntf"><span class="sl"></span></label></div></div>
 <p class="cfh" id="ntfH"></p>
 <div class="grp" style="margin-top:14px"><div class="fl swrow"><span class="t">Push naar je telefoon</span><label class="sw"><input type="checkbox" id="f_push"><span class="sl"></span></label></div>
 <label class="fl pf"><span>Server</span><input id="f_ps" type="text" inputmode="url" maxlength="60" placeholder="adres van de server" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label>
@@ -744,7 +750,7 @@ select option{background:var(--gc);color:var(--fg)}
 </div></div>
 <div class="cs" data-k="weergave"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span>Weergave</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp"><div class="fl swrow"><span class="t">Donkere modus</span><label class="sw"><input type="checkbox" id="f_dark"><span class="sl"></span></label></div></div>
-<p class="cfh">Het uiterlijk verandert pas na Opslaan en herstarten.</p>
+<p class="cfh">Het thema wisselt meteen op het scherm. Het wordt bewaard (en de balk bovenin je telefoon volgt) na Opslaan en herstarten.</p>
 </div></div>
 <div class="cs" data-k="wifi"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 16.97 0"/></svg><span>Wifi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp">
@@ -757,18 +763,18 @@ select option{background:var(--gc);color:var(--fg)}
 </div></div>
 <div class="cs" data-k="beveiliging"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg><span>Beveiliging</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp">
-<div class="fl swrow"><span class="t">Inlogwachtwoord</span><label class="sw"><input type="checkbox" id="f_li"><span class="sl"></span></label></div>
+<div class="fl swrow"><span class="t">Inlogwachtwoord<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_li"><span class="sl"></span></label></div>
 <div id="lip" class="xlp xlk" hidden></div>
-<div class="fl swrow xi"><span class="t">Cross-site bescherming</span><label class="sw"><input type="checkbox" id="f_xs"><span class="sl"></span></label></div>
-<div class="fl swrow xi"><span class="t">Instellingen vergrendelen</span><label class="sw"><input type="checkbox" id="f_lk"><span class="sl"></span></label></div>
+<div class="fl swrow xi"><span class="t">Cross-site bescherming<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_xs"><span class="sl"></span></label></div>
+<div class="fl swrow xi"><span class="t">Instellingen vergrendelen<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_lk"><span class="sl"></span></label></div>
 <div id="lkp" class="xlp xlk xi" hidden></div>
 </div>
 <p class="cfh" id="xHs">Het inlogwachtwoord houdt de pagina dicht voor wie het niet kent. Wachtwoorden gaan onversleuteld over je wifi.</p>
 <p class="cfh xi">Cross-site bescherming controleert ook het lezen van berichten; staat het aan, dan werkt de pagina niet meer via een naam met een punt, open de node dan via het IP-adres of mc7580.local. Het slot voor de instellingen vergrendelt alleen de instellingen.</p>
 </div></div>
 <div class="cs" data-k="expert"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg><span>Expert</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
-<div class="grp"><div class="fl swrow"><span class="t">Expert instellingen</span><label class="sw"><input type="checkbox" id="f_xp"><span class="sl"></span></label></div>
-<div class="fl swrow"><span class="t">Repeaterbeheer</span><label class="sw"><input type="checkbox" id="f_rpt"><span class="sl"></span></label></div></div>
+<div class="grp"><div class="fl swrow"><span class="t">Expert instellingen<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_xp"><span class="sl"></span></label></div>
+<div class="fl swrow"><span class="t">Repeaterbeheer<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_rpt"><span class="sl"></span></label></div></div>
 <p class="cfh">Toont extra instellingen in de groepen hierboven (zendvermogen, CAD, pad-hashgrootte, beveiliging) en het gereedschap onder de groepen, voor wie weet wat hij doet.</p>
 <p class="cfh">Repeaterbeheer toont het tabblad Repeaters bovenaan, waar je repeaters kunt bekijken en beheren.</p>
 </div></div>
@@ -1153,7 +1159,7 @@ function stline(s){
  vu(s.ld||0);
  sysInfo(s);
 }
-let lastUp=0;
+let lastUp=0,stS=null;   // stS: the last answer of the node (what the settings are compared with when you save)
 async function state(){
  try{
   const s=await (await fetch('/api/state')).json();
@@ -1169,7 +1175,7 @@ async function state(){
   if(favsLoaded&&!hold){addWatch('ch',s.channel);if(s.scope)addWatch('rg',s.scope)}
   if(favsLoaded&&s.dscope)addWatch('rg',s.dscope);
   if(s.up<lastUp){sendWatch();for(const k in els)delete els[k];for(const k in archRows)delete archRows[k];gen++;last=0;poll()}   // node restarted: it forgot the names to listen for, and its message numbers start over
-  lastUp=s.up;arSet(!!s.ar);
+  lastUp=s.up;stS=s;arSet(!!s.ar);
   if(ddType||Date.now()-seenT>30000)refreshSeen();
   if(ovMode!=='cfg'&&ovMode!=='adv'&&ovMode!=='idn'){   // not while you are editing the settings (or looking at the adverts that came from them)
    $('f_ar').checked=s.ar;
@@ -1207,7 +1213,7 @@ function csFold(){   // settings closed: every group folds shut again, the passw
  if($('f_li'))$('f_li').checked=!!lkS.li;
 }
 function hideOv(){
- if(ovMode==='cfg')csFold();
+ if(ovMode==='cfg'){csFold();applyTheme(thSaved());$('f_dark').checked=thSaved()==='dark';pushInit=false;setTimeout(()=>{state();loadPush()},0)}   // closed without saving: everything goes back to what the node has
  $('ov').style.display='none';$('ov').style.removeProperty('--ox');$('ov').style.removeProperty('--oy');
  if(ovHome&&ovNode)ovHome.appendChild(ovNode);
  ovHome=ovNode=null;ovMode='';ovOpen=false;rpX();
@@ -1249,8 +1255,6 @@ dragWin($('ovh'),$('ov'));dragWin($('conh'),$('con'));
 
 
 $('cog').onclick=()=>{advCount();rpApply();if(!ovOpen)ovBack=ddType||'';openOv('Instellingen',$('cfg'),'cfg',$('cfgbox'))};
-$('f_ph').onchange=()=>{fetch('/api/hash',{method:'POST',body:new URLSearchParams({v:$('f_ph').value})}).catch(()=>{})};
-$('f_ar').onchange=()=>{arSet($('f_ar').checked);fetch('/api/retry',{method:'POST',body:new URLSearchParams({on:$('f_ar').checked?1:0})}).catch(()=>{})};
 
 /* expert: extra settings and tools, hidden until the switch is on. The switch is kept in this browser only. */
 const xpOn=()=>{try{return localStorage.getItem('dwst_xp')==='1'}catch(e){return false}};
@@ -1274,12 +1278,6 @@ $('x_up').onclick=()=>{location.href='/update'};
 const xmsg=(t,er,sec)=>{const p=$(sec?'xHs':'xHr');p.textContent=t;p.style.color=er?'#ff453a':''},xmsgS=(t,er)=>xmsg(t,er,1);
 async function xcmd(c){try{const r=await fetch('/api/cmd',{method:'POST',body:new URLSearchParams({c})});return (await r.text()).trim()}catch(e){return 'Geen verbinding met de node'}}
 $('f_tx').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
-$('f_tx').onchange=async()=>{
- const v=$('f_tx').value.trim();
- if(!/^-?\d+$/.test(v)||+v<-9||+v>22){xmsg('Zendvermogen: een heel getal van -9 tot 22 dBm.',1);return}
- const t=await xcmd('set tx '+v);xmsg(t,!/bewaard/.test(t))
-};
-$('f_cad').onchange=async()=>{const t=await xcmd('set cad '+($('f_cad').checked?'on':'off'));xmsg(t,!/bewaard/.test(t))};
 $('f_xs').onchange=async()=>{const t=await xcmd('set crosssite '+($('f_xs').checked?'on':'off'));xmsgS(t,!/bewaard/.test(t))};
 /* lock: a switch; the panel under it shows what fits the state (off / locked / unlocked) */
 let lkS={lo:false,lk:false,li:false},lkOpen=false,lkKey='';
@@ -1345,6 +1343,8 @@ $('f_li').onchange=async()=>{
 lkDraw();
 /* donkere modus: alleen in deze browser bewaard */
 $("f_dark").checked=document.documentElement.dataset.theme==="dark";
+const thSaved=()=>{let t;try{t=localStorage.getItem("dwst_theme")}catch(e){}return t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")};
+$("f_dark").onchange=()=>applyTheme($("f_dark").checked?"dark":"light");   // you see it at once; it is kept (and the status bar follows) when you save
 $('f_net').onchange=e=>{if(e.target.value)$('f_ssid').value=e.target.value};
 
 
@@ -1671,8 +1671,25 @@ async function save(fd){
  if(r.ok){try{localStorage.setItem("dwst_theme",$("f_dark").checked?"dark":"light")}catch(e){}rsScreen()}
  else alert('Opslaan mislukt: '+await r.text());
 }
-$('cfg').onsubmit=e=>{e.preventDefault();if(!$('rp').hidden)return;   // Enter inside the repeater screens must never save the node settings (that restarts the node)
- if(!lastUp)return;save(new FormData($('cfg')))};   // lastUp is only set once the node's status has arrived: never save an empty form
+let saving=false;
+$('cfg').onsubmit=async e=>{e.preventDefault();if(!$('rp').hidden)return;   // Enter inside the repeater screens must never save the node settings (that restarts the node)
+ if(!lastUp||!stS||saving)return;
+ const s=stS,tx=$('f_tx').value.trim();
+ if($('f_tx').offsetParent!==null||tx!==String(s.tx)){if(!/^-?\d+$/.test(tx)||+tx<-9||+tx>22){alert('Zendvermogen: een heel getal van -9 tot 22 dBm.');return}}
+ saving=true;
+ try{
+  const post=(u,o)=>fetch(u,{method:'POST',body:new URLSearchParams(o)}).then(r=>{if(!r.ok)throw 0});
+  const cmd=async c=>{const t=await xcmd(c);if(!/bewaard/.test(t))throw t};   // the node answers "bewaard" when it kept the value
+  if(String($('f_ph').value)!==String(s.ph||2))await post('/api/hash',{v:$('f_ph').value});
+  if($('f_ar').checked!==!!s.ar)await post('/api/retry',{on:$('f_ar').checked?1:0});
+  if(s.tx!=null){
+   if(tx!==String(s.tx))await cmd('set tx '+tx);
+   if($('f_cad').checked!==!!s.cad)await cmd('set cad '+($('f_cad').checked?'on':'off'));
+  }
+  if(pushReady)await pgSave();
+  if($('pushH').dataset.err==='1')throw 'push';
+ }catch(x){saving=false;alert('Opslaan mislukt'+(typeof x==='string'&&x!=='push'?': '+x:'. Controleer de instellingen en probeer het opnieuw.'));return}
+ saving=false;save(new FormData($('cfg')))};   // lastUp is only set once the node's status has arrived: never save an empty form
 
 /* channel / region menu: favourites, what has been heard on the radio, and names you chose to listen for.
    The node can only recognise names it is told to try (CAND plus your own); it shows what it really hears. */
@@ -2214,13 +2231,13 @@ function dmTabs(dd){   // laptop: the two lists share the left column, so the ch
  const mk=(txt,n,on,f)=>{const b=document.createElement('button');b.type='button';b.className='dmtab'+(on?' on':'');chBadge(b,txt,n,false);b.classList.toggle('on',on);b.onclick=f;return b};
  bar.appendChild(mk('Groepen',groupsUnread(),!wideDm,()=>{if(wideDm){wideDm=false;infoOpen=null;dmInfo='';buildDD()}}));
  bar.appendChild(mk('Berichten',dmUnreadTotal(),wideDm,()=>{if(!wideDm){wideDm=true;infoOpen=null;dmInfo='';buildDD();refreshSeen()}}));
- dd.insertBefore(bar,dd.firstChild);
+ const w=document.createElement('div');w.className='dmtw';w.appendChild(bar);dd.insertBefore(w,dd.firstChild);   // the tabs stay put, only the list under them scrolls
 }
 function switchDD(t){   // phone: from the group list to the message list and back, without closing the sheet
  if(wide()||ddType===t||(ddType!=='ch'&&ddType!=='dm'))return;
  ddType=t;infoOpen=null;dmInfo='';
  if(t==='ch'){ddRank={};(seen.ch||[]).forEach(x=>{if(x.a>=0)ddRank[x.n]=x.a})}
- ddTouched=false;chips();buildDD();$('dd').scrollTop=0;ddCurve();refreshSeen();
+ ddTouched=false;chips();buildDD();$('dd').scrollTop=0;refreshSeen();
 }
 function advRows(dd){   // adverts live under the conversations: send yours, look at the ones this phone has heard
  const h=document.createElement('div');h.className='ddh glh';h.appendChild(document.createElement('span')).textContent='Adverts';dd.appendChild(h);
@@ -2385,7 +2402,7 @@ const LOCK_IC='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" strok
 const CHEV_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 function hbtn(target,...more){   // small (i) that shows or hides a help text
  const b=document.createElement('button');b.type='button';b.className='hib';b.innerHTML=INFO_IC;b.setAttribute('aria-label','Uitleg');
- b.onclick=()=>{const show=target.style.display==='none';[target,...more].forEach(x=>{x.style.display=show?'':'none'});b.style.color=show?'var(--acc)':'';ddCurve()};
+ b.onclick=()=>{const show=target.style.display==='none';[target,...more].forEach(x=>{x.style.display=show?'':'none'});b.style.color=show?'var(--acc)':'';};
  return b;
 }
 const IC=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
@@ -2541,12 +2558,7 @@ function addInfo(gg,r,t,n){
 }
 /* the list: on a phone one sheet; on a laptop the channels stay on the left and the regions open as a small menu under the region button */
 let wrg=false;
-function ddCurve(){   // a purple line along the foot of the sheet (phone) or round the bottom-right corner of the list (wide); only where the list leaves room
- const d=$('dd'),l=d.lastElementChild;
- const room=l?d.clientHeight-(l.getBoundingClientRect().bottom-d.getBoundingClientRect().top+d.scrollTop):0;   // measured against the list itself: in the wide layout it is not the offset parent of its rows
- d.classList.toggle('cv',!!l&&room>(wide()?100:130));   // the wide curve is 110 px high and fades out at the top, so a little less room is enough
-}
-function buildDD(){if(dmMode())buildDm($('dd'));else buildInto(ddType,$('dd'));if(wide())dmTabs($('dd'));if(wrg)buildInto('rg',$('rgp'));ddCurve()}
+function buildDD(){if(dmMode())buildDm($('dd'));else buildInto(ddType,$('dd'));if(wide()){dmTabs($('dd'));const g=$('dd').querySelectorAll(':scope>.ddg');if(g.length)g[g.length-1].classList.add('fill')}if(wrg)buildInto('rg',$('rgp'));}
 function closeRg(){wrg=false;document.body.classList.remove('rgopen')}
 function buildInto(t,dd){
  const keep=dd.scrollTop;
@@ -2668,7 +2680,7 @@ async function openDD(t){
   $('dd').style.animation='';$('ddb').style.animation='';
   $('dd').style.display='block';$('ddb').style.display='block';
  }
- ddCurve();   // only now the sheet has a height to measure
+    // only now the sheet has a height to measure
  await refreshSeen();
  if(ddType===t&&!ddTouched){rank();buildDD()}
 }
@@ -2854,7 +2866,6 @@ function follow(ms){
  })();
 }
 function fit(){
-  if(ddType)requestAnimationFrame(ddCurve);   // the keyboard or a turn of the phone changes the room
  // iOS can keep the old, short height of the keyboard after the app was away: with no field in focus no keyboard is up, so the whole window counts
  const ae=document.activeElement,typing=!!(vv&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName));
  const h=typing?vv.height:innerHeight,top=typing?vv.offsetTop:0,ox=vv?Math.round(vv.offsetLeft):0;
@@ -2945,17 +2956,17 @@ function pushUi(){
  $('pushH').textContent=t;
 }
 async function pgSave(){
- if(!pushReady){$('pushH').textContent='De node antwoordt nog niet; probeer het zo opnieuw.';loadPush();return}   // never send "off and empty" before the node has told what it has
+ $('pushH').dataset.err='';
+ if(!pushReady){$('pushH').textContent='De node antwoordt nog niet; probeer het zo opnieuw.';$('pushH').dataset.err='1';loadPush();return}   // never send "off and empty" before the node has told what it has
  const on=$('f_push').checked&&$('f_ps').value.trim()&&$('f_pt').value.trim();
  if((on?1:0)===(push.on?1:0)&&$('f_ps').value.trim()===(push.s||'')&&$('f_pt').value.trim()===(push.t||''))return;   // nothing changed
  try{
   const r=await fetch('/api/push',{method:'POST',body:new URLSearchParams({on:on?'1':'0',s:$('f_ps').value.trim(),t:$('f_pt').value.trim()})});
-  if(!r.ok){$('pushH').textContent=await r.text();return}
- }catch(e){$('pushH').textContent='Geen verbinding met de node.';return}
+  if(!r.ok){$('pushH').textContent=await r.text();$('pushH').dataset.err='1';return}
+ }catch(e){$('pushH').textContent='Geen verbinding met de node.';$('pushH').dataset.err='1';return}
  await loadPush();
 }
-$('f_push').onchange=()=>{$('cfg').classList.toggle('pon',$('f_push').checked);pgSave()};
-$('f_ps').onchange=$('f_pt').onchange=pgSave;
+$('f_push').onchange=()=>{$('cfg').classList.toggle('pon',$('f_push').checked)};   // saved with the rest, see $('cfg').onsubmit
 $('pushTb').onclick=async()=>{
  const b=$('pushTb');b.disabled=true;b.textContent='Bezig…';
  const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Stuur testmelding';b.disabled=false},3500)};
@@ -3045,11 +3056,29 @@ const RPCH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 function rpRow(l,name,sub,tag,key){return '<div class="rr" data-k="'+esc(key)+'"><div class="rb"><b><span class="nm">'+esc(name)+'</span>'+tag+'</b><small>'+esc(sub)+'</small></div>'+RPCH+'</div>'}
 // ask the node and wait for the answer; null = could not ask (message in rpErr)
 let rpErr='';
+const rpNoAns=j=>'Geen antwoord van de repeater. Hij kan te ver weg zijn'+(j&&j.ntp===false?', of de klok van de node staat nog niet goed (de repeater weigert dan het inloggen)':'')+'. Probeer het opnieuw.';
+function rpPop(t,m,cb){   // a message the person has to tap away: used when a failed attempt logged us out
+ const o=document.createElement('div');o.className='rpop';o.innerHTML='<div class="rpb"><b></b><p></p><button type="button">OK</button></div>';
+ o.querySelector('b').textContent=t;o.querySelector('p').textContent=m;
+ o.querySelector('button').onclick=()=>{o.remove();if(cb)cb()};document.body.appendChild(o);
+}
+// the Beheerder row while the node logs in by itself with the saved password
+function rpBhSet(k8,busy){
+ const w=$('rpBhW');if(!w||rpCur!==k8)return;
+ const kf=Object.keys(adv).find(x=>x.startsWith(k8))||k8,nm=(rpo[k8]&&rpo[k8].n)||'?',a=!!rpo[k8]&&!rpo[k8].g&&!rpLost[k8];
+ w.innerHTML=rpBeh(a,rpIsLost(k8),busy);rpHelp();const b=$('rpBh');if(b&&!busy)b.onclick=()=>rpLogin(k8,nm,kf,a);
+}
 async function rpReq(op,kf,a,sv){
- let j=await rpReq0(op,kf,a,sv);const k8=kf.slice(0,8);
+ const k8=kf.slice(0,8);
+ // logged out earlier (a request stayed unanswered) and the node keeps the password: log in again first, by itself
+ if(op!=='login'&&op!=='ping'&&rpLost[k8]&&rpSv[k8]){rpBhSet(k8,1);const l=await rpReq0('login',kf,'',true);if(l&&l.st===2&&l.role>=2)delete rpLost[k8];rpBhSet(k8,0);if(!l||l.st!==2)return l}
+ let j=await rpReq0(op,kf,a,sv);
  let m=j?(j.st===3?(j.err||''):''):rpErr;
  // the repeater forgot us (it restarted) and the node keeps the password: log in again by itself and ask once more
- if(op!=='login'&&/inloggen/i.test(m)&&rpSv[k8]){const l=await rpReq0('login',kf,'',true);if(l&&l.st===2&&l.role>=2){delete rpLost[k8];j=await rpReq0(op,kf,a);m=j?(j.st===3?(j.err||''):''):rpErr}}
+ if(op!=='login'&&/inloggen/i.test(m)&&rpSv[k8]){rpBhSet(k8,1);const l=await rpReq0('login',kf,'',true);rpBhSet(k8,0);if(l&&l.st===2&&l.role>=2){delete rpLost[k8];j=await rpReq0(op,kf,a);m=j?(j.st===3?(j.err||''):''):rpErr}}
+ // two requests stayed unanswered: the node forgot the login. Say so, and show Beheer again when the message is tapped away
+ if(op!=='login'&&j&&j.st===3&&j.lo&&rpo[k8]&&!rpo[k8].g){rpLost[k8]=true;delete rpStC[k8];
+  rpPop('Uitgelogd','De repeater antwoordde twee keer niet, daarom ben je uitgelogd. '+(rpSv[k8]?'Het wachtwoord blijft bewaard: bij de volgende keer verversen logt je node zelf weer in.':'Log opnieuw in via Beheer.'),()=>{if(rpCur===k8)rpDet(k8,0)})}
  // the node forgot our login (it restarted): drop the "ingelogd" state and show Beheer again
  if(op!=='login'&&/inloggen/i.test(m)&&rpo[k8]&&!rpo[k8].g&&!rpLost[k8]){rpLost[k8]=true;delete rpStC[k8];if(rpCur===k8)setTimeout(()=>{if(rpCur===k8)rpDet(k8,0)},1800)}
  return j;
@@ -3062,7 +3091,7 @@ async function rpReq0(op,kf,a,sv){
  if(!r.ok){let m='Het lukte niet';try{m=(await r.json()).err||m}catch(e){}rpErr=m.trim();return null}
  const t0=Date.now();
  let w=350;   // first look quickly, then every half second (the node only reads a flag, this costs it nothing)
- while(Date.now()-t0<45000){
+ while(Date.now()-t0<180000){   // as long as the node may wait: up to about 40 s per try, a second try over flood, and a login first
   await new Promise(z=>setTimeout(z,w));w=500;
   try{const g=await fetch('/api/rpt');if(!g.ok)continue;const j=await g.json();
    if(j.st===2||j.st===3){if(j.k!==k8)continue;return j}
@@ -3121,7 +3150,7 @@ const rpHelp=()=>{const on=$('ovi').classList.contains('on');$('rp').querySelect
 const rpVia=k=>{const v=rpv[k];if(!v)return rpPadAuto(k);const kk=Object.keys(adv).find(a=>a.startsWith(v)&&adv[a].y===2);return 'Via '+(kk?adv[kk].n:v.toUpperCase())+' ('+v+')'};
 const rpPadAuto=k=>{const kk=Object.keys(adv).find(x=>x.startsWith(k)),o=kk?adv[kk]:null;return !o||o.h==null?'Onbekend':o.h===0?'Direct':o.h+(o.h===1?' hop':' hops')};
 const rpPrevT={},rpCurT={};   // the tab you came from: the back button in the terminal goes one step back to it
-const rpLost={},rpCli={},rpVer={};   // rpVer[k]={t:text,at:time}   // rpLost: our session at that repeater is gone (it restarted or only a guest login worked); rpCli: what was typed and answered per repeater
+const rpLost={},rpCli={},rpVer={},rpSyT={},rpIsLost=k=>!!rpo[k]&&!rpo[k].g&&!!rpLost[k];   // rpVer[k]={t:text,at:time}   // rpLost: our session at that repeater is gone (it restarted or only a guest login worked); rpCli: what was typed and answered per repeater
 const rpOpen={},rpStP={};   // which cards are open and the previous status answer (for the up/down arrows), kept while the page is open
 const rpSvg=(d,s,w)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" style="flex:none">'+d+'</svg>';
 const RPRF=rpSvg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/>',20,1.8),RPKEY=rpSvg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',22,1.8);
@@ -3129,8 +3158,10 @@ function rpCard(id,title,o){
  return '<div class="grp rcd" id="rc_'+id+'" style="padding:0"><div class="rch" data-c="'+id+'"><b>'+title+'</b><span class="rcr">'+(o.right||'')+'</span>'+(o.rf?'<button type="button" class="rcf" data-f="'+id+'" aria-label="Ophalen">'+RPRF+'</button>':'')
   +'<svg class="rcv'+(o.open?' up':'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="rcb"'+(o.open?'':' hidden')+'>'+(o.body||'')+'</div></div>'+(o.sub?'<p class="cfh rcs">'+o.sub+'</p>':'');
 }
-const rpBeh=adm=>adm?'<div class="grp rcd" style="padding:0"><div class="rch" style="cursor:default"><span style="color:#34c759;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#34c759">ingelogd</span></div></div>'
- :'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:var(--acc);display:flex">'+RPKEY+'</span><b>Beheer</b>'+RPCH+'</div></div><p class="cfh rcs">Log één keer in als beheerder om te kunnen instellen. Het wachtwoord wordt niet bewaard.</p>';
+const rpBeh=(adm,lost,busy)=>busy?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#ff9f0a;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#ff9f0a">bezig met inloggen…</span></div></div><p class="cfh rcs">De node logt zelf in met het bewaarde wachtwoord.</p>'
+ :adm?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#34c759;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#34c759">ingelogd</span>'+RPCH+'</div></div><p class="cfh rcs">Tik op Beheerder om het wachtwoord te wijzigen.</p>'
+ :lost?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#ff453a;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#ff453a">uitgelogd</span>'+RPCH+'</div></div><p class="cfh rcs">De node is niet (meer) ingelogd bij deze repeater. Tik op Beheerder om opnieuw in te loggen.</p>'
+ :'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:var(--acc);display:flex">'+RPKEY+'</span><b>Beheer</b>'+RPCH+'</div></div><p class="cfh rcs">Log één keer in als beheerder om te kunnen instellen. Staat de schakelaar Bewaar op je node aan, dan bewaart je node het wachtwoord.</p>';
 function rpNb(j){
  const list=(j.nb||[]).slice().sort((a,b)=>b[2]-a[2]);
  return list.map(x=>{
@@ -3138,25 +3169,30 @@ function rpNb(j){
   return '<div class="rr'+(o?'':' nk')+'"'+(o?' data-k="'+esc(id)+'"':'')+'><div class="rb"><b><span class="nm">'+esc(nm)+'</span></b><small>'+(o?esc(id.slice(0,4).toUpperCase())+' · gehoord '+ago(x[1])+(o.la!=null?' · '+rpMap(o):''):'niet bekend bij jouw node · '+ago(x[1]))+'</small></div><div class="nbv"><span class="sb">'+[0,1,2,3].map(i=>'<i style="height:'+(5+i*3)+'px'+(i<n?';background:'+c:'')+'"></i>').join('')+'</span><small>SNR '+rpD(snr,1)+' dB</small></div>'+(o?RPCH:'<span style="width:16px;flex:none"></span>')+'</div>'}).join('');
 }
 const rpRole=r=>r>=2?'beheerder':r===1?'alleen lezen':'gast';
-function rpLogin(k,nm,kf){
+function rpLogin(k,nm,kf,chg){
  const my=++rpTok;rpBusy=false;rpCur=k;const k8=kf.slice(0,8),had=!!rpSv[k8];
  $('rp').innerHTML='<div class="rlg"><button type="button" class="rlc" id="rlC">Annuleren</button><div class="rlt">Beheer</div>'
   +'<div class="gl">Repeater</div><div class="grp" style="padding:0"><div class="kv"><span>Naam</span><span>'+esc(nm)+'</span></div><div class="kv"><span>Type</span><span>Repeater</span></div></div>'
-  +'<div class="gl">Authenticatie</div><div class="grp" style="padding:12px 16px"><input type="password" id="rpPw" placeholder="Wachtwoord" autocomplete="off" autocapitalize="off" maxlength="60"></div>'
+  +'<div class="gl">Sessie</div><div class="grp" style="padding:0"><div class="kv"><span>Inloggen</span><span style="color:'+(chg?'#34c759':'#ff453a')+'">'+(chg?'ingelogd':'uitgelogd')+'</span></div><div class="kv"><span>Bewaard wachtwoord</span><span>'+(had?'••••••••':'geen')+'</span></div></div>'
+  +'<div class="gl">'+(chg?'Nieuw wachtwoord':'Authenticatie')+'</div><div class="grp" style="padding:12px 16px"><input type="password" id="rpPw" placeholder="Wachtwoord" autocomplete="off" autocapitalize="off" maxlength="60"></div>'
   +'<div class="grp" style="margin-top:12px"><div class="fl swrow"><span class="t">Bewaar op je node</span><label class="sw"><input type="checkbox" id="rpSv" checked><span class="sl"></span></label></div></div>'
-  +'<p class="cfh" id="rpLm">'+(had?'Verbinden met het bewaarde wachtwoord…':'Eén keer invullen. Staat de schakelaar aan, dan bewaart je node het wachtwoord in zijn eigen geheugen (niet op je telefoon) en hoef je het nooit meer in te vullen, ook niet na een herstart van de repeater.')+'</p><button type="button" class="pbtn" id="rpLi">Verbinden</button></div>';
+  +'<p class="cfh" id="rpLm">'+(chg?'Je bent ingelogd. Vul een nieuw wachtwoord in om het bewaarde wachtwoord te vervangen. Het oude blijft staan tot een nieuw wachtwoord werkt.'+(had?' Uitloggen vergeet alleen de sessie: het bewaarde wachtwoord blijft staan.':''):had?'Verbinden met het bewaarde wachtwoord…':'Eén keer invullen. Staat de schakelaar aan, dan bewaart je node het wachtwoord in zijn eigen geheugen (niet op je telefoon) en hoef je het nooit meer in te vullen, ook niet na een herstart van de repeater.')+'</p><button type="button" class="pbtn" id="rpLi">Verbinden</button>'+(chg?'<button type="button" class="pbtn" id="rpOut" style="background:none;color:#ff453a">Uitloggen</button>':'')+'</div>';
  rpX();$('rlC').onclick=()=>rpDet(k,0);
+ const ot=$('rpOut');if(ot)ot.onclick=async()=>{
+  if(rpBusy)return;ot.disabled=true;
+  try{const r=await fetch('/api/rptout',{method:'POST'});if(!r.ok)throw 0}catch(e){ot.disabled=false;$('rpLm').textContent='Uitloggen lukte niet: er loopt nog een verzoek. Probeer het zo opnieuw.';return}
+  rpLost[k]=true;delete rpStC[k];rpDet(k,0,1)};
  $('rpPw').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('rpLi').click()}};
  const run=async(useSaved)=>{
   const pw=useSaved?'':$('rpPw').value,li=$('rpLi');if((!useSaved&&!pw)||rpBusy)return;rpBusy=true;li.disabled=true;li.textContent='Verbinden…';$('rpLm').textContent='Inloggen…';
   const x=await rpReq('login',kf,pw,useSaved);if(my!==rpTok||!$('rpLi'))return;rpBusy=false;$('rpPw').value='';
   if(x&&x.st===2&&x.role>=2){
-   if(!useSaved){if($('rpSv').checked)await rpPwSave(kf,pw);else if(rpSv[k8])await rpPwSave(kf,'')}
+   if(!useSaved&&$('rpSv').checked)await rpPwSave(kf,pw);   // a working password is kept; we never wipe it ourselves (only the button Bewaard wachtwoord wissen does)
    delete rpLost[k];rpo[k]={n:nm};rpoSave();delete rpStC[k];rpDet(k,0)}
-  else{li.disabled=false;li.textContent='Verbinden';$('rpLm').textContent=useSaved?'Het bewaarde wachtwoord werkt niet meer, of de repeater antwoordt niet. Vul het wachtwoord opnieuw in.':x&&x.st===2?'Ingelogd, maar niet als beheerder. Controleer het wachtwoord.':x?'Geen antwoord van de repeater. Probeer het opnieuw.':rpErr}
+  else{li.disabled=false;li.textContent='Verbinden';$('rpLm').textContent=useSaved?'Geen antwoord met het bewaarde wachtwoord. Het blijft bewaard: de repeater kan te ver weg zijn. Vul een nieuw wachtwoord in als het veranderd is.':x&&x.st===2?'Ingelogd, maar niet als beheerder. Controleer het wachtwoord.':x?'Geen antwoord van de repeater. Probeer het opnieuw.':rpErr}
  };
  $('rpLi').onclick=()=>run(false);
- if(had)run(true);
+ if(had&&!chg)run(true);
 }
 
 // one command to the repeater (shared by the CLI terminal and the actions under Instellingen); the answer is added to the log of that repeater
@@ -3278,8 +3314,8 @@ function rpSetTab(k,kf,nm){
  const dirty=id=>{if(id==='rg')return rgDirty();const o=cur(id);return RPS[id].f.some(f=>o[f.k]!==undefined&&String(o[f.k])!==String(cfg[f.k]))};
  const upd=id=>{const b=box.querySelector('[data-ap="'+id+'"]');if(b){b.disabled=!dirty(id)||rpBusy;b.textContent='Toepassen';armed=0}msg(id,'')};
  const guest=()=>rpStC[k]&&rpStC[k].role<2;
- const run=async c=>{const j=await rpReq('cmd',kf,c);return j&&j.st===2?{ok:1,t:(j.txt||'').replace(/^>\s*/,'')}:{ok:0,t:j?(j.err||'Geen antwoord van de repeater.'):rpErr}};
- const lock=b=>{rpBusy=b;box.style.pointerEvents=b?'none':'';box.style.opacity=b?.6:''};
+ const run=async c=>{const j=await rpReq('cmd',kf,c);return j&&j.st===2?{ok:1,t:(j.txt||'').replace(/^>\s*/,'')}:{ok:0,t:j?(!j.err||/geen antwoord/i.test(j.err)?rpNoAns(j):j.err):rpErr}};
+ const lock=(b,id)=>{rpBusy=b;box.style.pointerEvents=b?'none':'';box.querySelectorAll('.rcf').forEach(x=>{x.disabled=b;x.classList.remove('sp')});const f=b&&id&&$('rc_s_'+id)&&$('rc_s_'+id).querySelector('.rcf');if(f)f.classList.add('sp')};   // like the Status tab: the icon of the group that is being read turns, the others wait
  // ---- Regio's: the list the repeater knows, per region forwarding on/off, home region, default scope, a new region ----
  const rgName=s=>/^[A-Za-z0-9_#*-]{1,30}$/.test(s);
  const rgTxt=(l,key,v,ph)=>'<div class="kv ri" style="display:block;padding:12px 16px;height:auto"><span style="display:block;margin-bottom:8px">'+l+'</span><input data-f="'+key+'" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(v||'')+'" placeholder="'+ph+'" style="width:100%;text-align:left;background:rgba(120,120,128,.14);border-radius:10px;padding:10px 12px;box-sizing:border-box"></div>';
@@ -3316,7 +3352,7 @@ function rpSetTab(k,kf,nm){
   if(rpBusy)return;const my=rpTok;
   if(guest()){msg('rg','Je bent als gast verbonden. Log in als beheerder via Beheer.','er');return}
   open.rg=1;const e=$('rc_s_rg');e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+'s_rg']=true;
-  lock(true);const m=await rgFetch();if(my!==rpTok||!box.isConnected)return;lock(false);
+  lock(true,'rg');const m=await rgFetch();if(my!==rpTok||!box.isConnected)return;lock(false);
   if(m){fail('rg',m);return}
   redraw('rg','Uitgelezen '+rpHm(Date.now()),'');
  }
@@ -3330,7 +3366,7 @@ function rpSetTab(k,kf,nm){
   if(o.home!==(cfg.rgHome||'')&&o.home)cmds.push('region home '+o.home);
   if(o.def!==(cfg.rgDef||''))cmds.push('region default '+(o.def||'<null>'));
   cmds.push('region save');
-  lock(true);msg('rg','Toepassen…');let bad='';
+  lock(true,'rg');msg('rg','Toepassen…');let bad='';
   for(const c of cmds){const r=await run(c);if(my!==rpTok||!box.isConnected)return;if(!r.ok||/^err/i.test(r.t)){bad=r.t||'Geen bevestiging van de repeater.';break}}
   if(!bad){const m=await rgFetch();if(my!==rpTok||!box.isConnected)return;if(m)bad=m}
   lock(false);
@@ -3342,7 +3378,7 @@ function rpSetTab(k,kf,nm){
   if(rpBusy)return;const c=RPS[id],my=rpTok;
   if(guest()){msg(id,'Je bent als gast verbonden. Log in als beheerder via Beheer.','er');return}
   open[id]=1;const e=$('rc_s_'+id);e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+'s_'+id]=true;
-  lock(true);const gets=[...new Set(c.f.filter(f=>!f.w).map(f=>f.g))];let n=0;c.f.forEach(f=>{if(f.w)cfg[f.k]=''});
+  lock(true,id);const gets=[...new Set(c.f.filter(f=>!f.w).map(f=>f.g))];let n=0;c.f.forEach(f=>{if(f.w)cfg[f.k]=''});
   for(const g of gets){
    const r=await run(g);if(my!==rpTok||!box.isConnected)return;n++;
    if(!r.ok||/^(unknown|error|\?\?)/i.test(r.t)){lock(false);fail(id,r.t);return}
@@ -3350,7 +3386,7 @@ function rpSetTab(k,kf,nm){
   }
   lock(false);cfg['at_'+id]=Date.now();redraw(id,'Uitgelezen '+rpHm(Date.now()),'');
  }
- const fail=(id,t)=>{const e=$('rc_s_'+id);if(!e.querySelector('.rmsg')){e.querySelector('.rcb').innerHTML='<p class="cfh" style="margin:14px 18px;color:#ff9f0a">'+esc(t)+'</p>';return}msg(id,t,'er')};
+ const fail=(id,t)=>{const e=$('rc_s_'+id);e.querySelector('.rcb').hidden=false;if(!e.querySelector('.rmsg')){e.querySelector('.rcb').innerHTML='<p class="cfh" style="margin:14px 18px;color:#ff453a">'+esc(t)+'</p>';return}msg(id,t,'er');const m=e.querySelector('.rmsg[data-m="'+id+'"]');if(m)m.style.color='#ff453a'};
  const redraw=(id,t,cls)=>{const e=$('rc_s_'+id);e.querySelector('.rcb').innerHTML=body(id);e.querySelector('.rcb').hidden=false;bindCard(id);msg(id,t,cls)};
  async function apply(id){
   if(id==='rg')return rgApply();
@@ -3365,7 +3401,7 @@ function rpSetTab(k,kf,nm){
   const cmds=[];
   if(radioCh)cmds.push(['radio','set radio '+c.f.filter(f=>f.rg!=null).map(f=>o[f.k]).join(',')]);
   c.f.forEach(f=>{if(f.s&&String(o[f.k])!==String(cfg[f.k]))cmds.push([f.k,f.s(o[f.k]),f.ok])});
-  lock(true);msg(id,'Toepassen…');let bad='';
+  lock(true,id);msg(id,'Toepassen…');let bad='';
   for(const [key,cmd,okre] of cmds){
    const r=await run(cmd);if(my!==rpTok||!box.isConnected)return;
    if(!r.ok||!(okre||/^ok/i).test(r.t)){bad=r.t||'Geen bevestiging van de repeater.';break}
@@ -3417,8 +3453,18 @@ function rpRoute(k,nm){
  rpX();$('rlC').onclick=()=>rpDet(k,0);
  $('rp').querySelectorAll('.rr[data-v]').forEach(e=>e.onclick=()=>{const v=e.dataset.v;if(v)rpv[k]=v;else delete rpv[k];rpvSave();delete rpStC[k];rpDet(k,0)});
 }
+// what does the node really hold? After a restart of the node (or after a guest login) our admin session is gone, whatever this page remembers
+async function rpSync(k,tab,my){
+ if(!rpo[k]||rpo[k].g||rpBusy||Date.now()-(rpSyT[k]||0)<4000)return;rpSyT[k]=Date.now();
+ try{
+  const r=await fetch('/api/rpt',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+  const ok=j.lk===k&&j.lr>=2,was=!!rpLost[k];
+  if(ok&&was)delete rpLost[k];else if(!ok&&!was){rpLost[k]=true;delete rpStC[k]}else return;
+  if(my===rpTok&&rpCur===k&&!rpBusy)rpDet(k,tab,1);
+ }catch(e){}
+}
 function rpDet(k,tab,auto){
- rpCur=k;const my=++rpTok;rpBusy=false;tab=tab||0;
+ rpCur=k;const my=++rpTok;rpBusy=false;tab=tab||0;if(!auto)rpSync(k,tab,my);
  const kf=Object.keys(adv).find(x=>x.startsWith(k))||k,o=adv[kf]||{},nm=(rpo[k]&&rpo[k].n)||o.n||'?',adm=()=>!!rpo[k]&&!rpo[k].g&&!rpLost[k],tm=tab===2&&adm();
  $('cfg').classList.toggle('tmode',tm);
  if(rpCurT[k]!==tab){if(rpCurT[k]!==undefined)rpPrevT[k]=rpCurT[k];rpCurT[k]=tab}
@@ -3435,7 +3481,7 @@ function rpDet(k,tab,auto){
  const verBody=()=>rpVer[k]?'<div class="kv" style="min-height:58px"><span>Firmware</span><span style="text-align:right;word-break:break-word">'+esc(rpVer[k].t)+'<small>Bijgewerkt '+hm(rpVer[k].at)+'</small></span></div>':'<p class="cfh" style="margin:14px 18px">Nog niet opgehaald. Tik op het ververs-icoon.</p>';
  const ciBody=()=>rw('Naam',esc(nm))+rw('ID',esc(k))+rw('Rol','<span id="rpRo">'+(rpStC[k]?rpRole(rpStC[k].role):adm()?'beheerder':rpo[k]?'gast':'onbekend')+'</span>')+(o.t?rw('Laatst gehoord',ago(now-o.t)):'')+(o.la!=null?rw('Locatie',rpD(o.la,4)+', '+rpD(o.lo,4)+' '+rpMap(o)):'')+(rpStC[k]&&rpStC[k].fw?rw('Firmware-niveau',rpStC[k].fw):'')
   +'<div class="png"><div style="flex:1" id="rpPr"><div>Direct bereik</div><small>Test of de repeater jou direct hoort</small></div><button type="button" class="pg" id="rpPg">Ping</button></div>';
- h+='<div id="rpBhW">'+rpBeh(adm())+'</div>'
+ h+='<div id="rpBhW">'+rpBeh(adm(),rpIsLost(k))+'</div>'
   +rpCard('st','Status',{rf:1,open:!!rpOpen[k+'st']&&!!sc,body:sc?rpStRows(sc,rpStP[k]):'<p class="cfh" style="margin:14px 18px">Nog niet opgehaald. Tik op het ververs-icoon.</p>',sub:'Wordt alleen op verzoek opgehaald, zodat het mesh rustig blijft.'})
   +rpCard('nb','Buren',{rf:1,right:nc?nc.tot:'',open:!!rpOpen[k+'nb']&&!!nc,body:nbBody(),sub:'Andere repeaters die deze repeater direct hoort.'})
   +rpCard('ci','Contactinfo',{open:!!rpOpen[k+'ci'],body:ciBody(),sub:'Naam, rol, locatie en een test van het directe bereik.'})
@@ -3448,7 +3494,7 @@ function rpDet(k,tab,auto){
  const setOpen=id=>{const e=$('rc_'+id);e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+id]=true};
  const busy=(b,id)=>{rpBusy=b;$('rp').querySelectorAll('.rcf,#rpPg,#rpNbM').forEach(x=>{x.disabled=b});const f=id&&$('rp').querySelector('.rcf[data-f="'+id+'"]');if(f)f.classList.toggle('sp',b)};
  const bind=()=>{
-  const bh=$('rpBh');if(bh)bh.onclick=()=>rpLogin(k,nm,kf);
+  const bh=$('rpBh');if(bh)bh.onclick=()=>rpLogin(k,nm,kf,adm());
   const pd=$('rpPd');if(pd)pd.onclick=()=>rpRoute(k,nm);
   const m=$('rpNbM');if(m)m.onclick=()=>nbGo(true);
  };
@@ -3459,13 +3505,13 @@ function rpDet(k,tab,auto){
   const j=await rpReq('status',kf,'');if(!alive())return;
   if(j&&j.st===2){if(rpStC[k])rpStP[k]=rpStC[k];j.at=Date.now();rpStC[k]=j;cb('st').innerHTML=rpStRows(j,rpStP[k]);role(j);
    busy(false,'st')}
-  else{busy(false,'st');cb('st').innerHTML='<p class="cfh" style="margin:14px 18px">'+esc(j?'Geen antwoord van de repeater. Hij kan te ver weg zijn, of de klok van de node staat nog niet goed (de repeater weigert dan het inloggen). Probeer het opnieuw.':rpErr)+'</p>'+old}
+  else{busy(false,'st');cb('st').innerHTML='<p class="cfh" style="margin:14px 18px;color:#ff453a">'+esc(j?rpNoAns(j):rpErr)+'</p>'+old}
  }
  function role(j){
   if(j.role>=2)delete rpLost[k];else if(rpo[k]&&!rpo[k].g)rpLost[k]=true;   // we thought we were admin, but the repeater sees a guest
   if(j.role>=2&&(!rpo[k]||rpo[k].g)){rpo[k]={n:nm};rpoSave()}
   else if(j.role<2&&!rpo[k]){rpo[k]={n:nm,g:1};rpoSave()}   // looked at as a guest: stays in your list
-  $('rpBhW').innerHTML=rpBeh(adm());rpHelp();bind();const r=$('rpRo');if(r)r.textContent=rpRole(j.role);
+  $('rpBhW').innerHTML=rpBeh(adm(),rpIsLost(k));rpHelp();bind();const r=$('rpRo');if(r)r.textContent=rpRole(j.role);
  }
 async function verGo(){
   if(rpBusy)return;busy(true,'vr');setOpen('vr');const old=rpVer[k]?verBody():'';cb('vr').innerHTML='<p class="cfh" style="margin:14px 18px">Versie ophalen…</p>';

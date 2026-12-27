@@ -85,7 +85,7 @@ static float cpu_core[2] = {0, 0};        // percent busy per core, 1 minute ave
 
 /* ------------------------------ CONFIGURATION ------------------------------ */
 
-#define FIRMWARE_VER_TEXT "MC7580 v4.1"
+#define FIRMWARE_VER_TEXT "MC7580 v4.1.1"
 #ifndef GIT_COMMIT
   #define GIT_COMMIT "onbekend"      // set by scripts/progname.py
 #endif
@@ -1105,7 +1105,10 @@ static uint32_t rpt_ms = 0;
 static uint8_t rpt_via[4];                // manual route: 1-byte hashes of the repeaters in between (empty = let the mesh find it)
 static uint8_t rpt_via_n = 0;
 static bool rpt_via_set = false;         // the path in the repeater contact is a manual route (so it must go when the route is set back to automatic)
-static uint8_t rpt_retried = 0;         // an unanswered request is sent once more as flood (only when a learned path was used)
+static uint8_t rpt_retried = 0;         // an unanswered login, status or neighbours request is sent once more (after a short random pause; a learned path is forgotten first)
+static bool ntp_ok = false;             // the clock was set from internet time (declared here: the repeater code below reports it)
+static volatile uint8_t rpt_lo = 0;     // the last failure made us forget the login (for the web page: tell the person)
+static uint32_t rpt_hold = 0;           // moment before which a repeated request waits (random 1-3 s: two retries should not collide again)
 static bool rpt_logged = false;         // we are logged in at rpt_lkey (a repeater forgets us after a restart)
 static uint8_t rpt_lkey[32];
 static volatile uint8_t rpt_chain = 0;  // status (3) or neighbours (5) was asked: log in first, then ask
@@ -1487,6 +1490,16 @@ protected:
   // ---- repeater test ----
   uint8_t rpt_kind = 0;        // what we wait for: 1 ping, 2 login, 3 status, 4 command
   uint32_t rpt_tag = 0, rpt_auth = 0, rpt_t0 = 0, rpt_deadline = 0;
+  // How long we wait and when we send again follows the MeshCore One app (read from its source): one budget per request, inside it the same request goes out again
+  uint32_t rpt_end = 0, rpt_next = 0, rpt_gap = 0;   // end of the budget, moment of the next send, spacing between sends (ms)
+  uint8_t rpt_sends = 0, rpt_route = 0;              // sends so far, route of the first send (flood or direct)
+  uint32_t rpt_tags[8];                              // the tag of every send: an answer to an earlier send still counts
+  uint8_t rpt_ntags = 0;
+  bool rptTagOk(uint32_t tg) const {
+    if (tg == rpt_tag) return true;
+    for (uint8_t i = 0; i < rpt_ntags; i++) if (rpt_tags[i] == tg) return true;
+    return false;
+  }
   uint8_t rpt_ckey[32];        // the repeater contact we added ourselves (only one at a time)
   bool rpt_has_contact = false;
   static const char* rptRole(uint8_t perm) {
@@ -1498,6 +1511,7 @@ protected:
     if (rpt_kind == 2 && len >= 8 && data[4] == RESP_SERVER_LOGIN_OK) {
       rpt_wait = 0;
       rpt_logged = true;
+      rpt_retried = 0;            // logged in: a lost request after this gets its own second try
       memcpy(rpt_lkey, rpt_key, 32);
       rpt_role = data[7] & 3;
       rpt_fwl = len >= 13 ? data[12] : 0;
@@ -1511,7 +1525,7 @@ protected:
     } else if (rpt_kind == 5 && len >= 8) {
       uint32_t tg;
       memcpy(&tg, data, 4);
-      if (tg != rpt_tag) return;
+      if (!rptTagOk(tg)) return;
       rpt_wait = 0;
       uint16_t total, got;
       memcpy(&total, data + 4, 2);
@@ -1535,7 +1549,7 @@ protected:
     } else if (rpt_kind == 3 && len >= 4) {
       uint32_t tg;
       memcpy(&tg, data, 4);
-      if (tg != rpt_tag) return;
+      if (!rptTagOk(tg)) return;
       rpt_wait = 0;
       if (len < 4 + sizeof(RptStats)) {
         char hex[100];
@@ -1982,28 +1996,95 @@ public:
     }
   }
 
+  // one send of a login, status, neighbours request or command (also used for the resends inside the budget)
+  int rptSendReq(ContactInfo& c, uint8_t req, uint32_t& est) {
+    int rc;
+    if (req == 2) rc = sendLogin(c, rpt_arg, est);
+    else if (req == 3) rc = sendRequest(c, (uint8_t)0x01, rpt_tag, est);   // REQ_TYPE_GET_STATUS
+    else if (req == 5) {   // REQ_TYPE_GET_NEIGHBOURS: version 0, up to 14, from offset, strongest first, 4 bytes of each key, 4 random bytes
+      uint8_t rq[11] = { 0x06, 0, RPT_NB_PAGE, (uint8_t)(rpt_nb_off & 255), (uint8_t)(rpt_nb_off >> 8), 2, 4, 0, 0, 0, 0 };
+      getRNG()->random(rq + 7, 4);
+      rc = sendRequest(c, rq, sizeof(rq), rpt_tag, est);
+    }
+    else rc = sendCommandData(c, getRTCClock()->getCurrentTimeUnique(), 0, TXT_TYPE_CLI_DATA, rpt_arg, est);
+    if ((req == 3 || req == 5) && rc != MSG_SEND_FAILED && rpt_ntags < 8) rpt_tags[rpt_ntags++] = rpt_tag;
+    return rc;
+  }
+  // total wait per request (ms): login 40 s over flood, over a path 5 s + 5 s per hop (or 2.5 x the radio estimate, whichever is more), at most 40 s;
+  // status and neighbours 40 s; a command 10 s or 2 x the estimate, at most 40 s
+  static uint32_t rptBudget(uint8_t kind, int rc, uint32_t est, uint8_t plen) {
+    uint32_t hops = (plen == OUT_PATH_UNKNOWN) ? 0 : (plen & 63);
+    uint32_t b;
+    if (kind == 2) {
+      if (rc == MSG_SEND_SENT_FLOOD) return 40000;
+      b = est * 5 / 2;
+      if (b < 5000 + 5000 * hops) b = 5000 + 5000 * hops;
+    } else if (kind == 4) {
+      b = est * 2;
+      if (b < 10000) b = 10000;
+    } else return 40000;
+    return b > 40000 ? 40000 : b;
+  }
+  // spacing between two sends of the same request: login 1.25 x estimate (over flood at least 15 s), status and neighbours 2 x estimate (at least 1 s)
+  static uint32_t rptGap(uint8_t kind, int rc, uint32_t est) {
+    uint32_t g;
+    if (kind == 2) {
+      g = est * 5 / 4;
+      uint32_t fl = (rc == MSG_SEND_SENT_FLOOD) ? 15000 : 1000;
+      return g < fl ? fl : g;
+    }
+    g = est * 2;
+    return g < 1000 ? 1000 : g;
+  }
+
   // repeater test: take the request the console left, send it, and give up when no answer comes
   void rptTick() {
     uint32_t t = millis();
+    if (rpt_wait && rpt_next && (int32_t)(t - rpt_next) >= 0) {   // time to send the same request again (login 2 sends; status and neighbours 2 over flood, over a path as often as fits)
+      uint8_t maxs = (rpt_kind == 2 || rpt_route == MSG_SEND_SENT_FLOOD) ? 2 : 8;
+      if (rpt_sends < maxs && (int32_t)(rpt_end - t) >= (int32_t)(rpt_gap / 2)) {   // enough time left to wait for an answer
+        ContactInfo* c2 = lookupContactByPubKey(rpt_key, 32);
+        uint32_t e2 = 0;
+        if (c2 && rptSendReq(*c2, rpt_kind, e2) != MSG_SEND_FAILED) {
+          rpt_sends++;
+          if (rpt_sends >= maxs) {
+            rpt_next = 0;
+            if (rpt_kind != 2 && rpt_route == MSG_SEND_SENT_FLOOD && (int32_t)(rpt_deadline - (t + rpt_gap)) > 0) rpt_deadline = t + rpt_gap;   // last send over flood: wait one more spacing, then give up
+          } else rpt_next = t + rpt_gap;
+        } else rpt_next = t + rpt_gap;
+      } else rpt_next = 0;
+    }
     if (rpt_wait && (int32_t)(t - rpt_deadline) >= 0) {
       rpt_wait = 0;
       uint8_t ch = rpt_chain;
       ContactInfo* cc = lookupContactByPubKey(rpt_key, 32);
       bool had_path = cc && !rpt_via_set && cc->out_path_len != OUT_PATH_UNKNOWN;   // a learned path may be stale: forget it, the next send floods and learns a new one
       if (had_path) cc->out_path_len = OUT_PATH_UNKNOWN;
-      if (rpt_kind >= 2 && rpt_kind <= 3 || rpt_kind == 5) { rpt_logged = false; rpt_chain = 0; }   // log in again next time
-      if (had_path && !rpt_retried && rpt_kind >= 2 && rpt_kind != 4) {   // login, status, neighbours: safe to ask again at once (a command is not repeated)
+      rpt_chain = 0;
+      bool again = !rpt_retried && had_path && (rpt_kind == 2 || rpt_kind == 3 || rpt_kind == 5);   // like the MeshCore One app: a request over a learned path that stays unanswered is tried once more over flood (a command is not repeated)
+      if (rpt_kind == 2) rpt_logged = false;
+      else if ((rpt_kind == 3 || rpt_kind == 5) && !again) {   // silent twice: the repeater may have forgotten us. Only now forget the login, a lost packet alone is no reason to log in again
+        if (rpt_logged) rpt_lo = 1;
+        rpt_logged = false;
+      }
+      if (again) {
         rpt_retried = 1;
         rpt_req = (rpt_kind == 2 && ch) ? ch : rpt_kind;
+        uint32_t rnd;
+        getRNG()->random((uint8_t*)&rnd, 4);
+        rpt_hold = (t + 1000 + rnd % 2000) | 1;   // never 0: 0 means no pause
       } else {
-        RPT_FAIL("%s: geen antwoord (%s)\n", rpt_name, rpt_kind == 1 ? "ping" : rpt_kind == 2 ? "login" : rpt_kind == 3 ? "status" : rpt_kind == 5 ? "buren" : "opdracht");
+        RPT_FAIL("%s: geen antwoord na %u s (%s)%s%s\n", rpt_name, (unsigned)((t - rpt_t0) / 1000), rpt_kind == 1 ? "ping" : rpt_kind == 2 ? "login" : rpt_kind == 3 ? "status" : rpt_kind == 5 ? "buren" : "opdracht",
+                 rpt_lo ? ", uitgelogd" : "", ntp_ok ? "" : ", klok niet gesynchroniseerd");
       }
     }
+    if (rpt_req && rpt_hold && (int32_t)(t - rpt_hold) < 0) return;   // a repeated request waits for its random pause
+    rpt_hold = 0;
     uint8_t req = rpt_req;
     if (!req) return;
     rpt_req = 0;
     if ((req == 3 || req == 5) && !(rpt_logged && memcmp(rpt_lkey, rpt_key, 32) == 0)) { rpt_chain = req; req = 2; }   // status needs a login first (a guest login with a blank password also works)
-    if (req == 4 && !(rpt_logged && memcmp(rpt_lkey, rpt_key, 32) == 0)) { RPT_FAIL("%s: eerst inloggen\n", rpt_name); return; }
+    if (req == 4 && !(rpt_logged && rpt_role >= 2 && memcmp(rpt_lkey, rpt_key, 32) == 0)) { RPT_FAIL("%s: eerst inloggen als beheerder\n", rpt_name); return; }
     crumb(1);   // start of a repeater request
     ContactInfo* c = lookupContactByPubKey(rpt_key, 32);
     if (!c) {   // one repeater contact at a time: the old one goes
@@ -2042,19 +2123,18 @@ public:
       sendDirect(pkt, rpt_key, 1 << rpt_psz);
       est = 6000;
     } else {
-      int rc;
-      if (req == 2) rc = sendLogin(*c, rpt_arg, est);
-      else if (req == 3) rc = sendRequest(*c, (uint8_t)0x01, rpt_tag, est);   // REQ_TYPE_GET_STATUS
-      else if (req == 5) {   // REQ_TYPE_GET_NEIGHBOURS: version 0, up to 14, from offset, strongest first, 4 bytes of each key, 4 random bytes
-        uint8_t rq[11] = { 0x06, 0, RPT_NB_PAGE, (uint8_t)(rpt_nb_off & 255), (uint8_t)(rpt_nb_off >> 8), 2, 4, 0, 0, 0, 0 };
-        getRNG()->random(rq + 7, 4);
-        rc = sendRequest(*c, rq, sizeof(rq), rpt_tag, est);
-      }
-      else rc = sendCommandData(*c, getRTCClock()->getCurrentTimeUnique(), 0, TXT_TYPE_CLI_DATA, rpt_arg, est);
+      if ((req == 3 || req == 5) && !rpt_retried) rpt_ntags = 0;   // a new request: forget the tags of the previous one
+      int rc = rptSendReq(*c, req, est);
       if (rc == MSG_SEND_FAILED) { RPT_FAIL("%s: versturen mislukt\n", rpt_name); return; }
+      rpt_route = (uint8_t)rc;
+      rpt_sends = 1;
+      rpt_end = millis() + rptBudget(req, rc, est, c->out_path_len);
+      rpt_gap = rptGap(req, rc, est);
+      rpt_next = (req == 4) ? 0 : millis() + rpt_gap;   // a command is sent once
     }
     crumb(4);   // sent, waiting for the answer
-    rpt_deadline = millis() + est + 4000;
+    if (req == 1) { rpt_end = millis() + est + 4000; rpt_next = 0; }   // a ping: the time the radio gives plus a margin
+    rpt_deadline = rpt_end;
     rpt_wait = 1;
   }
 
@@ -2107,7 +2187,6 @@ MyMesh the_mesh(radio_driver, fast_rng, rtc_clock, tables);
 static AsyncWebServer server(80);
 static bool ap_mode = false;
 static bool fb_ap = false;   // emergency access point is on next to the (lost) wifi connection
-static bool ntp_ok = false;
 static String net_list;     // JSON array of scanned SSIDs
 
 // hand-over from the web task to loop()
@@ -2726,6 +2805,8 @@ static String rptCmd(String a) {
   xSemaphoreGive(mtx);
   rpt_op = req;
   rpt_retried = 0;
+  rpt_lo = 0;
+  rpt_hold = 0;
   rpt_chain = 0;
   if (req == 5) { rpt_nb_n = 0; rpt_nb_total = 0; int nbo = arg.toInt(); rpt_nb_off = (nbo > 0 && nbo < 4000) ? nbo : 0; }   // arg = where to start (0 = the strongest)
   rpt_state = 1;
@@ -3125,6 +3206,14 @@ static void setupWeb() {
     r->send(resp);
   });
 
+  server.on("/api/rptout", HTTP_POST, [](AsyncWebServerRequest* r) {   // forget the session at the repeater (the saved password stays)
+    if (denyAuth(r)) return;
+    if (denyCross(r)) return;
+    if (rpt_req || rpt_wait) { r->send(409, "text/plain", "er loopt nog een verzoek\n"); return; }
+    rpt_logged = false;
+    r->send(200, "application/json", "{\"ok\":1}");
+  });
+
   server.on("/api/rptpw", HTTP_POST, [](AsyncWebServerRequest* r) {   // keep (or forget, with an empty pw) a repeater password on the node
     if (denyAuth(r)) return;
     if (denyCross(r)) return;
@@ -3162,6 +3251,7 @@ static void setupWeb() {
     char b[1200];
     uint8_t st = rpt_state, op = rpt_op;
     int n = snprintf(b, sizeof(b), "{\"st\":%u,\"op\":%u,\"k\":\"%s\"", st, op, hexStr(rpt_key, 4).c_str());
+    if (rpt_logged) n += snprintf(b + n, sizeof(b) - n, ",\"lk\":\"%s\",\"lr\":%u", hexStr(rpt_lkey, 4).c_str(), rpt_role);   // the session the node really holds
     if (st == 2 && op == 1) n += snprintf(b + n, sizeof(b) - n, ",\"so\":%.1f,\"sb\":%.1f,\"ms\":%u", rpt_snr_out, rpt_snr_back, (unsigned)rpt_ms);
     if (st == 2 && op == 2) n += snprintf(b + n, sizeof(b) - n, ",\"role\":%u,\"fw\":%u", rpt_role, rpt_fwl);
     if (st == 2 && op == 3) {
@@ -3184,7 +3274,9 @@ static void setupWeb() {
         n += snprintf(b + n, sizeof(b) - n, "%s[\"%02x%02x%02x%02x\",%u,%d]", i ? "," : "", rpt_nb_id[i][0], rpt_nb_id[i][1], rpt_nb_id[i][2], rpt_nb_id[i][3], (unsigned)rpt_nb_ago[i], (int)rpt_nb_snr[i]);
       n += snprintf(b + n, sizeof(b) - n, "]");
     }
+    if (n > (int)sizeof(b) - 1) n = (int)sizeof(b) - 1;   // snprintf says what it would have written: keep sizeof(b)-n above zero
     if (st == 3) {
+      n += snprintf(b + n, sizeof(b) - n, ",\"lo\":%u,\"ntp\":%s", (unsigned)rpt_lo, ntp_ok ? "true" : "false");
       String e;
       xSemaphoreTake(mtx, portMAX_DELAY);
       e = String(rpt_out);
@@ -3192,6 +3284,7 @@ static void setupWeb() {
       e.trim();
       n += snprintf(b + n, sizeof(b) - n, ",\"err\":\"%s\"", jsonEsc(e.substring(0, 120).c_str()).c_str());
     }
+    if (n > (int)sizeof(b) - 1) n = (int)sizeof(b) - 1;
     snprintf(b + n, sizeof(b) - n, "}");
     AsyncWebServerResponse* resp = r->beginResponse(200, "application/json", b);
     resp->addHeader("Cache-Control", "no-store");
