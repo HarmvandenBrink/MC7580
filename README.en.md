@@ -15,7 +15,7 @@ Chat over a LoRa mesh, from your browser. MC7580 is firmware for the **Heltec V3
 
 > **Note:** this documentation is in English, but the web interface itself is still in Dutch. An English interface is something we may add later, if it can be done without making things slower or less reliable. No promises or dates.
 >
-> The web interface is in Dutch. Names in *italics* are the labels as you see them on screen, with an English translation in brackets where it helps.
+> Names in *italics* are the labels as they appear on screen, with an English translation in brackets where it helps.
 
 ## What you need
 - A **Heltec V3** with antenna (only this device is supported)
@@ -26,7 +26,7 @@ Chat over a LoRa mesh, from your browser. MC7580 is firmware for the **Heltec V3
 1. **Flash the firmware.** Download `mc7580-merged.bin` from [Releases](../../releases) and put it on your Heltec V3 (step by step in [TECHNISCH.en.md](TECHNISCH.en.md#flashing-and-updating)).
 2. **Connect to wifi.** On your phone choose the network `MC7580-Setup`, open <http://192.168.4.1> and pick your own wifi.
    If your wifi drops later (router or power off) and login with a password is on, the node starts an open emergency network `MC7580` after about a minute, reachable at <http://192.168.4.1>. Every 2 minutes it looks for your wifi (never while a phone is on the emergency network) and switches back as soon as it sees it. Without a password there is no emergency network.
-3. **Chat.** Then open <http://mc7580.local> in your browser. Choose a name in the settings and you can join in.
+3. **Chat.** Then open <http://mc7580.local> in your browser. Choose a name in the settings and you can join in. Two nodes on one network? Give each its own host name (Settings → Wifi, with Expert on): with `dwst` the address is <http://dwst.local>. Empty means `mc7580`.
 
 Tip: put the page on your home screen (Share → Add to Home Screen) and it opens like an app.
 
@@ -35,16 +35,16 @@ Tip: put the page on your home screen (Share → Add to Home Screen) and it open
 ### Groups (*Groepen*)
 - Join hashtag groups (like `#hiking`) and `public`. Create a group with **+ Nieuwe groep** (new group).
 - A **private group** with its own key can only be read by people who have the key.
-- The **region** (for example `nl-ut`) decides how far your message travels into the mesh.
+- The **region** (for example `nl-ut`) decides how far your message travels into the mesh. **Every group has its own region**: `#gelderland` can be `nl-ge`, `public` `nl` and `#markthuis` `nl-ut`. Choose it with the region button at the top of the group. That menu holds **one list of regions of your own, the same for every group**: you add one yourself (*Voeg toe*), tap a region to choose it for this group and remove it from the list with the cross. The region of every group is **kept**, also after the node restarts. At the bottom is the **default region**: private messages, adverts and groups without their own region use it (also shown under Settings → Messages).
 - You see how many new messages each group has. A **NIEUW** (new) line shows where you left off.
-- Swipe a message to the left to reply. On every message you can see via how many repeaters it arrived.
+- Swipe a message to the left to reply. Tap a message for its details: region, hops and, under **Gehoord via** (heard via), the repeaters it came through (tap a repeater for the full path). Of older messages only the first copy is kept; the screen says so.
 
 ### Messages (*Berichten*)
 - Send a **private message** to one person with **+ Nieuw bericht** (new message). Only the two of you can read it.
-- This works as soon as you have both received each other's **advert** (name and key). MC7580 sends your advert along automatically when you start a conversation. You can also send it yourself: open the list of your conversations (the *Berichten* tab) and tap *Mijn advert versturen* (send my advert) at the bottom. If an advert does not arrive, you can also enter the other person's name and key yourself under *Nieuw bericht*.
-- Two ticks ✓✓ mean the message has arrived. If it fails, the node tries a few more times.
+- This works as soon as you have both received each other's **advert** (name and key). MC7580 sends your advert along automatically when you start a conversation. You can also send it yourself: open the list of your conversations (the *Berichten* tab) and tap *Mijn advert versturen* (send my advert) at the bottom. If an advert does not arrive, you can also enter the other person's name and key yourself under *Nieuw bericht*, or paste the other person's `meshcore://` link there (name and key are filled in for you). You copy your own link with *Mijn contactlink kopiëren* (copy my contact link), under *Adverts* in the same list.
+- Two ticks ✓✓ mean the message has arrived. If it fails, the node tries a few more times. If the attempts over a known route fail, the node erases that route and sends the message as a flood. On a failed message the repeat button (↻) does that straight away and then tries three more floods, with a longer pause each time.
 - Tap the name at the top of a conversation for the **contact card**: give someone a name of your own, copy the key or look at the route.
-- Does an advert not arrive (for example because repeaters filter it or it only travels a few hops)? Choose *Naam en sleutel invoeren* (enter name and key) under **+ Nieuw bericht** and fill in the other person's name and public key yourself.
+- If an advert does not arrive (for example because repeaters filter it or it only travels a few hops), choose *Naam en sleutel invoeren* (enter name and key) under **+ Nieuw bericht** and fill in the other person's name and public key yourself.
 - At the bottom of the message list you find the **adverts** your node has heard.
 - If a sender included a **location** in their advert, a small **globe** appears behind their name in the chat. Tap it to open the location on the map (OpenStreetMap). Without a known location there is no globe.
 
@@ -54,19 +54,25 @@ Under Settings (*Instellingen*), in the **Expert** group, turn on **Repeaterbehe
 - Tap a repeater for its **status** (voltage, uptime, airtime, noise floor, counters, alerts), its **version**, the **neighbours** it hears and a **ping**. This works for every repeater.
 - With the **admin password** you can also **configure** the repeater: name and location, radio, behaviour, adverts, contact details, passwords and regions. Every card shows whether a change succeeded. If you know the MeshCore commands, you can also use the **CLI** (terminal).
 - Every command to a repeater takes a few seconds, because each request and each answer travels over LoRa.
+- **Notices in the status** are set by the repeater itself and stay until it restarts. They say that something happened at least once since the last restart, not that it is still going on:
+  - *Geheugen vol* (memory full): the repeater briefly had no room left for a packet.
+  - *Zond in drukte* (sent in busy air): it had to transmit while the channel was busy and waited too long.
+  - *Radio even doof* (radio briefly deaf): the radio was not in receive mode for more than 8 seconds, for example after a long transmission or a lot of traffic. If the *Ontvangen* (received) count keeps rising afterwards it was a short hiccup. If it stands still while the mesh is busy, restart the repeater.
+  - *Interne melding* (internal notice): another internal error flag of the repeater.
 - The admin password is stored on the node, so you only enter it once. Your phone never sees it. The node logs in again by itself, also after a repeater restart and on another phone. You can erase it under the repeater with *Bewaard wachtwoord wissen* (erase saved password). Anyone who can open the page can then manage the repeater, so also turn on the *Inlogwachtwoord* (login password) under Settings → Beveiliging (security).
 
 ### Good to know
 - Your phone keeps the latest messages, even if you switch the node off.
 - In the settings you find your name, the radio, wifi and a backup of your key. The list of adverts you have heard (*Adverts bekijken*) is under your conversations.
 - On the Heltec's small screen you see the wifi network and the address for the first 30 seconds.
+- **Busy bar:** below the status line at the top there is a thin bar that shows how busy the air is. The node adds up the airtime of all packets it heard in the last minute, from all groups. The colour goes from green (under 5%) through yellow (5 to 10%) and orange (10 to 15%) to red (over 15%). It is an estimate of what your node receives, not a measurement of the whole network. On a computer you see the percentage when you hover over the bar.
 - **Notifications:** go to Settings → *Meldingen*.
   - **Browser notifications** (*Browsermeldingen*): turn the switch on and you hear a tone and see the number of new messages in the tab title. This only works while the page is open. On an iPhone or iPad, iOS pauses the page as soon as you switch to another app or lock the screen.
   - **Push to your phone (optional):** if you also want a notification when the page is closed, you can use the free app **ntfy**, made by a third party. Install the app, enter a server (for example ntfy.sh) and a topic under *Push naar je telefoon*, and the node sends the notification there. Without those details the node does nothing with the internet.
     - **Per group or conversation:** for a group you only get a push when someone mentions you with @name (switch *Push bij @naam* in the group's expanded menu, on by default). A private conversation sends a push for every message if you turn it on there (off by default).
     - **Privacy:** the notification never contains the text or the sender, only "Je bent genoemd in #group" (you were mentioned) or "Nieuw privébericht" (new private message). The connection is encrypted, but the server's certificate is not checked.
 - **Tidy settings:** the groups in Settings (Radio, Berichten, Meldingen, Weergave, Wifi, Beveiliging and Expert) are closed. Tap a group to open it; only one group is open at a time.
-- **Login password** (*Inlogwachtwoord*): if you want only you to be able to use your node, turn on the *Inlogwachtwoord* switch under Settings → Beveiliging and type the password twice. After that you log in to the node again with the password you just made. Your phone remembers it, so you only do this once. With the lock at the top left (in the list of groups) you lock the page again; you then have to log in again. Lost the password? Unplug the node and plug it in again: for the first five minutes the login screen shows the button *Wachtwoord resetten* (reset password).
+- **Login password** (*Inlogwachtwoord*): if you want to be the only one who can use your node, turn on the *Inlogwachtwoord* switch under Settings → Beveiliging and type the password twice. After that, log in to the node again with the password you just created. Your phone remembers it, so you only do this once. With the lock at the top left (in the list of groups) you lock the page again, so you have to log in again. Lost the password? Unplug the node and plug it in again: for the first five minutes the login screen shows the button *Wachtwoord resetten* (reset password).
 - **Expert** (Settings → Expert): turn on the *Expert instellingen* switch and the normal settings are extended with:
   - Radio: transmit power and channel check (CAD)
   - Berichten: path hash size
@@ -87,7 +93,7 @@ This is a hobby project, provided as is (see `license.txt`: without any warranty
 - Your messages are stored on your own phone. The node only keeps them in working memory, and after a restart they are gone.
 - The node does not send a location. An advert contains only your name and your public key.
 - If you turn on **push (ntfy)** this changes: the node then connects to the ntfy server you enter. That service belongs to a third party and sees your IP address, your topic and when a notification comes. The notification itself never contains the message text or the sender, only "Je bent genoemd in #group" or "Nieuw privébericht". Choose a topic nobody can guess, because anyone who knows the topic can read along. Turn push off and the node again does nothing with the internet except the clock.
-- A repeater password is, if you choose so, kept in your node's memory. You can erase it at any time.
+- If you choose to, the node keeps a repeater password in its flash memory. You can erase it at any time.
 
 All details are in [TECHNISCH.en.md](TECHNISCH.en.md#privacy).
 
@@ -97,4 +103,8 @@ All details are in [TECHNISCH.en.md](TECHNISCH.en.md#privacy).
 Want to read or change the code? [CODE.en.md](CODE.en.md) explains what each part does and why it is built that way.
 
 ## Thanks and licences
+**Testers and contributors:**
+- **KH**: testing and proofreading the English text
+- **MSJL**: the remark about the Dutch NTP server
+
 MC7580 is built on [MeshCore](https://github.com/meshcore-dev/MeshCore) (MIT, Scott Powell / rippleradios.com) and uses, among others, RadioLib, ESPAsyncWebServer, the Adafruit SSD1306/GFX libraries, Crypto, RTClib and Orson Peters' ed25519 (see `lib/ed25519/license.txt`), each under its own licence. All code in the web page is written from scratch. The design is inspired by well-known chat apps, but no code, font or imagery from other apps has been used, and MC7580 is not affiliated with them.

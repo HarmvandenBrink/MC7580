@@ -53,14 +53,15 @@ De node is bewust **dom en zuinig**: hij bewaart zo weinig mogelijk en de telefo
 | `lib/ed25519/` | Cryptografie voor sleutels en handtekeningen |
 | `arch/esp32/` | Eigen kopie van AsyncElegantOTA (updaten via `/update`) |
 | `platformio.ini` | Bouwinstellingen: board, radiopinnen, `-D`-vlaggen, bibliotheken |
+| `scripts/gzip-page.py` | Pakt `web_page.h` en `update_page.h` bij het bouwen in met gzip en schrijft `web_page_gz.h` en `update_page_gz.h` in de bouwmap (niet in de repo) |
 | `scripts/progname.py` | Zet de bestandsnaam `MC7580` en voegt de git-commit en bouwtijd toe als `GIT_COMMIT` en `BUILD_EPOCH` |
 | `scripts/merge-bin.py` | Maakt `MC7580-merged.bin` (bootloader + partities + app in één bestand voor adres `0x0`) |
 | `.github/workflows/build.yml` | Bouwt met PlatformIO op GitHub en maakt bij een tag een release |
 | `README.md`, `TECHNISCH.md`, `CODE.md` (elk ook als `.en.md`), `docs/` | Documentatie (Nederlands en Engels) en voorbeeldschermen |
 
-De build pakt van `app/` alleen `main.cpp` (zie `build_src_filter` in `platformio.ini`); `web_page.h`, `update_page.h` en `icon.h` komen mee via `#include`.
+De build pakt van `app/` alleen `main.cpp` (zie `build_src_filter` in `platformio.ini`); `icon.h` komt mee via `#include`. De twee pagina's gaan eerst door `scripts/gzip-page.py`: `main.cpp` neemt de ingepakte `web_page_gz.h` en `update_page_gz.h` op, en `web_page.h` zelf wordt dus niet meer meegecompileerd.
 
-**Waarom één bestand voor de pagina?** De pagina staat in het programma zelf en wordt direct uit het flashgeheugen verstuurd. Geen bestandssysteem, geen losse bestanden die uit de pas kunnen lopen, en geen enkel verzoek naar internet.
+**Waarom één bestand voor de pagina?** De pagina staat in het programma zelf (met gzip ingepakt, ongeveer 79 kB in plaats van 266 kB) en wordt direct uit het flashgeheugen verstuurd met `Content-Encoding: gzip`. Geen bestandssysteem, geen losse bestanden die uit de pas kunnen lopen, en geen enkel verzoek naar internet.
 
 ## Hoe de firmware draait: threads en overdracht
 
@@ -81,6 +82,7 @@ De mesh-code (`BaseChatMesh`, de contactenlijst, de radio) is niet thread-safe. 
 | `pending_conv` + `pc_op/pc_name/pc_key` | `/api/conv` | gesprek toevoegen (`op=1`) of verwijderen (`op=2`) |
 | `pending_dm` + `pd_key/pd_text` | `/api/dm` | privébericht versturen (`dmSend`) |
 | `pending_adv` | `/api/advert` | eigen advert versturen |
+| `pending_card` / `card_ready` | `/api/card` | eigen advert als hex-tekst maken (contactlink); de lus maakt hem, `GET /api/card` geeft hem |
 | `pending_switch` + `sw_*` | `/api/switch` | groep of regio wisselen (`applyChannel`) |
 | `pending_store` + `store_pending` | `/api/store` | favoriete groepen op de achtergrond beluisteren |
 | `pending_key` + `pk_*` | `/api/key` | privésleutel van een groep opslaan of wissen |
@@ -155,6 +157,8 @@ Per repeater twee tellers, bijgehouden in `hopStat()` vanuit `logRx` (dus vóór
 ### De RX-log (`rxlog[40]`)
 Een ringbuffer met de laatste 40 ontvangen pakketten en hun koptekst-details (type, route, pad, SNR). Dit voedt het scherm RX-log in de console. `rx_seq` telt door; record `n` staat in slot `(n-1) % RX_N`, zodat de pagina precies kan vragen "alles na nummer x".
 
+Voor het opslaan van de RX-log als JSON is er een tweede, optionele buffer (`rxraw`): standaard uit en dan is er niets gereserveerd. `POST /api/rxraw` (`on=1`) reserveert één blok van 16 kB (`rxRawSet`, weigert met 507 als er te weinig geheugen vrij is) en `logRxRaw` bewaart dan elk ontvangen pakket zoals het binnenkwam (`rxRawAdd`): een byte-ring met een index van 160 records, waarbij de oudste plaatsmaken. `GET /api/rxraw?after=` geeft ze terug, hoogstens 20 per keer (`more`). Na een herstart is het weer uit. De pagina verzamelt ze tot 500 en maakt er `[{timestamp, snr, packet}]` van, hetzelfde formaat als de MeshCore-app.
+
 ### Kanaalbelasting (`air_ms`, `airAdd`)
 Elk ontvangen pakket telt zijn geschatte zendtijd (airtime) op in een emmer per seconde, over de laatste minuut. `airLoadTenths()` maakt daar een percentage van, dat de pagina als dun lijntje onder de statusbalk toont.
 
@@ -178,7 +182,7 @@ Elk ontvangen pakket telt zijn geschatte zendtijd (airtime) op in een emmer per 
 
 **Pakketten volgen (`tracks[16]`, `findTrack`).** Na het versturen onthoudt `trackLast()` de hash van het pakket bij het bericht-id. Zo herkent `logTx` wanneer het pakket de lucht in gaat en `logRx` wanneer een repeater het terugstuurt.
 
-**Regio's (scope).** Een regio is een transportcode die uit de naam wordt afgeleid: de sleutel is de eerste 16 bytes van SHA-256 van `"#" + naam`. Repeaters (MeshCore 1.10 en hoger) laten een pakket met een regiocode alleen door als ze die regio kennen. De node zet de code op elk uitgaand flood-pakket (`applyChannel`, `floodOut`).
+**Regio's (scope).** Een regio is een transportcode die uit de naam wordt afgeleid: de sleutel is de eerste 16 bytes van SHA-256 van `"#" + naam`. Repeaters (MeshCore 1.10 en hoger) laten een pakket met een regiocode alleen door als ze die regio kennen. De node zet de code op elk uitgaand flood-pakket (`applyChannel`, `floodOut`). **Per groep een eigen regio:** `prefs.scope` is de standaardregio (privéberichten, adverts, groepen zonder eigen regio). Daarnaast bewaart een tabel `gs_name[]`/`gs_scope[]` (max 16, bestand `/gscope`) de regio per groep. `groupScope(g)` geeft een **kopie** (`String`) van de regio van een groep, want de tabel kan verschuiven als er een regel verdwijnt; `gsSet`/`gsDel`/`gsFind` onderhouden hem. `applyChannel(kanaal, regio, standaard)` zet de regio van de groep waar je in zit, en `floodOut(pkt, vertraging, groep)` kiest bij elk uitgaand flood-pakket de regio van die groep (zonder groep: de standaardregio). `-` betekent bewust *geen regio*; leeg betekent *de standaardregio gebruiken*. Een antwoord op een binnengekomen flood (ACK en terugpad) gebruikt de regio van dat pakket (`reply_ctx`).
 
 ### Privéberichten (`Conv`, `dm*`)
 Hier zit het meeste werk. De gedachte: een privébericht heeft de **publieke sleutel** van de ander nodig, en die zit alleen in diens advert.
@@ -188,7 +192,8 @@ Hier zit het meeste werk. De gedachte: een privébericht heeft de **publieke sle
 - `dmCatch()`: komt er een advert van een mens binnen waarvan de naam overeenkomt met een wachtend gesprek, dan neemt de node de sleutel over en bewaart die.
 - `dmApplyContacts()`: zet de mensen uit `convs[]` als contact in de mesh (zonder bekende route: `OUT_PATH_UNKNOWN`). Wordt na elke wijziging aangeroepen.
 - `dmSend()`: versturen via `sendMessage`. De mesh kiest zelf: heeft hij een geleerde route, dan gaat het bericht direct, anders als flood. Het bericht komt meteen in het archief als "verzonden".
-- `dmTick()` (elke `loop()`): komt er binnen de verwachte tijd (+1 seconde) geen bevestiging, dan volgt een nieuwe poging. In totaal **drie pogingen**; de derde gaat altijd als flood, omdat de oude route verouderd kan zijn. Daarna staat het bericht als mislukt. De pagina toont een knop "Opnieuw".
+- `dmTick()` (elke `loop()`): komt er binnen de verwachte tijd (+1 seconde) geen bevestiging, dan volgt een nieuwe poging. Met een bekende route zijn dat **vier pogingen**: twee over de route, daarna wist de node de route en gaan er twee als flood weg (de oude route kan verouderd zijn). Zonder route zijn het drie floods. Daarna staat het bericht als mislukt. De pagina toont een herhaalknop (↻); die wist de route meteen en verstuurt **drie floods** (`o.manual`, `o.max = 3`), met pogingnummer `o.base + o.n` (`base` = het aantal herhalingen tot dan toe plus één). De pauze groeit: `(est + dm_wait_extra) × (1 + 0,5 × n)`. De wachttijd van een flood houdt rekening met de afstand: `floodWait()` neemt de lengte van de laatst geleerde route (`conv_hops[]`, ook nadat die gewist is), of anders het aantal hops van de laatste advert (`heard[].hops`), en rekent dezelfde formule als bij een direct pad. Met pogingnummer 0 zou het pakket bit voor bit gelijk zijn aan het eerste, en elke repeater die dat zag, gooit het weg (`wasSeen`, 160 hashes over type en inhoud). Boven 3 zit het nummer in een extra staartbyte (`composeMsgPacket`); is de tekst daarvoor te lang, dan valt `dmSend` terug op `att & 3`.
+- `onPeerDataRecv()`: een privébericht dat als flood binnenkomt, krijgt zijn bevestiging (ACK en terugpad) in **dezelfde regio**; kwam het zonder regio, dan gaat het antwoord zonder regio. Zo gaat een bevestiging niet verloren als beide nodes een andere standaardregio hebben. Alles wat de node zelf als privébericht of advert verstuurt, gaat met de standaardregio (`prefs.scope`); een groepsbericht met de regio van die groep (`gs_*`, bestand `/gscope`).
 - `dm_out[4]` (`DM_OUT_MAX`): de berichten die op een bevestiging wachten. Zijn alle plekken bezet, dan geeft de oudste het op.
 - `sendAdvert()`: eigen advert als flood (met de gekozen regio). Er zit **geen locatie** in, alleen naam en publieke sleutel.
 
@@ -218,6 +223,7 @@ De node doet voor de pagina wat de officiële MeshCore-app voor een repeater doe
 - OLED (128×64): toont de eerste 30 seconden de naam, het wifi-netwerk en het IP-adres. De PRG-knop wekt hem weer. Alleen opnieuw tekenen als er iets verandert (`oled_key`), om flikkeren en I²C-verkeer te sparen.
 
 ### Beveiliging van de webkant
+- **`host_name` / `hostNorm()` / `hostLoad()` / `hostSave()`**: de hostnaam van de node op het netwerk (`<naam>.local`). Staat in een eigen bestand `/hostname` (leeg of weg = `mc7580`), zodat de opgeslagen instellingen niet veranderen. `hostNorm` laat alleen `a-z`, `0-9` en `-` over. Gebruikt door `WiFi.setHostname`, `MDNS.begin` en het OLED-scherm; de pagina zet hem met de rest van de instellingen en hij werkt na het herstarten. Een naam zonder punt of met `.local` slaagt in `crossSite()`.
 - **`crossSite()` / `denyCross()`**: een pagina op internet zou je browser kunnen laten sturen naar `http://mc7580.local`. Verzoeken die van een andere site komen (`Sec-Fetch-Site`), met een vreemde `Origin`, of met een hostnaam die niet de node zelf is (tegen DNS-rebinding), worden geweigerd. Geldig zijn een IP-adres, `mc7580.local` of een naam zonder punt. Voor de schrijfroutes staat dit altijd aan. De leesroutes met berichten en gesprekken (`/api/messages`, `/api/msg`, `/api/convs`, `/api/adverts`) gaan door `denyRead()`, dat de controle alleen toepast als je `set crosssite on` in de console hebt gezet (`cross_read`, standaard uit, bewaard als derde byte van `/radiox`). Dat is een keuze omdat een hostnaam met een punt dan ook het lezen blokkeert; een IP-adres en `mc7580.local` werken altijd.
 - **De lock** (`lock_on`, `isLocked`, `denyLocked`): vergrendeld laat de node alleen nog lezen, versturen en wisselen tussen bekende groepen en regio's toe. Het wachtwoord staat alleen als hash (SHA-256 met een voorvoegsel) in `/lock`. Een foute poging vertraagt 3 seconden (`lock_cool`). Ontgrendeld blijft 10 minuten geldig en wordt bij gebruik verlengd. Uitleg voor gebruikers staat in [TECHNISCH.md](TECHNISCH.md#toegang-en-vergrendelen).
 - **`heapLow()`**: zakt het vrije geheugen onder de 30 kB, dan weigeren de grotere routes met 503 in plaats van de node te laten vastlopen.
@@ -251,7 +257,8 @@ Radio → `logRxRaw` (signaal) → `logRx` (RX-log, kijklijsten) → de mesh ont
 1. Beide kanten hebben elkaars advert nodig. Bij "Nieuw bericht" kies je iemand uit de gehoorde adverts ("Chat"), of je tikt op "Chat" bij "nog geen advert" en de node wacht tot die advert binnenkomt (`dmCatch`). Kent de pagina de sleutel al, bijvoorbeeld omdat je naam en sleutel zelf invulde, dan gaat `dmStart` direct met `op=add` en `k=` naar `/api/conv`.
 2. De pagina stuurt ook je eigen advert, hooguit één keer per minuut, zodat de ander jou ook kan vinden.
 3. Versturen: `POST /api/dm` → `pending_dm` → `dmSend` → `sendMessage`.
-4. De ander stuurt een bevestiging. `processAck` zet het bericht op **aangekomen** (✓✓). Zonder bevestiging volgen `dmTick`-pogingen, de laatste als flood.
+4. De ander stuurt een bevestiging. `processAck` zet het bericht op **aangekomen** (✓✓). Zonder bevestiging volgen `dmTick`-pogingen: eerst over de route, daarna als flood.
+5. Wat er over de lucht gaat (tijdstip, pogingnummer, ACK-hash, dubbele pakketten, regio) staat in `TECHNISCH.md`, onder *Privéberichten onder de motorkap*. Er is geen bericht-id: `DmOut.id` is het lokale nummer van de bubbel, `DmOut.ts` het tijdstip dat in alle pogingen gelijk blijft, `DmOut.acks[]` de verwachte ACK per poging.
 
 ## Opslag: wat staat waar
 
@@ -269,7 +276,8 @@ Radio → `logRxRaw` (signaal) → `logRx` (RX-log, kijklijsten) → de mesh ont
 | Auto-herhalen aan/uit | Node, flash | `/retry` | ja |
 | Pad-hashgrootte (1 tot 3) | Node, flash | `/pathhash` (2 bytes) | ja |
 | Radio-extra's (zendvermogen, CAD, `crosssite`) | Node, flash | `/radiox` (3 bytes) | ja |
-| Favorieten (groepen en regio's) | Node, flash | `/favs.json` | ja |
+| Favorieten (groepen) en je eigen lijst met regio's | Node, flash | `/favs.json` | ja |
+| Regio per groep (`gs_name`/`gs_scope`, max `GS_MAX` = 16) | Node, flash | `/gscope` | ja |
 | Push (ntfy): server en topic; stand per groep of gesprek | Node, flash | `/ntfy`, `/ntfyg` | ja |
 | Berichten (max 200) | Node, RAM | `msgs[]` | **nee** |
 | Gehoorde adverts (max 64) | Node, RAM | `heard[]` | **nee** |
@@ -304,10 +312,10 @@ Alles wat de pagina nodig heeft. Alle POST-routes gaan door `denyCross`. Wat ins
 
 | Route | Wat |
 |---|---|
-| `GET /` | De pagina. Met `ETag` (bouwdatum), zodat de browser hem bewaart en de node bij een gelijke versie met 304 antwoordt |
+| `GET /` | De pagina, met gzip. Met `ETag` (bouwdatum), zodat de browser hem bewaart en de node bij een gelijke versie met 304 antwoordt |
 | `GET /icon.png`, `/apple-touch-icon*.png`, `/favicon.ico` | Het logo |
 | `GET /ping` | Kleine test of de node bereikbaar is |
-| `GET /api/state` | Naam, groep, regio, radio, wifi, klok, belasting, versie, geheugen (`ht` totaal, `hf` vrij, `hm` laagste vrije hoeveelheid sinds de start), `ph` pad-hashgrootte, `tx`, `cad`, `xs` (cross-site) en `lo` (slot aan) voor de Expert-instellingen, CPU, namen van privégroepen |
+| `GET /api/state` | Naam, groep, regio, radio, wifi, klok, belasting, versie, geheugen (`ht` totaal, `hf` vrij, `hm` laagste vrije hoeveelheid sinds de start), `ph` pad-hashgrootte, `tc` chiptemperatuur (tienden °C) en `bv` accuspanning (mV), beide elke 10 seconden in `loop()` gemeten (0 = nog niet), `tx`, `cad`, `xs` (cross-site) en `lo` (slot aan) voor de Expert-instellingen, CPU, namen van privégroepen |
 | `GET /api/messages?after=&ch=` | Berichten van één groep of gesprek na een id, **hooguit 50** per keer (`more` zegt of er meer is), plus statusupdates (`upd`) van de laatste 30 eigen berichten |
 | `GET /api/msg?i=` | Details van één bericht: pad, echo's, signaal |
 | `GET /api/seen` | Wat de node op de radio hoort: tellers per groep en regio |
@@ -315,14 +323,16 @@ Alles wat de pagina nodig heeft. Alle POST-routes gaan door `denyCross`. Wat ins
 | `GET/POST /api/push`, `POST /api/pushmode`, `POST /api/pushtest` | Push (ntfy): server en topic (`/ntfy`), stand per groep of gesprek (`/ntfyg`: `0`/`1`/`2` + naam, alleen wat afwijkt van de standaard: groep `2` = alleen bij @naam, gesprek `0`; een oude groepsstand `1` telt als `2`, gesprek = `@` + 8 hex), testmelding. `pushNote()` wordt aangeroepen na `addMsg` in beide ontvangsthaken; een kleine wachtrij (4) en een korte taak (`pushTask`, 10 kB stack) doen het versturen met `HTTPClient` (https zonder certificaatcontrole, `http://` kan ook). Er is geen RAM-tabel: de stand wordt per bericht uit het bestand gelezen |
 | `GET/POST /api/favs` | Favorieten bewaren op de node (`/favs.json`), zodat ze op elke telefoon staan |
 | `POST /api/store` | Welke groepen op de achtergrond meeluisteren |
-| `POST /api/switch` | Van groep of regio wisselen |
+| `POST /api/switch` | Van groep wisselen (`channel`), de regio van een groep instellen (`scopeset=1&scope=…&for=`) of de standaardregio (`defset=1&scope=…`) |
 | `POST /api/key`, `/api/keyget` | Privésleutel van een groep zetten of opvragen |
 | `GET /api/adverts` | De gehoorde adverts |
 | `GET /api/convs` | De gesprekken met teller, laatste bericht en route |
 | `POST /api/conv` | Gesprek toevoegen of verwijderen |
 | `POST /api/dm` | Privébericht versturen (ook voor de knop "Opnieuw": de pagina stuurt de tekst nog eens) |
 | `POST /api/advert` | Eigen advert versturen |
+| `POST /api/card`, `GET /api/card` | Eigen advert als hex-tekst (de pagina zet `meshcore://` ervoor) |
 | `POST /api/retry` | Auto-herhalen van groepsberichten aan of uit (`on=1`/`0`) |
+| `POST /api/resend` | Eén keer met de hand herhalen (`id`); mag één keer per 2 s, de teller loopt door |
 | `POST /api/hash` | Pad-hashgrootte zetten (`v=1`, `2` of `3`) |
 | `GET/POST /api/rptpw` | Bewaard repeaterwachtwoord: POST bewaart of wist (`k`, `pw`), GET geeft alleen welke repeaters er een hebben. Bij `POST /api/rpt` met `op=login` en `s=1` gebruikt de node het bewaarde wachtwoord |
 | `GET/POST /api/rpt` | Repeaterbeheer: POST doet een aanvraag (`op`, `k`, `a`, `v`), GET geeft de stand en het antwoord |
@@ -331,6 +341,7 @@ Alles wat de pagina nodig heeft. Alle POST-routes gaan door `denyCross`. Wat ins
 | `POST /api/id/export`, `/api/id/import` | Back-up en herstel van de sleutel |
 | `GET /api/auth`, `POST /api/login`, `/api/logout`, `/api/loginset` | Inloggen (eigen wachtwoord, los van `settings.lock`). Alle andere routes (behalve `/`, `/ping` en de icoontjes) geven `401` als inloggen aan staat en de cookie `mc` ontbreekt (`denyAuth` bovenaan elke route). In de pagina vangt een omwikkelde `fetch` elke `401` op en toont `#lgn`; `#lkb` is het slot links boven |
 | `GET /api/log?after=`, `GET /api/rx`, `POST /api/cmd` | De console: log, RX-log en opdrachten |
+| `GET /api/rxraw?after=`, `POST /api/rxraw` | Ruwe pakketten voor de JSON-export van de RX-log; aan of uit (`on=1`/`0`), standaard uit |
 | `GET /api/hops`, `POST /api/hops` | Scherm Ontvangst statistieken: tellers per repeater; POST wist ze |
 | `GET /api` | Overzicht van de diagnose-routes. Staat **bewust als laatste**, anders vangt hij ook de routes eronder af |
 | `/update` | De pagina komt uit `app/update_page.h` (een eigen pagina die vóór die van de bibliotheek wordt geregistreerd); het uploaden zelf (POST) doet AsyncElegantOTA. Achter `otaGate`: alleen als de node niet vergrendeld is, je ingelogd bent en het verzoek niet van een andere site komt. De pagina rekent de MD5 zelf uit (de bibliotheek eist die), controleert dat het bestand met de byte `0xE9` begint, volgt de voortgang en wacht met `/ping` tot de node weer terug is |

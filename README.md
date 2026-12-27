@@ -22,7 +22,7 @@ Chat via LoRa-mesh, vanuit je browser. MC7580 is firmware voor de **Heltec V3** 
 1. **Flash de firmware.** Download `mc7580-merged.bin` bij [Releases](../../releases) en zet die op je Heltec V3 (stap voor stap in [TECHNISCH.md](TECHNISCH.md#flashen-en-updaten)).
 2. **Verbind met wifi.** Kies op je telefoon het netwerk `MC7580-Setup`, open <http://192.168.4.1> en kies je eigen wifi.
    Valt je wifi later weg (router of stroom uit) en staat inloggen met wachtwoord aan, dan zet de node na ongeveer een minuut een open noodnetwerk `MC7580` aan, bereikbaar op <http://192.168.4.1>. Elke 2 minuten zoekt hij je wifi (nooit zolang er een telefoon op het noodnetwerk zit) en schakelt terug zodra hij die ziet. Zonder wachtwoord komt er geen noodnetwerk.
-3. **Chat.** Open daarna <http://mc7580.local> in je browser. Kies een naam bij de instellingen en je kunt meepraten.
+3. **Chat.** Open daarna <http://mc7580.local> in je browser. Kies een naam bij de instellingen en je kunt meepraten. Twee nodes op één netwerk? Geef ze elk een eigen hostnaam (Instellingen → Wifi, met Expert aan): bij `dwst` is het adres <http://dwst.local>. Leeg laten betekent `mc7580`.
 
 Tip: zet de pagina op je beginscherm (Deel → Zet op beginscherm), dan opent hij als een app.
 
@@ -31,14 +31,14 @@ Tip: zet de pagina op je beginscherm (Deel → Zet op beginscherm), dan opent hi
 ### Groepen
 - Praat mee in hashtag-groepen (zoals `#wandelen`) en in `public`. Een groep maak je met **+ Nieuwe groep**.
 - Een **privégroep** met een eigen sleutel is alleen te lezen voor wie de sleutel heeft.
-- De **regio** (bijvoorbeeld `nl-ut`) bepaalt hoe ver je bericht de mesh in gaat.
+- De **regio** (bijvoorbeeld `nl-ut`) bepaalt hoe ver je bericht de mesh in gaat. **Elke groep heeft zijn eigen regio**: `#gelderland` kan `nl-ge` zijn, `public` `nl` en `#markthuis` `nl-ut`. Je kiest hem met de regio-knop bovenin de groep. Daar staat **één eigen lijst met regio's, voor alle groepen dezelfde**: je voegt er zelf een toe (*Voeg toe*), tikt op een regio om hem voor deze groep te kiezen en haalt hem met het kruisje weer uit de lijst. De regio van elke groep blijft **bewaard**, ook na een herstart van de node. Onderaan staat de **standaardregio**: die gebruiken privéberichten, adverts en groepen zonder eigen regio (ook te zien bij Instellingen → Berichten).
 - Je ziet per groep hoeveel nieuwe berichten er zijn. Een **NIEUW**-lijn laat zien waar je gebleven was.
-- Veeg een bericht naar links om erop te antwoorden. Bij elk bericht zie je via hoeveel repeaters het kwam.
+- Veeg een bericht naar links om erop te antwoorden. Tik op een bericht voor de details: regio, hops en onder **Gehoord via** de repeaters waarlangs het kwam (tik op een repeater voor het volledige pad). Van oudere berichten is alleen de eerste kopie bewaard; dat staat er dan bij.
 
 ### Berichten
 - Stuur een **privébericht** aan één persoon met **+ Nieuw bericht**. Alleen jullie tweeën kunnen het lezen.
-- Dit werkt zodra jullie elkaars **advert** (naam en sleutel) hebben ontvangen. MC7580 stuurt jouw advert automatisch mee als je een gesprek begint. Zelf sturen kan ook: open de lijst met je gesprekken (tabblad *Berichten*) en tik onderaan op *Mijn advert versturen*. Komt een advert niet aan, dan kun je de naam en sleutel van de ander ook zelf invullen bij *Nieuw bericht*.
-- Twee vinkjes ✓✓ betekenen dat het bericht is aangekomen. Lukt het niet, dan probeert de node het een paar keer opnieuw.
+- Dit werkt zodra jullie elkaars **advert** (naam en sleutel) hebben ontvangen. MC7580 stuurt jouw advert automatisch mee als je een gesprek begint. Zelf sturen kan ook: open de lijst met je gesprekken (tabblad *Berichten*) en tik onderaan op *Mijn advert versturen*. Komt een advert niet aan, dan kun je de naam en sleutel van de ander ook zelf invullen bij *Nieuw bericht*, of daar de `meshcore://`-link van de ander plakken (naam en sleutel worden dan ingevuld). Jouw eigen link kopieer je met *Mijn contactlink kopiëren*, onder *Adverts* in dezelfde lijst.
+- Twee vinkjes ✓✓ betekenen dat het bericht is aangekomen. Lukt het niet, dan probeert de node het een paar keer opnieuw. Zijn de pogingen over een bekende route mislukt, dan wist de node die route en gaat het bericht als flood. Bij een mislukt bericht doet de herhaalknop (↻) dat meteen en probeert daarna nog drie keer als flood, met steeds een langere pauze.
 - Tik bovenin een gesprek op de naam voor het **contactkaartje**: geef iemand een eigen naam, kopieer de sleutel of bekijk de route.
 - Komt een advert niet aan (bijvoorbeeld omdat repeaters hem filteren of hij maar een paar hops ver komt)? Kies bij **+ Nieuw bericht** voor *Naam en sleutel invoeren* en vul de naam en de publieke sleutel van de ander zelf in.
 - Onderaan de lijst met berichten staan de **adverts** die je node gehoord heeft.
@@ -50,12 +50,18 @@ Zet bij Instellingen, in de groep **Expert**, **Repeaterbeheer** aan (dat kan oo
 - Tik op een repeater voor de **status** (spanning, bedrijfstijd, zendtijd, ruisvloer, aantallen, meldingen), de **versie**, de **buren** die hij hoort en een **ping**. Dat werkt voor elke repeater.
 - Met het **beheerderswachtwoord** kun je de repeater ook **instellen**: naam en plaats, radio, gedrag, adverts, contactgegevens, wachtwoorden en regio's. Elke kaart laat zien of een wijziging is gelukt. Wie de opdrachten van MeshCore kent, kan ook de **CLI** (terminal) gebruiken.
 - Elke opdracht aan een repeater duurt een paar seconden, want vraag en antwoord gaan over LoRa.
+- **Meldingen in de status** laat de repeater zelf zetten en ze blijven staan tot hij herstart. Ze zeggen dus dat iets sinds de laatste herstart minstens één keer is gebeurd, niet dat het nu nog speelt:
+  - *Geheugen vol*: de repeater had even geen ruimte meer voor een pakket.
+  - *Zond in drukte*: hij moest zenden terwijl het kanaal bezet was en wachtte te lang.
+  - *Radio even doof*: de radio stond langer dan 8 seconden niet in ontvangst, bijvoorbeeld na een lange zending of veel verkeer. Loopt het getal bij *Ontvangen* daarna gewoon door, dan was het een korte hapering. Staat dat getal stil terwijl het druk is, herstart dan de repeater.
+  - *Interne melding*: een andere interne foutmelding van de repeater.
 - Het beheerderswachtwoord wordt op de node bewaard, dus je vult het maar één keer in. Je telefoon krijgt het nooit te zien. De node logt zelf weer in, ook na een herstart van de repeater en op een andere telefoon. Wissen kan onder de repeater met *Bewaard wachtwoord wissen*. Wie de pagina kan openen, kan de repeater dan beheren: zet daarom bij Instellingen → Beveiliging het *Inlogwachtwoord* aan.
 
 ### Handig om te weten
 - Je telefoon bewaart de laatste berichten, ook als je de node uitzet.
 - Bij de instellingen vind je je naam, de radio, wifi en een back-up van je sleutel. De lijst met adverts die je gehoord hebt (*Adverts bekijken*) staat onder je gesprekken.
 - Op het kleine schermpje van de Heltec zie je de eerste 30 seconden het wifi-netwerk en het adres.
+- **Drukte-streep:** onder de statusregel bovenin zie je een dunne streep die laat zien hoe druk het in de lucht is. De node telt de zendtijd van alle pakketten die hij de laatste minuut hoorde, van alle groepen. De kleur gaat van groen (onder 5%) via geel (5 tot 10%) en oranje (10 tot 15%) naar rood (boven 15%). Het is een schatting van wat jouw node ontvangt, dus geen meting van het hele netwerk. Op een computer zie je het percentage als je de muis boven de streep houdt.
 - **Meldingen:** ga naar Instellingen → Meldingen.
   - **Browsermeldingen:** zet de schakelaar aan en je hoort een toon en ziet het aantal nieuwe berichten in de titel van het tabblad. Dit werkt alleen zolang de pagina open staat. Op een iPhone of iPad pauzeert iOS de pagina zodra je naar een andere app gaat of het scherm vergrendelt.
   - **Push naar je telefoon (optioneel):** wil je ook een melding als de pagina dicht is, dan kan dat via de gratis app **ntfy** van een derde partij. Installeer de app, vul bij *Push naar je telefoon* een server (bijvoorbeeld ntfy.sh) en een topic in, en de node stuurt de melding daarheen. Zonder die gegevens doet de node niets met internet.
@@ -93,4 +99,8 @@ In [TECHNISCH.md](TECHNISCH.md) staat alles voor wie dieper wil: flashen en upda
 Wil je de code lezen of aanpassen? In [CODE.md](CODE.md) staat wat elk onderdeel doet en waarom het zo is gebouwd.
 
 ## Dank en licenties
+**Testers en meedenkers:**
+- **KH**: testen en het nalezen van de Engelse tekst
+- **MSJL**: de opmerking over de Nederlandse NTP-server
+
 MC7580 is gebouwd op [MeshCore](https://github.com/meshcore-dev/MeshCore) (MIT, Scott Powell / rippleradios.com) en gebruikt onder meer RadioLib, ESPAsyncWebServer, de Adafruit SSD1306/GFX-bibliotheken, Crypto, RTClib en Orson Peters' ed25519 (zie `lib/ed25519/license.txt`), elk onder hun eigen licentie. Alle code in de webpagina is zelf geschreven. De vormgeving is geïnspireerd door bekende chat-apps, maar er is geen code, lettertype of beeldmateriaal van andere apps gebruikt, en MC7580 heeft er geen verband mee.

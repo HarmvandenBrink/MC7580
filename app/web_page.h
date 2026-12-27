@@ -14,9 +14,9 @@ static const char WEB_PAGE[] PROGMEM = R"rawliteral(<!doctype html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" href="/icon.png">
 <meta name="apple-mobile-web-app-title" content="MC7580">
 <style>
-:root{--gb:#f2f2f7;--gc:#fff;--ge:#f2f2f7;--gec:#fff;--gi:#f2f2f7;--bg:#fff;--fg:#1b1b1b;--mut:#6b6b6b;--card:#f2f2f4;--acc:#4a46b0;--btn:#5b57c4;--mine:#5b57c4;--bd:#d9d9de;--bub:#f2f2f4;--lst:#fff;--warn:#fff3cd;--ok:#1a8f3c}
-:root:not([data-theme=dark]) .row{--nl:36%;--al:88%}
-:root[data-theme=dark]{--gb:#000;--gc:#1c1c1e;--ge:#1c1c1e;--gec:#2c2c2e;--gi:#2c2c2e;--bg:#111214;--fg:#eee;--mut:#9a9aa2;--card:#1d1e22;--acc:#9a97f2;--btn:#5b57c4;--bd:#33343a;--bub:#2c2c2e;--lst:#000;--mine:#5b57c4;--warn:#4a3c10;--ok:#4cc46f}
+:root{--gb:#f2f2f7;--gc:#fff;--gec:#fff;--gi:#f2f2f7;--bg:#fff;--fg:#1b1b1b;--mut:#6b6b6b;--card:#f2f2f4;--acc:#4a46b0;--btn:#5b57c4;--mine:#5b57c4;--bd:#d9d9de;--bub:#f2f2f4;--lst:#fff;--warn:#fff3cd;--ok:#1a8f3c}
+:root:not([data-theme=dark]) .row{--nl:36%}
+:root[data-theme=dark]{--gb:#000;--gc:#1c1c1e;--gec:#2c2c2e;--gi:#2c2c2e;--bg:#111214;--fg:#eee;--mut:#9a9aa2;--card:#1d1e22;--acc:#9a97f2;--btn:#5b57c4;--bd:#33343a;--bub:#2c2c2e;--lst:#000;--mine:#5b57c4;--warn:#4a3c10;--ok:#4cc46f}
 *{box-sizing:border-box}
 html{height:100%;overflow:hidden;overscroll-behavior-x:none;background:var(--lst)}
 body{position:fixed;top:0;left:0;right:0;height:100%;margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
@@ -53,7 +53,7 @@ body.ddopen #cog{margin-left:auto}
 @keyframes ddbout{to{opacity:0}}
 #dd{animation:ddin .24s cubic-bezier(.2,.9,.25,1)}
 @media(min-width:900px){#dd.cv{position:relative}#dd.cv::after,#dd.cv::before{content:'';position:absolute;right:0;bottom:0;width:240px;height:110px;box-sizing:border-box;border-radius:0 0 22px 0;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%),linear-gradient(to left,#000 0,#000 35%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%),linear-gradient(to left,#000 0,#000 35%,transparent 100%);mask-composite:intersect}#dd.cv::after{border:1px solid var(--acc);border-top:0;border-left:0}#dd.cv::before{right:1px;bottom:1px;width:239px;height:109px;border:3px solid #000;border-top:0;border-left:0;border-radius:0 0 21px 0;z-index:1}}
-@media(max-width:899px){#dd.cv::before{content:'';position:absolute;left:11px;right:11px;bottom:calc(9px + env(safe-area-inset-bottom,0px));height:119px;box-sizing:border-box;border:3px solid #000;border-top:0;border-radius:0 0 45px 45px;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%)}#dd.cv::after{content:'';position:absolute;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:120px;box-sizing:border-box;border:1px solid var(--acc);border-top:0;border-radius:0 0 46px 46px;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%)}}
+@media(max-width:899px){#dd.cv::before{content:'';position:absolute;left:11px;right:11px;bottom:calc(9px + env(safe-area-inset-bottom,0px));height:119px;box-sizing:border-box;border:3px solid #000;border-top:0;border-radius:0 0 45px 45px;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%)}#dd.cv::after{content:'';position:absolute;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:190px;box-sizing:border-box;border:1px solid var(--acc);border-top:0;border-radius:0 0 46px 46px;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%),linear-gradient(to top,#000 0,#000 20%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 30%,transparent 100%),linear-gradient(to top,#000 0,#000 20%,transparent 100%);-webkit-mask-size:100% 120px,50px 100%;mask-size:100% 120px,50px 100%;-webkit-mask-position:left bottom,left bottom;mask-position:left bottom,left bottom;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}}
 #ddb{animation:ddbin .2s ease-out}
 #dd.out{animation:ddout .16s ease-in forwards;pointer-events:none}
 #ddb.out{animation:ddbout .16s ease-in forwards;pointer-events:none}
@@ -120,10 +120,10 @@ body.lgnon #lgn{display:flex}
 #vu i{display:block;height:100%;width:1%;border-radius:2px;background:#34c759;transition:width .8s ease-out,background-color .8s}
 #banner{display:none;background:var(--warn);padding:8px 12px;font-size:14px;flex:none}
 #list{flex:1;min-height:0;background:var(--lst);border-top:13px solid transparent;overflow-y:auto;padding:10px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.row{display:flex;align-items:flex-end;margin:0 0 10px;--nl:70%;--al:30%}
+.row{display:flex;align-items:flex-end;margin:0 0 10px;--nl:70%}
 .row.mine{justify-content:flex-end}
 .row{position:relative}
-.row.swr .msg{transition:transform .22s cubic-bezier(.2,.9,.25,1)}
+.row.swr .msg{transition:transform .42s cubic-bezier(.2,1.15,.3,1)}
 .swh{position:absolute;right:6px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:rgba(120,120,128,.36);color:var(--fg);font:600 16px/30px -apple-system,system-ui,sans-serif;text-align:center;opacity:0;transform:scale(.5);pointer-events:none}
 .swh.on{background:var(--acc);color:#fff}
 .row.sys{justify-content:center}
@@ -148,7 +148,11 @@ body.lgnon #lgn{display:flex}
 .msg.mine{background:var(--mine);color:#fff;max-width:88%}
 .msg.mine .meta,.msg.mine .ms{color:rgba(255,255,255,.72)}
 .msg.mine .ms.ok{color:#fff}
-.msg.mine .ms.bad{color:#ffc2bd}
+.mt.mtx{float:none;clear:both;margin:6px 0 -1px}
+.msg.mine .ms.bad{display:inline-flex;align-items:center;gap:4px;background:#d32f2f;color:#fff;font-weight:700;border-radius:99px;padding:2px 3px 2px 10px;font-size:12px}
+.ms.bad .rpt{background:rgba(255,255,255,.26);color:#fff;border-radius:99px;padding:2px 9px;margin:0;font-size:15px}
+.dmx.bad{color:#d9534f;font-weight:600}
+:root[data-theme=dark] .dmx.bad{color:#ff7b73}
 .msg.tome{box-shadow:inset 3px 0 0 var(--acc)}
 .msg.sys{background:none;color:var(--mut);font-size:13px;text-align:center;max-width:100%;cursor:default;padding:4px}
 .head{display:flex;align-items:center;gap:7px;margin-bottom:2px;min-width:0}
@@ -241,6 +245,7 @@ form#snd #go.fly svg{animation:goa .5s linear}
 #con.k-log #lgf{display:block}
 #conrz{display:none}
 #log{margin:0;padding:8px 12px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch;color:var(--fg)}
+#rxt{display:none;flex:none;padding:8px 12px 2px;border-bottom:1px solid var(--ln)}#con.k-rx #rxt{display:block}#rxt button{background:rgba(120,120,128,.28);border:1px solid rgba(255,255,255,.1);color:var(--fg);border-radius:16px;padding:6px 12px;margin:0 8px 8px 0;font:600 13px -apple-system,system-ui,sans-serif}#rxt button:disabled{opacity:.4}#rxt small{display:block;margin:0 0 8px;color:var(--mut);font:12px/1.4 -apple-system,system-ui,sans-serif}
 #rxl{overflow-y:auto;-webkit-overflow-scrolling:touch;font:14px/1.45 -apple-system,system-ui,sans-serif}
 #out{padding:10px 12px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .cl{width:fit-content;max-width:88%;margin:0 0 8px;padding:8px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,Menlo,monospace}
@@ -300,6 +305,7 @@ form#snd #go.fly svg{animation:goa .5s linear}
 .msgd .path .arr{display:none}
 .msgd small{color:var(--mut);line-height:1.5}
 .spin{display:inline-block;animation:sp 2.2s linear infinite}
+.rpt{background:none;border:0;color:inherit;font:inherit;line-height:1;padding:7px 9px;margin:-7px -5px -7px -9px;cursor:pointer;-webkit-tap-highlight-color:transparent}.rpt:disabled{opacity:.35}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .ms.bad{color:#d9534f;font-weight:600}
@@ -372,7 +378,7 @@ small{color:var(--mut)}
 :root[data-theme=dark] #idb .grp{background:var(--gec)}
 #idb .fl{display:flex;align-items:center;position:relative;width:100%;min-height:56px;padding:0 18px;border:0;border-radius:0;background:none;color:var(--fg);font-size:17px;text-align:left;cursor:pointer}
 #idb .fl+.fl::before,#idb textarea+.fl::before{content:'';position:absolute;top:0;left:18px;right:0;height:1px;background:var(--ln)}
-#idb textarea{display:block;width:100%;box-sizing:border-box;border:0;border-radius:0;background:none;color:var(--fg);font:13px/1.45 ui-monospace,Menlo,monospace;padding:14px 18px;resize:none;outline:none}
+#idb textarea{display:block;width:100%;box-sizing:border-box;border:0;border-radius:0;background:none;color:var(--fg);font:16px/1.45 ui-monospace,Menlo,monospace;padding:14px 18px;resize:none;outline:none}
 #idb .idp{padding:12px 18px;font-size:12px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere;border-top:1px solid var(--ln)}
 #idb .pbtn{margin-top:16px}
 #ov.cfgs{background:var(--gb)}
@@ -401,7 +407,11 @@ small{color:var(--mut)}
 #cfg .cs.o .csh svg:last-child{transform:rotate(180deg)}
 #cfg .csh .ic{margin-right:14px;color:var(--mut)}#cfg .csh span{flex:1;min-width:0}
 #cfg .cs:not(.o) .csb{display:none}
-#cfg .cs.o .csb{border-top:1px solid var(--ln);padding:0 0 14px}
+#cfg .cs.o .csb{border-top:1.5px solid rgba(91,87,196,.55);padding:4px 0 14px}
+:root[data-theme=dark] #cfg .cs.o .csb{border-top-color:rgba(154,151,242,.6)}
+#cfg .cs.o .csh{background:rgba(0,0,0,.05)}
+:root[data-theme=dark] #cfg .cs.o .csh{background:rgba(255,255,255,.07)}
+#cfg .cs.o .csh .ic,#cfg .cs.o .csh svg{color:var(--acc)}
 #cfg .csb .grp,:root[data-theme=dark] #cfg .csb .grp{background:none;border-radius:0}
 #cfg .csb .cfh{margin:8px 18px 0}
 #cfg .csb .gl{margin:18px 18px 8px}
@@ -499,7 +509,6 @@ body.dmv form#snd #atb{display:none!important}
 .dmtabs{display:none;gap:8px;padding:12px 14px 2px}
 .dmtab{flex:1;height:38px;text-align:center;padding:0 10px;border-radius:19px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* the glass look comes from the shared rule above */
 .dmtab.on{background:var(--btn);border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
-.rtry{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit}
 @media(min-width:900px){#chDm{display:none!important}.dmtabs{display:flex}}
 .hr{display:flex;align-items:center;gap:14px}
 .ngf{display:flex;gap:8px;align-items:center}.ngf .nbq{flex:1;min-width:0;margin:0}.ngf .nbk{height:44px;border-radius:22px;padding:0 22px}
@@ -631,7 +640,7 @@ select option{background:var(--gc);color:var(--fg)}
 #cm button:hover{background:rgba(120,120,128,.24)}
 #rp{overflow-x:hidden}
 #rp .ri input,#rp .ri textarea{background:none;border:0;outline:0;color:var(--fg);font:inherit;text-align:right;min-width:0;width:34%;padding:0;box-shadow:none}
-#rp .ri textarea{width:100%;text-align:left;background:rgba(120,120,128,.14);border-radius:10px;padding:8px 10px;resize:none;font-size:15px;box-sizing:border-box}
+#rp .ri textarea{width:100%;text-align:left;background:rgba(120,120,128,.14);border-radius:10px;padding:8px 10px;resize:none;font-size:16px;box-sizing:border-box}
 #rp .ri input:disabled,#rp .ri textarea:disabled{opacity:.5}
 #rp .sgw{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #rp .sg{border:0;border-radius:14px;padding:6px 12px;font-size:14px;background:rgba(120,120,128,.24);color:var(--fg);cursor:pointer}#rp .sg.on{background:var(--btn);color:#fff}
@@ -698,7 +707,7 @@ select option{background:var(--gc);color:var(--fg)}
 <textarea id="txt" rows="1" placeholder="Bericht naar de groep..." enterkeyhint="send" autocapitalize="sentences" required></textarea>
 <button type="submit" id="go" aria-label="Stuur"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </form>
-<div id="con" class="k-cli"><div id="conh"><button type="button" id="conx" aria-label="Terug"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ctab" id="cstt">CLI</span><span class="crt"><span class="cact"><button type="button" id="conp">Pauze</button><button type="button" id="conc">Wis</button></span></span></div><pre id="log"></pre><input id="lgf" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="filter, bv. advert"><div id="rxl"></div><div id="stl"></div><div id="out"><div id="ol"></div><div class="pr"><b>&gt;</b><input id="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="send" aria-label="opdracht"></div></div></div>
+<div id="con" class="k-cli"><div id="conh"><button type="button" id="conx" aria-label="Terug"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ctab" id="cstt">CLI</span><span class="crt"><span class="cact"><button type="button" id="conp">Pauze</button><button type="button" id="conc">Wis</button></span></span></div><pre id="log"></pre><input id="lgf" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="filter, bv. advert"><div id="rxt"><button type="button" id="rxon">Ruw bewaren: uit</button><button type="button" id="rxsv" disabled>Opslaan als JSON</button><small id="rxhint"></small></div><div id="rxl"></div><div id="stl"></div><div id="out"><div id="ol"></div><div class="pr"><b>&gt;</b><input id="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="send" aria-label="opdracht"></div></div></div>
 <div id="ov"><div id="ovh"><button type="button" id="ovx" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="ovt"></span><button type="button" id="ovi" aria-label="Uitleg" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button></div><div id="ovc"></div></div>
 <div id="cfgbox" hidden>
 <form id="cfg">
@@ -718,7 +727,9 @@ select option{background:var(--gc);color:var(--fg)}
 </div></div>
 <div class="cs" data-k="berichten"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1"/></svg><span>Berichten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp"><div class="fl swrow"><span class="t">Auto herhalen</span><label class="sw"><input type="checkbox" id="f_ar"><span class="sl"></span></label></div>
+<label class="fl"><span>Standaardregio</span><input name="scope" id="f_scope" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="geen"></label><input type="hidden" name="scopeset" value="1">
 <label class="fl xi"><span>Pad-hashgrootte</span><select id="f_ph"><option value="1">1 byte · 64 hops</option><option value="2">2 bytes · 32 hops</option><option value="3">3 bytes · 21 hops</option></select></label></div>
+<p class="cfh">Standaardregio: de regio voor privéberichten en voor nieuwe groepen. Elke groep kan zijn eigen regio hebben (tik op de pijl bij de groep).</p>
 <p class="cfh">Auto herhalen stuurt je bericht opnieuw (na 5 seconden, maximaal 3 keer) als geen repeater het herhaalt.</p>
 <p class="cfh xi">Pad-hashgrootte: hoeveel bytes van elke repeater in je bericht worden bijgehouden. 2 bytes is de standaard van nieuwere netwerken: minder verwarring tussen repeaters en maximaal 32 hops. Kies alleen 1 byte als repeaters bij jou in de buurt nog oud zijn.</p>
 </div></div>
@@ -740,8 +751,9 @@ select option{background:var(--gc);color:var(--fg)}
 <label class="fl"><span>Netwerk</span><select id="f_net"></select></label>
 <label class="fl"><span>Of typ de naam</span><input name="ssid" id="f_ssid" autocapitalize="off"></label>
 <label class="fl"><span>Wachtwoord</span><input name="pass" id="f_pass" type="password" autocomplete="new-password" placeholder="leeg = ongewijzigd"></label>
+<label class="fl xi"><span>Hostnaam</span><input name="host" id="f_host" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="31" placeholder="mc7580"></label>
 </div>
-<p class="cfh">Kies je netwerk in de lijst, of typ de naam als het niet verschijnt. Laat het wachtwoord leeg om het huidige te houden.</p>
+<p class="cfh">Kies je netwerk in de lijst, of typ de naam als het niet verschijnt. Laat het wachtwoord leeg om het huidige te houden. Met Expert kun je de hostnaam wijzigen (het adres wordt <i>naam</i>.local), handig met twee nodes op één netwerk.</p>
 </div></div>
 <div class="cs" data-k="beveiliging"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg><span>Beveiliging</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp">
@@ -820,22 +832,41 @@ function statText(s,n,r,f){   // ✓ sent, ✓✓ a repeater passed it on; the t
 }
 function statDm(el,s,r,f){
  el.className='ms'+(s>=2?' ok':f?' bad':'');
+ const mt=el.parentNode;if(mt&&mt.classList&&mt.classList.contains('mt'))mt.classList.toggle('mtx',!!(f||r>0));   // a status with words (tries, failed) goes under the text, never beside it
  el.textContent='';
  if(s>=2){el.textContent='✓✓'+(r>0?' · na '+r+'× opnieuw':'');el.title='bezorgd';return}   // two ticks say it: delivered
  if(f){
-  el.appendChild(document.createTextNode('✗ niet bezorgd · '));
-  const b=document.createElement('button');b.type='button';b.className='rtry';b.textContent='Opnieuw proberen';
+  el.appendChild(document.createTextNode('Mislukt '));el.title='niet bezorgd'+(r>0?' na '+r+'× opnieuw':'');
+  const b=document.createElement('button');b.type='button';b.className='rpt';b.textContent='↻';b.title='Opnieuw sturen';b.setAttribute('aria-label','Opnieuw sturen');b.disabled=Date.now()<rsLock;
   b.onclick=e=>{e.stopPropagation();dmRetry(el,b)};el.appendChild(b);return;
  }
  const i=document.createElement('span');i.className='spin';i.textContent='↻';el.appendChild(i);
- el.appendChild(document.createTextNode(' ✓'+(r>0?' · poging '+(r+1)+'/3':'')));el.title='verstuurd';
+ el.appendChild(document.createTextNode(' ✓'+(r>0?' · poging '+(r+1)+(r<4?'/4':''):'')));el.title='verstuurd';
 }
-function stat(el,s,n,r,f){
+let arOn=true,rsLock=0;   // arOn: the node repeats by itself (3 times); rsLock: moment until which the repeat button waits (2 s between two taps)
+function arSet(v){if(arOn===v)return;arOn=v;if(isDm())return;for(const k in els){const e=els[k];if(e._a)stat(e,...e._a)}}   // the setting changed: bubbles that are already there change with it
+function stat(el,s,n,r,f){   // a message that came in several times is one bubble: it shows the best status of them all
+ el._a=[s,n,r,f];
+ const h=el.head||el;
+ if(el.head||el.dups){const a=[h,...(h.dups||[])].map(x=>x._a).filter(Boolean).sort((p,q)=>q[0]-p[0]||p[3]-q[3]||q[2]-p[2])[0];draw(h,...a);return}
+ draw(el,s,n,r,f);
+}
+function draw(el,s,n,r,f){
  if(isDm()){statDm(el,s,r,f);return}
  el.className='ms'+(s>=2?' ok':f?' bad':'');
  el.textContent='';
- if(s<2&&!f){const i=document.createElement('span');i.className='spin';i.textContent='↻';el.appendChild(i);el.appendChild(document.createTextNode(' '))}
+ if(s<2&&(f||!arOn)&&el.dataset.i){   // not repeated by itself (any more): the arrow is a button, one tap sends the message once more
+  const b=document.createElement('button');b.type='button';b.className='rpt';b.textContent='↻';b.title='Opnieuw sturen';b.setAttribute('aria-label','Opnieuw sturen');
+  b.disabled=Date.now()<rsLock;b.onclick=e=>{e.stopPropagation();resend(el,b)};el.appendChild(b);el.appendChild(document.createTextNode(' '));
+ }else if(s<2&&!f){const i=document.createElement('span');i.className='spin';i.textContent='↻';el.appendChild(i);el.appendChild(document.createTextNode(' '))}
  el.appendChild(document.createTextNode(s==0&&!f?'':statText(s,n,r,f)));   // no 'wacht op zender' in the bubble: it flashed by for a moment (the spinner says enough; the details screen still shows it)
+}
+function rsFree(){setTimeout(()=>{rsLock=0;document.querySelectorAll('.rpt').forEach(x=>{x.disabled=false})},2000)}   // all of them: a new status after the tap draws a new button
+async function resend(el,b){
+ if(Date.now()<rsLock)return;
+ rsLock=Date.now()+2000;b.disabled=true;rsFree();
+ try{await fetch('/api/resend',{method:'POST',body:new URLSearchParams({id:el.dataset.i})})}catch(e){}
+ fast=Date.now()+15000;poll();setTimeout(poll,400);setTimeout(poll,1200);
 }
 function fill(el,text){
  // mentions stay as plain "@[naam]" text, like the rest; only a mention of yourself gets a soft highlight.
@@ -924,9 +955,10 @@ function add(m){
   }
  }
  const key=m.k+'|'+who;
+ if(prevRow&&prevRow===L.lastElementChild&&prevRow._key===key&&prevRow._raw===txtp&&txtp.length>=6&&m.t>=1600000000&&Math.abs(m.t-prevRow._t)<=600)return dupAdd(prevRow,m,txtp);   // the same message again, right below: no second bubble
  const same=prevWho===key&&prevRow;
  if(same){prevRow.classList.add('gn');row.classList.add('gp')}   // same sender in a row: one block
- prevWho=key;prevRow=row;
+ prevWho=key;prevRow=row;row._key=key;row._raw=txtp;row._t=m.t;
  if(!first&&!m.a)row.classList.add('in');
  const hops=m.h==0?'direct':m.h+' hop'+(m.h>1?'s':'');
  if(m.k==0){
@@ -944,10 +976,19 @@ function add(m){
  d.appendChild(body);
  const meta=document.createElement('div');meta.className='mt';
  const tm=document.createElement('span');tm.className='tm';tm.textContent=hmT(m.t)+(m.k==0?(m.t>=1600000000?' · ':'')+hops:'');meta.appendChild(tm);
- if(m.k==1&&m.i){const sp=document.createElement('span');sp.dataset.x=rawTxt;sp.dataset.i=m.i;stat(sp,m.s,m.n,m.r,m.f);meta.appendChild(sp);els[m.i]=sp}
+ if(m.k==1&&m.i){const sp=document.createElement('span');sp.dataset.x=rawTxt;sp.dataset.i=m.i;stat(sp,m.s,m.n,m.r,m.f);meta.appendChild(sp);els[m.i]=sp;row._sp=sp}
  d.appendChild(meta);
  row.appendChild(d);L.appendChild(row);
  if(!m.a)remember(m);
+ return row;
+}
+function dupAdd(row,m,txtp){   // the same text from the same sender within 10 minutes, directly below: count it, keep one bubble
+ row._n=(row._n||1)+1;row._t=m.t;
+ if(row.dataset.t)row.dataset.t=m.t;   // reading counts the newest of them
+ let b=row.querySelector('.dupn');
+ if(!b){b=document.createElement('span');b.className='dupn';const tm=row.querySelector('.tm');tm.parentNode.insertBefore(b,tm.nextSibling)}
+ b.textContent=' · '+row._n+'×';b.title='Dit bericht staat '+row._n+' keer onder elkaar';
+ if(m.k==1&&m.i&&row._sp){const sp=document.createElement('span');sp.dataset.x=txtp;sp.dataset.i=m.i;sp.head=row._sp;(row._sp.dups=row._sp.dups||[]).push(sp);stat(sp,m.s,m.n,m.r,m.f);els[m.i]=sp}
  return row;
 }
 function bottom(){sb++;anim=false;L.scrollTop=L.scrollHeight}
@@ -1062,6 +1103,7 @@ async function poll(){
   j.msgs.forEach(m=>{const k=m.t+'|'+m.x,r=archRows[k];if(r){r.remove();delete archRows[k]}add(m)});last=j.last;
   if(!first&&!isDm()&&!ntAway()&&ntOn()&&!ntMuted(want)&&j.msgs.some(m=>m.k==0&&m.x.indexOf('@['+me+']')>=0))ntBeep();   // a mention of you always gives the tone, also while you are looking at this group
   (j.upd||[]).forEach(u=>{const e=els[u.i];if(e)stat(e,u.s,u.n,u.r,u.f)});
+  if(stick&&(j.upd||[]).length&&!anim)bottom();   // a status line can make the last bubble taller: keep it in view
   prune();
   if(j.msgs.length&&(wide()||!ddType))refreshSeen();   // what you can see counts as read, right away
   if(needNew&&!j.more){needNew=false;markNew()}   // all messages are in: where did you stop reading?
@@ -1096,7 +1138,7 @@ function sysInfo(s){
  const bt=b?String(b.getDate()).padStart(2,'0')+'-'+String(b.getMonth()+1).padStart(2,'0')+'-'+b.getFullYear()+' '+String(b.getHours()).padStart(2,'0')+':'+String(b.getMinutes()).padStart(2,'0'):'onbekend';
  const used=s.ht?Math.round((s.ht-s.hf)*100/s.ht):0,peak=s.ht&&s.hm?Math.round((s.ht-s.hm)*100/s.ht):0;   // peak: the node keeps the lowest free memory since the start, so opening the page does not hide it
  $('bver').textContent=s.gv?'versie '+String(s.gv).replace(/^MC7580 v/,''):'';
- $('sys').innerHTML='Commit <b>'+esc(s.gc||'onbekend')+'</b> · gebouwd '+bt+'<br>Uptime '+dur(s.up)+' · RAM geheugen '+used+'%'+(peak?' ('+Math.max(peak,used)+'%)':'')+'<br>CPU '+Math.round(s.c1/10)+'% (1 min) · '+Math.round(s.c5/10)+'% (5 min) · '+Math.round(s.c15/10)+'% (15 min)<br>Per kern: '+Math.round(s.k0/10)+'% · '+Math.round(s.k1/10)+'%<br>Flash: firmware '+Math.round(s.fw/10)+'% · opslag '+(s.fs/10).toFixed(1).replace('.',',')+'% ('+s.fsk+' KB)<br>IP-adres '+esc(s.ip||'');
+ $('sys').innerHTML='Commit <b>'+esc(s.gc||'onbekend')+'</b> · gebouwd '+bt+'<br>Uptime '+dur(s.up)+(s.bv>2500?' · Accu '+(s.bv/1000).toFixed(2).replace('.',',')+' V'+(s.bv<3500?' · laag':''):'')+'<br>RAM geheugen '+used+'%'+(peak?' (piek '+Math.max(peak,used)+'%)':'')+'<br>Flash: firmware '+Math.round(s.fw/10)+'% · opslag '+(s.fs/10).toFixed(1).replace('.',',')+'% ('+s.fsk+' KB)<br>CPU '+Math.round(s.c1/10)+'% (1 min) · '+Math.round(s.c5/10)+'% (5 min) · '+Math.round(s.c15/10)+'% (15 min)<br>Per kern: '+Math.round(s.k0/10)+'% · '+Math.round(s.k1/10)+'%'+(s.tc>0?'<br>CPU '+Math.round(s.tc/10)+' °C':'')+'<br>IP-adres '+esc(s.ip||'');
 }
 function stline(s){
  let h='';
@@ -1122,18 +1164,19 @@ async function state(){
   privCh=new Set(s.pk||[]);
   const hold=swHold&&Date.now()<swHold.until&&s.channel!==swHold.n;   // we already show the new channel; the node is still switching
   if(swHold&&s.channel===swHold.n)swHold=null;
-  cur.rg=s.scope;if(!hold)cur.ch=s.channel;chips();
+  cur.gs=s.gs||{};cur.ds=s.dscope||'';if(!hold){cur.rg=s.scope;cur.ch=s.channel}chips();
   if(!hold&&!dmView)showChannel(s.channel);
   if(favsLoaded&&!hold){addWatch('ch',s.channel);if(s.scope)addWatch('rg',s.scope)}
+  if(favsLoaded&&s.dscope)addWatch('rg',s.dscope);
   if(s.up<lastUp){sendWatch();for(const k in els)delete els[k];for(const k in archRows)delete archRows[k];gen++;last=0;poll()}   // node restarted: it forgot the names to listen for, and its message numbers start over
-  lastUp=s.up;
+  lastUp=s.up;arSet(!!s.ar);
   if(ddType||Date.now()-seenT>30000)refreshSeen();
   if(ovMode!=='cfg'&&ovMode!=='adv'&&ovMode!=='idn'){   // not while you are editing the settings (or looking at the adverts that came from them)
    $('f_ar').checked=s.ar;
    $('f_ph').value=s.ph||2;
    if(s.tx!=null){$('f_tx').value=s.tx;$('f_cad').checked=!!s.cad;$('f_xs').checked=!!s.xs;lkS={lo:!!s.lo,lk:!!s.lk,li:!!s.li};if(liOn!==!!s.li){liOn=!!s.li;chips()}if($('lip').hidden)$('f_li').checked=!!s.li;lkDraw()}
-   $('f_name').value=s.name;
-   $('f_freq').value=s.freq;$('f_bw').value=s.bw;$('f_sf').value=s.sf;$('f_cr').value=s.cr;$('f_ssid').value=s.ssid;
+   $('f_name').value=s.name;$('f_scope').value=s.dscope||'';
+   $('f_freq').value=s.freq;$('f_bw').value=s.bw;$('f_sf').value=s.sf;$('f_cr').value=s.cr;$('f_ssid').value=s.ssid;$('f_host').value=s.host||'';
    const sel=$('f_net');sel.innerHTML='<option value="">- kies -</option>';
    [...new Set(s.nets)].forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;sel.appendChild(o)});
   }
@@ -1207,7 +1250,7 @@ dragWin($('ovh'),$('ov'));dragWin($('conh'),$('con'));
 
 $('cog').onclick=()=>{advCount();rpApply();if(!ovOpen)ovBack=ddType||'';openOv('Instellingen',$('cfg'),'cfg',$('cfgbox'))};
 $('f_ph').onchange=()=>{fetch('/api/hash',{method:'POST',body:new URLSearchParams({v:$('f_ph').value})}).catch(()=>{})};
-$('f_ar').onchange=()=>{fetch('/api/retry',{method:'POST',body:new URLSearchParams({on:$('f_ar').checked?1:0})}).catch(()=>{})};
+$('f_ar').onchange=()=>{arSet($('f_ar').checked);fetch('/api/retry',{method:'POST',body:new URLSearchParams({on:$('f_ar').checked?1:0})}).catch(()=>{})};
 
 /* expert: extra settings and tools, hidden until the switch is on. The switch is kept in this browser only. */
 const xpOn=()=>{try{return localStorage.getItem('dwst_xp')==='1'}catch(e){return false}};
@@ -1328,7 +1371,7 @@ async function logPoll(){
     logPos=p;
     if(t)logAdd(t);
    }
-   if(conTab==='rx')await rxPoll();
+   if(conTab==='rx'){await rxPoll();await rawPoll()}
    if(conTab==='st')await stPoll();
   }catch(e){}
  }
@@ -1347,7 +1390,7 @@ function stRow(name,pct,sub,col){
  r.appendChild(a);r.appendChild(b);return r;
 }
 function stSec(el,title,total,rows,col,none){
- const h=document.createElement('div');h.className='sts';h.textContent=title+(total?' ('+total+')':'');el.appendChild(h);
+ const h=document.createElement('div');h.className='sts';h.textContent=title(total);el.appendChild(h);
  const g=document.createElement('div');g.className='stg';
  if(!total){const e=document.createElement('div');e.className='ste';e.textContent=none;g.appendChild(e)}
  rows.sort((a,b)=>b.n-a.n).forEach(x=>g.appendChild(stRow(x.name,Math.round(100*x.n/total),x.sub,x.col||col)));
@@ -1370,10 +1413,10 @@ async function stPoll(){
  const nm=x=>x.n?x.n+(x.a?' (of andere)':''):'Onbekend ('+x.h+')';
  let E=0,R=j.d;j.h.forEach(x=>{E+=x.e;R+=x.r});
  el.innerHTML='';
- stSec(el,'Herhaalt mijn berichten',E,j.h.filter(x=>x.e).map(x=>({name:nm(x),n:x.e})),'#534AB7','Nog geen herhalingen gehoord. Stuur een bericht.');
+ stSec(el,n=>n?n+' keer herhaald door':'Herhaald door',E,j.h.filter(x=>x.e).map(x=>({name:nm(x),n:x.e})),'#534AB7','Nog geen herhalingen gehoord. Stuur een bericht.');
  const rows=j.h.filter(x=>x.r).map(x=>({name:nm(x),n:x.r,sub:'SNR '+(x.s/4).toFixed(1).replace(/\.0$/,'')}));
  if(j.d)rows.push({name:'Direct (geen repeater)',n:j.d,col:'#878787'});
- stSec(el,'Ik hoor via',R,rows,'#0F6E56','Nog niets gehoord.');
+ stSec(el,n=>n?n+(n==1?' bericht':' berichten')+' gehoord via':'Gehoord via',R,rows,'#0F6E56','Nog niets gehoord.');
  const n=document.createElement('div');n.className='stn';n.textContent='Geteld sinds de laatste herstart. Een naam staat er alleen als je het advert van die repeater hoorde.';el.appendChild(n);
  el.scrollTop=keep;
 }
@@ -1407,10 +1450,51 @@ async function rxPoll(){
  while(el.children.length>100)el.removeChild(el.firstChild);
  if(near||j.p.length&&el.children.length==j.p.length)el.scrollTop=el.scrollHeight;
 }
+/* RX log as JSON (the same list as the MeshCore app saves: timestamp in ms, snr in dB, the raw packet as hex).
+   The node keeps the raw packets only while 'Ruw bewaren' is on; this page collects them while the screen is open (up to 500). */
+let rawOn=false,rawAfter=0;const rawStore=new Map();
+function rawUi(){
+ $('rxon').textContent='Ruw bewaren: '+(rawOn?'aan':'uit');
+ $('rxsv').disabled=!rawStore.size;$('rxsv').textContent='Opslaan als JSON'+(rawStore.size?' ('+rawStore.size+')':'');
+ $('rxhint').textContent=rawOn?'De node bewaart de ruwe pakketten (ongeveer 16 kB geheugen) tot je dit uitzet of de node herstart. Laat dit scherm open voor een langere lijst.':'Uit: de node bewaart niets extra. Aan: de node bewaart de ruwe pakketten, zodat je ze kunt opslaan.';
+}
+async function rawPoll(){
+ try{
+  for(let k=0;k<40;k++){
+   const r=await fetch('/api/rxraw?after='+rawAfter,{cache:'no-store'});if(!r.ok)break;
+   const j=await r.json();
+   if(j.n<rawAfter){rawAfter=0;rawStore.clear()}   // the node restarted, or it was switched off and on again: the numbers begin again
+   rawOn=!!j.on;
+   j.p.forEach(p=>{rawStore.set(p.q,p);if(p.q>rawAfter)rawAfter=p.q});
+   while(rawStore.size>500)rawStore.delete(rawStore.keys().next().value);   // a Map keeps the order of adding: the first is the oldest
+   if(!j.more)break;
+  }
+ }catch(e){}
+ rawUi();
+}
+$('rxon').onclick=async()=>{
+ const want=!rawOn;
+ if(!want)await rawPoll();   // what the node still has goes to this page before it is let go
+ try{
+  const r=await fetch('/api/rxraw',{method:'POST',body:new URLSearchParams({on:want?1:0})});
+  if(!r.ok){alert(r.status==507?'Er is nu te weinig geheugen vrij om dit aan te zetten.':await r.text());return}
+  if(want){rawAfter=0;rawStore.clear()}
+  rawOn=want;rawUi();if(want)rawPoll();
+ }catch(e){}
+};
+$('rxsv').onclick=async()=>{
+ await rawPoll();
+ const a=[...rawStore.values()].sort((x,y)=>x.q-y.q).map(p=>({timestamp:p.t*1000,snr:p.s/4,packet:p.w}));
+ const d=new Date(),z=n=>String(n).padStart(2,'0');
+ const name='meshcore_rxlog_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.json';
+ const u=URL.createObjectURL(new Blob([JSON.stringify(a,null,2)],{type:'application/json'}));
+ const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),5000);
+};
 function conTabSet(t){
  conTab=t;
  $('con').className='k-'+t;$('cstt').textContent={cli:'CLI',log:'Log',rx:'RX-log',st:'Ontvangst statistieken'}[t]||'';
- if(t==='rx')rxPoll().catch(()=>{});
+ if(t==='rx'){rxPoll().catch(()=>{});rawPoll()}
  if(t==='st')stPoll().catch(()=>{});
 }
 let conBack=false;   // opened from the settings: the cross goes back there
@@ -1550,6 +1634,7 @@ function hvList(box,E,mk){   // 'Gehoord via': every repeater a copy came throug
  box.appendChild(g);
  const hn=document.createElement('p');hn.className='hvh cfh';hn.textContent='Tik op een repeater voor het volledige pad.';box.appendChild(hn);
 }
+function lost(box,t){const p=document.createElement('p');p.className='hvh cfh';p.textContent=t;box.appendChild(p)}
 async function showMsg(id){
  const box=document.createElement('div');box.className='msgd';box.textContent='laden...';
  openOv('Bericht',box,'msg');
@@ -1565,14 +1650,16 @@ async function showMsg(id){
    kv(box,'Signaal laatste schakel','SNR '+j.snr+' dB');
    const i=j.x.indexOf(': ');
    const snd=i>0?j.x.slice(0,i):'afzender';
-   if(j.e.length)hvList(box,j.e,e=>[snd,...e.p.map(rname),self]);
-   else{head(box,'Ontvangstpad');const w=document.createElement('div');w.className='hvg';w.appendChild(pathBox([snd,...j.p.map(rname),self]));box.appendChild(w)}
+   const old=!j.e.length;   // the other copies are only kept for the last few messages; an older message has just the one path stored with it
+   hvList(box,old?[{p:j.p,snr:j.snr}]:j.e,e=>[snd,...e.p.map(rname),self]);
+   if(old)lost(box,'De andere kopieën van dit bericht zijn niet meer beschikbaar: alleen de eerste is bewaard.');
   }else{
    kv(box,'Status',statText(j.s,j.n,j.r,j.f));
    if(j.e.length){
     hvList(box,j.e,e=>[self,...e.p.map(rname),'terug bij deze node']);
     if(j.n>j.e.length)kv(box,'Let op','nog '+(j.n-j.e.length)+' kopie(ën) niet getoond');
-   }else kv(box,'Herhaling','nog niet gehoord');
+   }else if(j.n>0)kv(box,'Herhaling',j.n+' keer gehoord, details niet meer beschikbaar');
+   else kv(box,'Herhaling','nog niet gehoord');
   }
   const n=document.createElement('p');n.className='cfh';n.innerHTML='<small>Repeaternamen komen uit adverts die deze node heeft opgevangen; onbekende repeaters tonen alleen hun id.</small>';box.appendChild(n);
   ovHints();   // the details came in after the screen opened: hide the explanations behind the i
@@ -1590,7 +1677,7 @@ $('cfg').onsubmit=e=>{e.preventDefault();if(!$('rp').hidden)return;   // Enter i
 /* channel / region menu: favourites, what has been heard on the radio, and names you chose to listen for.
    The node can only recognise names it is told to try (CAND plus your own); it shows what it really hears. */
 const CAND={ch:['public'],rg:[]};
-let favs={ch:[],rg:[],wl:{ch:[],rg:[]},hd:{ch:[],rg:[]},off:[]},cur={ch:'',rg:''},seen={ch:[],rg:[],oc:0,ur:0,sr:0},ddType='',favT=0;
+let favs={ch:[],rg:[],wl:{ch:[],rg:[]},hd:{ch:[],rg:[]},off:[]},cur={ch:'',rg:'',ds:'',gs:{}},seen={ch:[],rg:[],oc:0,ur:0,sr:0},ddType='',favT=0;
 /* directe berichten: dmView = het gesprek dat open staat (8 hex-tekens van de sleutel), dm = de lijst van de node */
 let dmView='',dm={max:6,c:[]},dmInfo='',dmArm=0,wideDm=false,nameBytes=0,dmr={};
 try{dmr=JSON.parse(localStorage.getItem('dwst_dmr')||'{}')||{}}catch(e){dmr={}}
@@ -1671,7 +1758,16 @@ function markSeen(){
  if(cur.ch&&!dmView&&(wide()||!ddType)&&!document.hidden&&(!ntOn()||document.hasFocus())&&rd[cur.ch]!==cntOf(cur.ch)){rd[cur.ch]=cntOf(cur.ch);ch=true}   // not while the phone list covers the chat or the page is hidden: you have not seen those
  if(ch)try{localStorage.setItem('dwst_rd',JSON.stringify(rd))}catch(e){}
 }
-function fresh(n){return rd[n]===undefined||isOff(n)?0:Math.max(0,cntOf(n)-rd[n])}
+function unseenHere(){   // the group you are in: what lies above your read mark still counts as new (the counter above treats an open group as read)
+ const mk=rm[shownCh];if(!mk)return 0;
+ let k=0;for(const r of L.children)if(r.dataset.k==='0'&&+r.dataset.t>mk)k++;
+ return k;
+}
+function fresh(n){
+ if(rd[n]===undefined||isOff(n))return 0;
+ const c=Math.max(0,cntOf(n)-rd[n]);
+ return n===shownCh&&!isDm()?Math.max(c,unseenHere()):c;
+}
 function chBadge(el,text,n,on){
  el.textContent=text;el.classList.toggle('on',!!on);
  if(n>0){const b=document.createElement('span');b.className='cb';b.textContent=n>99?'99+':n;el.appendChild(b)}
@@ -1688,6 +1784,8 @@ function unreadElsewhere(){
  return g+d;
 }
 function groupsUnread(){return (seen.ch||[]).reduce((a,x)=>a+fresh(x.n),0)}
+/* every group has its own region; a group without one uses the default region (which private messages use too) */
+const rgOf=n=>n in cur.gs?cur.gs[n]:cur.ds;
 function chips(){
  const dt=wide()?'':ddType;
  const lkShow=liOn&&(dt==='ch'||dt==='dm'||wide());$('lkb').style.display=lkShow?'flex':'none';document.body.classList.toggle('lk',lkShow);   // the lock sits where the back button is while a list shows
@@ -1708,7 +1806,7 @@ function chips(){
   if(n>0){const b=old||bb.appendChild(Object.assign(document.createElement('span'),{className:'cb'}));b.textContent=n>99?'99+':n}else if(old)old.remove();
   bb.classList.toggle('hn',n>0);bb.setAttribute('aria-label',n>0?'Terug, '+n+' ongelezen':'Groepenlijst');
  }
- $('chRg').textContent=(cur.rg||'geen scope')+' ▾';
+ $('chRg').textContent=((dmView?cur.ds:cur.rg)||'geen scope')+' ▾';
  txt.placeholder='Naar '+(dmView?dmName(dmView):(cur.ch||'de groep'))+'...';   // where your message goes
 }
 function setLim(){LIM=dmView?150:Math.max(20,150-nameBytes);chk()}   // a private message has no sender name in front
@@ -1860,6 +1958,26 @@ async function openAdv(){
  if($('av')===root&&!open)draw();
 }
 async function sendAdv(){try{const r=await fetch('/api/advert',{method:'POST'});return r.ok}catch(e){return false}}
+let cardHex='',cardT=0,cardTry=0,cardBusy=false;
+async function cardFetch(){   // our own advert as text: the node makes it in its main loop, so ask first and pick it up a moment later
+ if(cardBusy)return;cardBusy=true;cardTry=Date.now();
+ try{
+  const r=await fetch('/api/card',{method:'POST'});
+  if(r.ok||r.status===429)for(let i=0;i<14;i++){
+   await new Promise(z=>setTimeout(z,i?150:80));
+   const g=await fetch('/api/card');
+   if(g.status===200){cardHex=(await g.text()).trim();cardT=Date.now();break}
+   if(g.status!==202)break;
+  }
+ }catch(e){}
+ cardBusy=false;
+}
+function showCard(hex){   // the phone refused to copy by itself: show the link, a long press selects it
+ const root=document.createElement('div');root.className='ngf';root.style.cssText='display:block';
+ const t=document.createElement('div');t.className='nbt';t.textContent='Houd je vinger in het veld, kies Selecteer alles en dan Kopieer. Plak de link in de MeshCore-app, of bij Nieuw bericht hier.';
+ const a=document.createElement('textarea');a.readOnly=true;a.value='meshcore://'+hex;a.rows=8;a.style.cssText='width:100%;font:13px/1.35 ui-monospace,Menlo,monospace;margin-top:10px';a.onfocus=()=>a.select();
+ root.appendChild(t);root.appendChild(a);openOv('Mijn contactlink',root,'adv');setTimeout(()=>{a.focus();a.select()},80);
+}
 let advAuto=0;
 function advAutoSend(){if(Date.now()-advAuto<60000)return;advAuto=Date.now();sendAdv()}   // a new conversation: send ours along, so the other side can answer (at most once a minute: it costs airtime)
 function openNewGrp(){   // a new group: type the name, the # comes by itself
@@ -1880,13 +1998,20 @@ function pathText(c){   // the route to this person that the node has learned (h
  if(c.pl===255)return 'Nog geen route bekend. Het eerste bericht gaat als flood; zodra de ander antwoordt, leert je node de route.';
  const hops=c.pl&63,hs=(c.pl>>6)+1;
  if(!hops)return 'Direct, zonder repeaters';
- const hx=String(c.pp||'').toLowerCase(),parts=[];
+ return hops+(hops===1?' repeater':' repeaters')+' tussen deze node en de ander.';
+}
+function pathSteps(c){   // the learned route as the steps of the details screen: this node, every repeater (name · id), the contact; null = no route to draw
+ if(c.pl===undefined||c.pl===255)return null;
+ const hops=c.pl&63,hs=(c.pl>>6)+1;
+ if(!hops)return null;
+ const hx=String(c.pp||'').toLowerCase(),parts=[(me||'MC7580')+' (deze node)'];
  for(let i=0;i<hops;i++){
   const h=hx.substr(i*hs*2,hs*2),m=Object.keys(adv).filter(k=>k.toLowerCase().startsWith(h)),rp=m.filter(k=>adv[k].y===2);
   const k=rp.length===1?rp[0]:m.length===1?m[0]:'';
-  parts.push(k?adv[k].n+' ('+h+')':h);
+  parts.push(k?adv[k].n+' · '+h:h+' · onbekende repeater');
  }
- return 'Via '+parts.join(' → ')+' · '+hops+(hops===1?' repeater':' repeaters');
+ parts.push(dmShow(c));
+ return parts;
 }
 async function copyTxt(t){   // true = copied. navigator.clipboard only works on https; this node is plain http, so the fallback is the normal way
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
@@ -1924,7 +2049,9 @@ async function openDmInfo(id){   // tap the name in a conversation: who is this,
  cp.onclick=async()=>{cp.textContent=(await copyTxt(c.k||''))?'Gekopieerd ✓':'Kopiëren lukt niet; houd de tekst ingedrukt';setTimeout(()=>{cp.textContent='Kopieer sleutel'},2200)};
  root.appendChild(cp);
  lab('Route');
- const rc=document.createElement('div');rc.className='dic';rc.textContent=pathText(c);root.appendChild(rc);
+ const ps=pathSteps(c);
+ if(ps){const w=document.createElement('div');w.className='msgd';const g=document.createElement('div');g.className='hvg';g.appendChild(pathBox(ps));w.appendChild(g);root.appendChild(w)}
+ const rc=document.createElement('div');rc.className=ps?'nbt':'dic';rc.textContent=pathText(c);root.appendChild(rc);
  lab('Gesprek');
  const gc=document.createElement('div');gc.className='dic';gc.textContent=(c.c||0)+((c.c||0)===1?' bericht':' berichten')+' in het geheugen van je node.';root.appendChild(gc);
  const gh=document.createElement('div');gh.className='nbt cfh';gh.textContent='Op deze telefoon blijven ze bewaard.';root.appendChild(gh);
@@ -1980,17 +2107,36 @@ async function openNew(){
  const mh=document.createElement('button');mh.type='button';mh.innerHTML='<span><b>Naam en sleutel invoeren</b><small>als een advert niet aankomt</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
  const mb=document.createElement('div');mb.className='mb';mb.hidden=true;
  const mn=document.createElement('input');mn.type='text';mn.placeholder='Naam';mn.maxLength=31;mn.autocomplete='off';mn.autocapitalize='off';mn.setAttribute('aria-label','Naam');
- const mk=document.createElement('textarea');mk.placeholder='Publieke sleutel (64 tekens: 0-9 en a-f)';mk.autocomplete='off';mk.autocapitalize='off';mk.spellcheck=false;mk.setAttribute('aria-label','Publieke sleutel');
+ const mk=document.createElement('textarea');mk.placeholder='Publieke sleutel (64 tekens), of plak een meshcore://-link';mk.autocomplete='off';mk.autocapitalize='off';mk.spellcheck=false;mk.setAttribute('aria-label','Publieke sleutel');
  const mi=document.createElement('div');mi.className='nbt';
  const mg=document.createElement('button');mg.type='button';mg.className='nbk';mg.textContent='Chat';
  mb.appendChild(mn);mb.appendChild(mk);mb.appendChild(mi);mb.appendChild(mg);man.appendChild(mh);man.appendChild(mb);
  const mkv=()=>mk.value.replace(/\s+/g,'').toLowerCase();
+ const mcLink=v=>{   // a MeshCore contact link: meshcore://contact/add?name=..&public_key=.. , or meshcore://<hex> (the advert of that contact)
+  v=v.trim();if(!/^meshcore:\/\//i.test(v))return null;
+  const u=v.slice(11).trim();
+  if(/^contact\/add/i.test(u)){const q=new URLSearchParams(u.slice(u.indexOf('?')+1)),k=(q.get('public_key')||'').toLowerCase();return /^[0-9a-f]{64}$/.test(k)?{k:k,n:q.get('name')||''}:null}
+  const h=u.replace(/\s+/g,'').toLowerCase();
+  if(/^[0-9a-f]{64}$/.test(h))return{k:h,n:''};
+  if(!/^(?:[0-9a-f]{2})+$/.test(h))return null;
+  const b=[];for(let i=0;i<h.length;i+=2)b.push(parseInt(h.substr(i,2),16));
+  if(((b[0]>>2)&15)!==4)return null;   // payload type 4 = advert
+  let o=1;if((b[0]&3)===0||(b[0]&3)===3)o+=4;   // transport codes
+  const pl=b[o++];o+=(pl&63)*((pl>>6)+1);   // the path the packet had
+  if(b.length<o+32+4+64+1)return null;
+  const k=b.slice(o,o+32).map(x=>(x<16?'0':'')+x.toString(16)).join('');o+=32+4+64;
+  const fl=b[o++];if(fl&16)o+=8;if(fl&32)o+=2;if(fl&64)o+=2;
+  let n='';if(fl&128){try{n=new TextDecoder().decode(new Uint8Array(b.slice(o))).replace(/\0+$/,'')}catch(e){}}
+  return{k:k,n:n};
+ };
  const mup=()=>{
   const k=mkv(),n=mn.value.trim(),bad=k&&!/^[0-9a-f]*$/.test(k);
-  mi.textContent=bad?'De sleutel mag alleen 0-9 en a-f bevatten.':k.length+' van 64 tekens. Vraag de ander om zijn publieke sleutel: die staat bij hem onder Instellingen, bij het sleutel-icoon naast de naam.';
+  mi.textContent=bad?'De sleutel mag alleen 0-9 en a-f bevatten.':k.length+' van 64 tekens. Plak de meshcore://-link van de ander (Delen in de MeshCore-app), of de losse sleutel: die staat bij hem onder Instellingen, bij het sleutel-icoon naast de naam.';
   mg.disabled=!(n&&new TextEncoder().encode(n).length<=31&&/^[0-9a-f]{64}$/.test(k));
  };
- mn.oninput=mk.oninput=mup;mup();
+ mn.oninput=mup;
+ mk.oninput=()=>{const l=mcLink(mk.value);if(l){mk.value=l.k;if(l.n&&new TextEncoder().encode(l.n).length<=31)mn.value=l.n}mup()};   // a pasted link becomes name + key
+ mup();
  mh.onclick=()=>{mb.hidden=!mb.hidden;mh.classList.toggle('up',!mb.hidden);if(!mb.hidden)setTimeout(()=>mn.focus(),50)};
  mg.onclick=async()=>{mg.disabled=true;await dmStart(mn.value.trim(),mkv());mup()};
  const draw=()=>{
@@ -2054,12 +2200,12 @@ async function dmDel(c){
  chips();if(ddType)buildDD();setTimeout(dmLoad,700);   // from the contact card the list is closed: nothing to redraw
 }
 async function dmRetry(el,b){
- const x=el.dataset.x;if(!x||!dmView)return;
- b.disabled=true;
+ const x=el.dataset.x;if(!x||!dmView||Date.now()<rsLock)return;
+ rsLock=Date.now()+2000;b.disabled=true;rsFree();
  try{
   const r=await fetch('/api/dm',{method:'POST',body:new URLSearchParams({id:dmView,text:x,mid:el.dataset.i||'',t:Math.floor(Date.now()/1000)})});
-  if(!r.ok){b.disabled=false;alert(await r.text());return}
-  b.textContent='Opnieuw verstuurd';stick=true;fast=Date.now()+30000;poll();setTimeout(poll,150);setTimeout(poll,400);setTimeout(poll,900);
+  if(!r.ok){if(r.status!==429)alert(await r.text());return}
+  b.textContent='✓';stick=true;fast=Date.now()+30000;poll();setTimeout(poll,150);setTimeout(poll,400);setTimeout(poll,900);
  }catch(e){b.disabled=false}
 }
 const dmMode=()=>wide()?wideDm:ddType==='dm';
@@ -2088,8 +2234,17 @@ function advRows(dd){   // adverts live under the conversations: send yours, loo
   b.onclick=()=>fn(b,s);r.appendChild(b);g.appendChild(r);
  };
  row('Mijn advert versturen',async(b,s)=>{b.disabled=true;s.textContent=(await sendAdv())?'Verstuurd ✓':'Mislukt';setTimeout(()=>{s.textContent='';b.disabled=false},3000)},false);
+ row('Mijn contactlink kopiëren',async(b,s)=>{
+  b.disabled=true;
+  let hex=cardHex&&Date.now()-cardT<600000?cardHex:'',ok=false;
+  if(hex)ok=await copyTxt('meshcore://'+hex);   // ready already: copied inside the tap, which iOS insists on
+  else{s.textContent='…';await cardFetch();hex=cardHex;if(hex)ok=await copyTxt('meshcore://'+hex)}
+  if(hex&&!ok)showCard(hex);
+  s.textContent=ok?'Gekopieerd ✓':hex?'':'Mislukt';setTimeout(()=>{s.textContent='';b.disabled=false},3000);
+ },false);
  row('Adverts bekijken',()=>{if(!ovOpen)ovBack=ddType||'';openAdv()},true);
  advCount();
+ if((!cardHex||Date.now()-cardT>300000)&&Date.now()-cardTry>60000)cardFetch();   // have it ready before the tap
  const n=document.createElement('div');n.className='ddf';n.textContent='Met een advert kunnen anderen jouw naam en sleutel vinden, en alleen dan kunnen ze je een privébericht sturen. Bij een nieuw gesprek sturen we hem automatisch mee.';dd.appendChild(n);n.style.display='none';return n;   // shown with the (i) at the top of the list
 }
 function buildDm(dd){
@@ -2107,7 +2262,7 @@ function buildDm(dd){
    const bd=document.createElement('div');bd.className='dmb';
    const nm=document.createElement('div');nm.className='dmn';nm.textContent=dmShow(c);
    const px=document.createElement('div');px.className='dmx';
-   px.textContent=c.lx!==undefined&&(c.lx||c.l)?(c.lk===1?(c.lf?'✗ ':c.ls>=2?'✓✓ ':'✓ '):'')+c.lx:(c.c?'':'Nog geen berichten');
+   px.textContent=c.lx!==undefined&&(c.lx||c.l)?(c.lk===1?(c.lf?'Mislukt: ':c.ls>=2?'✓✓ ':'✓ '):'')+c.lx:(c.c?'':'Nog geen berichten');if(c.lk===1&&c.lf&&c.lx!==undefined&&(c.lx||c.l))px.classList.add('bad');
    bd.appendChild(nm);bd.appendChild(px);
    const mt=document.createElement('div');mt.className='dmt';
    mt.appendChild(document.createElement('span')).textContent=dmWhen(c.t);
@@ -2182,23 +2337,29 @@ function toggleFav(t,n){
  saveFavs();chips();
 }
 let swHold=null;
+async function swPost(b){   // the node takes one switch at a time: when it is busy (429) try once more
+ let r=await fetch('/api/switch',{method:'POST',body:new URLSearchParams(b)});
+ if(r.status===429){await new Promise(z=>setTimeout(z,400));r=await fetch('/api/switch',{method:'POST',body:new URLSearchParams(b)})}
+ return r
+}
 async function doSwitch(t,n,typed){
  if(t=='ch'){   // at once: close the list and show the channel from what this phone already has; the node follows in the background
   markSeen();   // the channel you leave counts as read up to the last known count
   const prev=cur.ch;
   if(dmView)setDmView('');
-  cur.ch=n;swHold={n,until:Date.now()+6000};chips();closeDD();showChannel(n);
+  cur.ch=n;cur.rg=rgOf(n);swHold={n,until:Date.now()+6000};chips();closeDD();showChannel(n);
   let r=null,msg='';
-  try{r=await fetch('/api/switch',{method:'POST',body:new URLSearchParams({channel:n})});if(!r.ok)msg=await r.text()}catch(e){msg='Geen verbinding met de node'}
-  if(msg){swHold=null;if(cur.ch===n){cur.ch=prev;chips();showChannel(prev)}alert(msg);return}
+  try{r=await swPost({channel:n});if(!r.ok)msg=await r.text()}catch(e){msg='Geen verbinding met de node'}
+  if(msg){swHold=null;if(cur.ch===n){cur.ch=prev;cur.rg=rgOf(prev);chips();showChannel(prev)}alert(msg);return}
   addWatch(t,n);
   fast=Date.now()+8000;setTimeout(poll,300);setTimeout(state,900);refreshSeen();
   return;
  }
- const r=await fetch('/api/switch',{method:'POST',body:new URLSearchParams(t=='ch'?{channel:n}:{scope:n,scopeset:1})});
+ const r=await swPost(t=='ch'?{channel:n}:dmView?{scope:n,defset:1}:{scope:n||'-',scopeset:1,for:cur.ch});   // a region is for the open group; in a private conversation it is the default region
  if(!r.ok){alert(await r.text());return}
  addWatch(t,n);   // every channel/region you switch to is remembered and listened for from now on
- cur[t]=n;chips();closeDD();
+ if(t=='rg'){if(dmView)cur.ds=n;else{cur.rg=n;cur.gs[cur.ch]=n}}else cur[t]=n;
+ chips();closeDD();
  if(t=='ch')showChannel(n);
  fast=Date.now()+8000;setTimeout(poll,700);setTimeout(state,900);
 }
@@ -2218,6 +2379,7 @@ function addWatch(t,n){
 }
 
 /* channel / region info sheet (iOS style): private key and delete. The lock in the list marks private channels. */
+const X_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const INFO_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>';
 const LOCK_IC='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:6px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const CHEV_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -2350,7 +2512,7 @@ async function mountInfo(t,n,body){
      if(here){
       closeInfo();
       const alt=t==='ch'?([...favs.ch,...favs.wl.ch].find(x=>x!==n&&!isOff(x))||'public'):'';   // another group you have; public only when there is none (public switched off stays off as long as another group exists)
-      if(t==='ch'&&dmView){cur.ch=alt;try{await fetch('/api/switch',{method:'POST',body:new URLSearchParams({channel:alt})})}catch(e){}}
+      if(t==='ch'&&dmView){cur.ch=alt;try{await swPost({channel:alt})}catch(e){}}
       else await doSwitch(t,alt);
      }
      forget(t,n);
@@ -2393,9 +2555,10 @@ function buildInto(t,dd){
  (seen[t]||[]).forEach(x=>{cnt[x.n]=x.c;age[x.n]=x.a});
  const rk=n=>ddRank[n]===undefined?1e9:ddRank[n];   // newest message first; channels never heard keep their place at the end
  const fav=t=='rg'?[]:[...favs[t]].sort((a,b)=>rk(a)-rk(b));   // regions have no favourites: every region you used or heard is simply listed
- const heard=Object.keys(cnt).filter(n=>cnt[n]>0&&!fav.includes(n)).sort((a,b)=>rk(a)-rk(b)||cnt[b]-cnt[a]);
- const before=favs.hd[t].filter(n=>!fav.includes(n)&&!heard.includes(n));
- const wl=[...new Set(t=='rg'?[...favs.rg,...favs.wl.rg]:favs.wl[t])].filter(n=>!fav.includes(n)&&!heard.includes(n)&&!before.includes(n));
+ const rgl=t=='rg';   // regions: one list you fill yourself, the same for every group; what was heard on the radio is not listed
+ const heard=rgl?[]:Object.keys(cnt).filter(n=>cnt[n]>0&&!fav.includes(n)).sort((a,b)=>rk(a)-rk(b)||cnt[b]-cnt[a]);
+ const before=rgl?[]:favs.hd[t].filter(n=>!fav.includes(n)&&!heard.includes(n));
+ const wl=rgl?[]:[...new Set(favs.wl[t])].filter(n=>!fav.includes(n)&&!heard.includes(n)&&!before.includes(n));
  const offP=t=='ch'&&isOff('public');
  if(offP)[fav,heard,before,wl].forEach(a=>{const i=a.indexOf('public');if(i>=0)a.splice(i,1)});   // switched off: greyed out at the end of the list
  const shown=new Set([...fav,...heard,...before,...wl]);
@@ -2404,7 +2567,7 @@ function buildInto(t,dd){
   const r=document.createElement('div');r.className='ddr'+(n===cur[t]?' cur':'');
   const b=document.createElement('button');b.type='button';b.className='ddp';
   b.appendChild(document.createTextNode(n||'geen scope'));
-  if(t==='rg'&&n===cur[t]){const ck=document.createElement('span');ck.innerHTML=CHECK_HAND;b.appendChild(ck)}   // regions: the tick shows which one is active
+  if(t==='rg'&&n===(dmView?cur.ds:cur.rg)){const ck=document.createElement('span');ck.innerHTML=CHECK_HAND;b.appendChild(ck)}   // regions: the tick shows which one is active
   if(t==='ch'&&privCh.has(n)){const lk=document.createElement('span');lk.innerHTML=LOCK_IC;lk.style.color='var(--mut)';b.appendChild(lk)}
   const nw=t=='ch'?fresh(n):cnt[n];
   if(n&&nw>0&&t=='ch'){   // regions only limit how far a message goes: nothing to count there. Groups: the count as a purple badge, like on the Groepen | Berichten chips; underneath only when it was heard
@@ -2416,7 +2579,13 @@ function buildInto(t,dd){
   const okSw=!lkOn||(t=='ch'?(n==='public'||n===cur.ch||favs.ch.includes(n)):(n===''||n===cur.rg||favs.rg.includes(n)||favs.wl.rg.includes(n)||favs.hd.rg.includes(n)));
   b.onclick=()=>doSwitch(t,n);if(off){b.disabled=true;b.style.opacity='.4'}else if(!okSw){b.disabled=true;b.style.opacity='.4'}r.appendChild(b);
   if(n&&t!='rg'&&!lkOn&&!off){const s=document.createElement('button');s.type='button';s.className='dds';const on=favs[t].includes(n);s.innerHTML=on?STAR_ON:STAR_OFF;s.setAttribute('aria-label',on?'Geen favoriet meer':'Favoriet');s.style.color=on?'var(--fg)':'var(--mut)';s.onclick=()=>{toggleFav(t,n);buildDD()};r.appendChild(s)}
-  if(n&&!lkOn){   // info sheet: private key, delete (public: on / off)
+  if(n&&t==='rg'){   // a region of your own list: a cross takes it out of the list; the one in use but not in the list has no cross
+   const x=document.createElement('button');x.type='button';x.className='dds';x.style.color='var(--mut)';
+   if(!lkOn&&favs.rg.includes(n)){x.setAttribute('aria-label','Uit de lijst halen');x.innerHTML=X_IC;x.onclick=()=>{favs.rg=favs.rg.filter(y=>y!==n);favs.wl.rg=favs.wl.rg.filter(y=>y!==n);favs.hd.rg=favs.hd.rg.filter(y=>y!==n);saveFavs();buildDD()}}
+   else{x.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"></svg>';x.style.visibility='hidden';x.disabled=true}
+   r.appendChild(x);
+  }
+  else if(n&&!lkOn){   // info sheet: private key, delete (public: on / off)
    const x=document.createElement('button');x.type='button';x.className='dds';x.setAttribute('aria-label','Instellingen');x.innerHTML=CHEV_IC;x.classList.add('chev');if(infoOpen&&infoOpen.t===t&&infoOpen.n===n)x.classList.add('open');x.style.color='var(--mut)';x.onclick=()=>openInfo(t,n);r.appendChild(x);
   }
   else if(n){const ph=document.createElement('button');ph.type='button';ph.className='dds';ph.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"></svg>';ph.style.visibility='hidden';ph.disabled=true;r.appendChild(ph)}
@@ -2430,29 +2599,40 @@ function buildInto(t,dd){
   const gg=document.createElement('div');gg.className='ddg';dd.appendChild(gg);
   list.forEach(n=>{const r=row(n);gg.appendChild(r);if(infoOpen&&infoOpen.t===t&&infoOpen.n===n)addInfo(gg,r,t,n)});
  };
- if(t=='rg'){const g0=document.createElement('div');g0.className='ddg';g0.style.marginTop='10px';g0.appendChild(row(''));dd.appendChild(g0)}
  if(t=='ch'){   // one card: favourites first, then the other channels, the newest on top
   sec('Groepen',[...(cur[t]&&!shown.has(cur[t])&&!offP?[cur[t]]:[]),...fav,...heard,...before,...wl,...(offP?['public']:[])]);
  }else{
-  if(cur[t]&&!shown.has(cur[t]))sec('Huidig',[cur[t]]);
-  sec('Favorieten',fav);
-  sec('Gehoord op de radio',heard);
-  sec('Eerder gehoord',before);
-  sec('Eerder gebruikt',wl);
+  const cn=dmView?cur.ds:cur.rg;
+  sec('Regio\'s',['',...favs.rg]);   // the same list in every group: "geen scope" and what you added yourself
+  if(cn&&!favs.rg.includes(cn)){const cl=document.createElement('div');cl.className='ddf';cl.textContent=(dmView?'Standaard regio':'Deze groep')+' gebruikt '+cn+', dat niet in je lijst staat.';dd.appendChild(cl)}   // outside the list, so the list itself stays identical
  }
- if(!fav.length&&!heard.length&&!before.length&&!wl.length){
+ if(t=='ch'&&!fav.length&&!heard.length&&!before.length&&!wl.length){
   const e=document.createElement('div');e.className='ddf';e.textContent='Nog niets gehoord. Zodra er pakketten van een '+(t=='ch'?'groep':'regio')+' binnenkomen, verschijnt die hier vanzelf.';dd.appendChild(e);
  }
  const f=document.createElement('form');f.className='ddn';
- const i=document.createElement('input');i.placeholder=t=='ch'?'naam, bv. test':'regio, bv. nl-ut';i.autocapitalize='off';
- const g=document.createElement('button');g.type='submit';g.textContent='Ga';
+ const i=document.createElement('input');i.placeholder=t=='ch'?'naam, bv. test':'regio toevoegen, bv. nl-ut';i.autocapitalize='off';
+ const g=document.createElement('button');g.type='submit';g.textContent=t=='rg'?'Voeg toe':'Ga';
  f.appendChild(i);f.appendChild(g);
- f.onsubmit=e=>{e.preventDefault();const n=normN(t,i.value);if(n)doSwitch(t,n,true)};
+ f.onsubmit=e=>{e.preventDefault();const n=normN(t,i.value);if(!n)return;
+  if(t!=='rg'){doSwitch(t,n,true);return}
+  if(!favs.rg.includes(n)){if(favs.rg.length>=20){alert('De lijst is vol (20 regio\'s). Haal er eerst een weg.');return}favs.rg.push(n);saveFavs()}   // only added to the list: choosing one is a tap on its row
+  i.value='';buildDD()};
  if(!lkOn&&t!=='ch')dd.appendChild(f);   // groups: the + Nieuwe groep button in the heading; regions keep the field
+ if(t=='rg'){   // the default region at the bottom: private messages, adverts and groups without a region of their own
+  const dh=document.createElement('div');dh.className='ddh';dh.textContent='Standaard regio';dd.appendChild(dh);
+  const dg=document.createElement('div');dg.className='ddg';const sl=document.createElement('select');sl.setAttribute('aria-label','Standaard regio');
+  sl.style.cssText='width:100%;background:transparent;border:0;border-radius:0;color:inherit;font:inherit;padding:14px 16px;appearance:none;-webkit-appearance:none';
+  [...new Set(['',cur.ds,...favs.rg])].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n||'geen scope';sl.appendChild(o)});
+  sl.value=cur.ds||'';
+  sl.onchange=async()=>{const v=sl.value;try{const r=await swPost({scope:v,defset:1});if(!r.ok){alert(await r.text());sl.value=cur.ds||'';return}}catch(e){alert('Geen verbinding met de node');sl.value=cur.ds||'';return}cur.ds=v;chips();buildDD();fast=Date.now()+8000;setTimeout(state,900)};
+  dg.style.position='relative';const ar=document.createElement('span');ar.innerHTML=CHEV_IC;ar.style.cssText='position:absolute;right:14px;top:0;bottom:0;display:flex;align-items:center;color:var(--mut);pointer-events:none';
+  dg.appendChild(sl);dg.appendChild(ar);dd.appendChild(dg);
+  const dn=document.createElement('div');dn.className='ddf';dn.textContent='Voor privéberichten, adverts en groepen zonder eigen regio.';dd.appendChild(dn);
+ }
  const nbg=document.createElement('button');nbg.type='button';nbg.className='dmnew';nbg.textContent='+ Nieuwe groep';nbg.onclick=openNewGrp;
  const note=document.createElement('div');note.className='ddf';
  note.textContent=t=='ch'?'Je groepen blijven ook op de achtergrond bewaard (max. 8, samen 200 berichten). Is het vol, dan gaan eerst de oudste berichten van gewone groepen weg, dan van favorieten. Onbekend verkeer: '+seen.oc+'.'
-  :'Zonder scope: '+seen.ur+' · andere scope: '+seen.sr+'.';
+  :'Je eigen lijst met regio\'s, voor alle groepen dezelfde. Tik op een regio om hem voor deze groep te kiezen; het kruisje haalt hem uit de lijst. Zonder scope: '+seen.ur+' · andere scope: '+seen.sr+'.';
  if(lkOn)note.textContent='🔒 Vergrendeld: je kunt wisselen tussen de bekende '+(t=='ch'?'favoriete groepen':'regio\'s')+'. Nieuwe toevoegen kan pas na unlock.';
  if(firstH&&!lkOn){   // the explanation sits behind a small (i) in the first heading
   firstH.className+=' glh';firstH.textContent='';firstH.appendChild(document.createElement('span')).textContent=firstH.dataset.t||'';
@@ -2477,6 +2657,7 @@ async function openDD(t){
  }
  if(ddType===t){closeDD();return}
  clearTimeout(ddOut);
+ if(document.activeElement===txt)txt.blur();   // the list replaces the chat: the keyboard goes with it
  readFlush();markSeen();ddType=t;document.body.classList.add('ddopen');chips();
  const rank=()=>{ddRank={};(seen[t]||[]).forEach(x=>{if(x.a>=0)ddRank[x.n]=x.a})};
  rank();buildDD();ddTouched=false;
@@ -2484,6 +2665,7 @@ async function openDD(t){
  $('dd').style.top=(hh+10)+'px';$('ddb').style.top=hh+'px';
  if($('dd').style.display!=='block'||$('dd').classList.contains('out')){   // not open yet, or still sliding out
   $('dd').classList.remove('out');$('ddb').classList.remove('out');
+  $('dd').style.animation='';$('ddb').style.animation='';
   $('dd').style.display='block';$('ddb').style.display='block';
  }
  ddCurve();   // only now the sheet has a height to measure
@@ -2554,9 +2736,47 @@ $('atb').onpointerdown=e=>{
    - in the list (phone): Groepen to the left = Berichten, Berichten to the right = Groepen
    The first 24 px of the screen are left to iOS (its own back swipe). */
 (function(){
- let x0=0,y0=0,mode='',row=null,hint=null,dx=0,ok=false;
- const TH=64,MAX=96;
- const done=()=>{if(row){row.classList.add('swr');const d=row.querySelector('.msg');if(d){d.style.transform='';setTimeout(()=>{d.style.willChange=''},260)}if(hint){hint.style.opacity=0;const h=hint,r=row;setTimeout(()=>{h.remove();r.classList.remove('swr')},260)}}row=null;hint=null;mode=''};
+ let x0=0,y0=0,t0=0,mode='',kind='',row=null,msgEl=null,hint=null,dx=0,ok=false,raf=0,fol=false,busy=false;
+ const TH=64,rub=m=>m<=TH?m:TH+40*(1-Math.exp(-(m-TH)/40));   // finger and bubble move together, then a smooth resistance
+ const SPR='cubic-bezier(.2,1.15,.3,1)',EASE='cubic-bezier(.2,.9,.25,1)';
+ const reset=()=>{   // the bubble springs back, the round arrow shrinks away
+  if(row){row.classList.add('swr');if(msgEl){msgEl.style.transform='';const m=msgEl;setTimeout(()=>{m.style.willChange=''},420)}if(hint){hint.style.transition='transform .22s '+EASE+',opacity .22s';hint.style.opacity=0;const h=hint,r=row;setTimeout(()=>{h.remove();r.classList.remove('swr')},420)}}
+  row=null;msgEl=null;hint=null;
+ };
+ const dd=()=>$('dd'),bd=()=>$('ddb');
+ const clean=()=>{const d=dd(),b=bd();[d,b].forEach(e=>{e.style.transition='';e.style.transform='';e.style.opacity=''})};
+ const frame=()=>{raf=0;
+  if(kind==='reply'){
+   if(!msgEl||!hint)return;
+   const m=Math.max(0,-dx),p=Math.min(1,m/TH),pull=rub(m);
+   row.classList.remove('swr');msgEl.style.willChange='transform';msgEl.style.transform='translateX('+(-pull)+'px)';   // its own layer only while it moves
+   hint.style.opacity=p;hint.style.transform='scale('+(.5+.5*p+(m>=TH?.12:0))+')';
+   if(hint.classList.contains('on')!==(m>=TH)){hint.classList.toggle('on',m>=TH);hint.style.transition=m>=TH?'transform .16s cubic-bezier(.3,1.6,.5,1),background .12s':'background .12s'}
+  }else if(kind==='open'){
+   const W=innerWidth,q=Math.max(0,Math.min(dx,W));
+   if(!fol){if(q<14)return;fol=true;openDD(dmView?'dm':'ch');const d=dd(),b=bd();d.style.animation='none';b.style.animation='none';d.style.transition=b.style.transition='none'}
+   dd().style.transform='translateX('+(q-W)+'px)';bd().style.opacity=q/W;
+  }else if(kind==='sw'){
+   const W=innerWidth,q=Math.abs(dx);
+   if(!fol){if(q<14)return;fol=true;dd().style.transition='none'}
+   const f=Math.min(1,q/W);
+   dd().style.transform='translateX('+(Math.sign(dx)*q*.6)+'px)';dd().style.opacity=1-f*.7;
+  }
+ };
+ const sched=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ const flush=()=>{if(raf){cancelAnimationFrame(raf);raf=0}frame()};
+ const finish=commit=>{   // the list sheet follows the finger; here it is let go
+  const d=dd(),b=bd(),W=innerWidth;busy=true;
+  const free=()=>{busy=false;fol=false;mode='';kind=''};
+  if(kind==='open'){
+   if(commit){d.style.transition='transform .3s '+EASE;b.style.transition='opacity .3s';d.style.transform='translateX(0)';b.style.opacity=1;setTimeout(()=>{d.style.transition=b.style.transition='';d.style.transform='';b.style.opacity='';free()},330)}
+   else{d.style.transition='transform .26s '+EASE;b.style.transition='opacity .26s';d.style.transform='translateX('+(-W)+'px)';b.style.opacity=0;setTimeout(()=>{d.style.display='none';b.style.display='none';clean();d.style.animation='';b.style.animation='';closeDD();free()},270)}
+  }else{
+   const sg=Math.sign(dx);
+   if(commit){switchDD(ddType==='ch'?'dm':'ch');d.style.transition='none';d.style.transform='translateX('+(-sg*40)+'px)';d.style.opacity=.2;void d.offsetWidth;d.style.transition='transform .3s '+EASE+',opacity .3s';d.style.transform='';d.style.opacity='';setTimeout(()=>{d.style.transition='';free()},330)}
+   else{d.style.transition='transform .36s '+SPR+',opacity .26s';d.style.transform='';d.style.opacity='';setTimeout(()=>{d.style.transition='';free()},380)}
+  }
+ };
  const QN=8;   // characters of the original that go in <Re: …>
  document.querySelector('#rb button').onclick=()=>{const m=qsplit(txt.value);if(m)txt.value=m.m+m.rest;rbWho='';grow();txt.focus()};
  txt.addEventListener('input',rbSync);
@@ -2572,38 +2792,53 @@ $('atb').onpointerdown=e=>{
   const q=txt.value.length;txt.setSelectionRange(q,q);txt.focus();
  }
  window.ctxReply=reply;
+
+ const stuck=()=>{const d=dd(),b=bd();return !!(d&&b&&(d.style.transform||d.style.opacity||d.style.transition||b.style.opacity||b.style.transition))};
+ const settle=()=>{if(busy)return;reset();mode='';kind='';fol=false;if(stuck())clean()};   // a gesture that never got its end (iOS took the touch, or the app went away mid-swipe) must not leave the sheet shifted
+ document.addEventListener('visibilitychange',settle);window.addEventListener('pageshow',settle);window.addEventListener('focus',settle);
  document.addEventListener('touchstart',e=>{
-  done();ok=false;dx=0;
+  if(busy)return;
+  if(stuck())clean();   // a new touch means the earlier gesture is over
+  reset();ok=false;dx=0;mode='';kind='';fol=false;
   if(e.touches.length!==1)return;
-  const t=e.touches[0],el=e.target;x0=t.clientX;y0=t.clientY;
+  const t=e.touches[0],el=e.target;x0=t.clientX;y0=t.clientY;t0=performance.now();
   if(x0<24||!el.closest||el.closest('input,textarea,#ac'))return;
   if(!ddType&&el.closest('button,a'))return;   // in the list the rows are buttons: a swipe may start on them
   if(ddType&&!wide()){ok=!!el.closest('#dd,#ddb')}
   else{ok=!!el.closest('#list');if(ok)row=el.closest('.row[data-who]')}
  },{passive:true});
  document.addEventListener('touchmove',e=>{
-  if(!ok||e.touches.length!==1)return;
+  if(busy||!ok||e.touches.length!==1)return;
   const t=e.touches[0];dx=t.clientX-x0;const dy=t.clientY-y0;
   if(!mode){
    if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
    mode=Math.abs(dx)>Math.abs(dy)*1.5?'h':'v';
-   if(mode==='h'&&row&&dx<0){hint=document.createElement('div');hint.className='swh';hint.textContent='↩';row.appendChild(hint)}
+   if(mode==='h'){
+    if(row&&dx<0){kind='reply';hint=document.createElement('div');hint.className='swh';hint.textContent='\u21a9';row.appendChild(hint);msgEl=row.querySelector('.msg')}
+    else if(!wide()&&!ddType&&dx>0)kind='open';
+    else if(!wide()&&((ddType==='ch'&&dx<0)||(ddType==='dm'&&dx>0)))kind='sw';
+   }
   }
-  if(mode!=='h'||!row||!hint)return;
-  const m=Math.min(-dx,MAX),pull=m>TH?TH+(m-TH)*.25:m;   // a little resistance past the threshold
-  row.classList.remove('swr');const d=row.querySelector('.msg');if(d){d.style.willChange='transform';d.style.transform='translateX('+(-Math.max(0,pull))+'px)'}   // its own layer only while it moves
-  hint.style.opacity=Math.min(1,m/TH);hint.style.transform='scale('+(.5+Math.min(1,m/TH)*(m>=TH?.6:.5))+')';hint.classList.toggle('on',m>=TH);
+  if(mode==='h'&&kind)sched();
  },{passive:true});
  document.addEventListener('touchend',()=>{
-  if(!ok||mode!=='h'){done();return}
-  const r=row,go=hint&&-dx>=TH;
-  if(go&&r&&r.dataset.who){reply(r.dataset.who,r.dataset.q)}
-  else if(!wide()&&!ddType&&dx>=TH)openDD(dmView?'dm':'ch');
-  else if(!wide()&&ddType==='ch'&&-dx>=TH)switchDD('dm');   // in the lists: Groepen -> Berichten to the left, back to the right
-  else if(!wide()&&ddType==='dm'&&dx>=TH)switchDD('ch');
-  done();
+  if(busy)return;
+  if(!ok||mode!=='h'||!kind){reset();return}
+  flush();
+  const v=Math.abs(dx)/Math.max(1,performance.now()-t0);
+  if(kind==='reply'){
+   const r=row,go=hint&&-dx>=TH;
+   if(go&&r&&r.dataset.who){reply(r.dataset.who,r.dataset.q);if(hint){hint.style.transition='transform .25s,opacity .25s';hint.style.transform='scale(1.5)'}}
+   reset();mode='';kind='';return;
+  }
+  const q=Math.abs(dx),commit=q>=TH*1.4||(q>=40&&v>.45);
+  if(!fol){   // a very quick flick: no frame followed it, do it the plain way
+   if(commit){if(kind==='open')openDD(dmView?'dm':'ch');else switchDD(ddType==='ch'?'dm':'ch')}
+   mode='';kind='';return;
+  }
+  finish(commit);
  },{passive:true});
- document.addEventListener('touchcancel',()=>done(),{passive:true});
+ document.addEventListener('touchcancel',()=>{if(busy)return;if(fol)finish(false);else{reset();mode='';kind=''}},{passive:true});
 })();
 
 /* on-screen keyboard: the page height follows the visible area (animated), the top bar stays,
@@ -2620,8 +2855,11 @@ function follow(ms){
 }
 function fit(){
   if(ddType)requestAnimationFrame(ddCurve);   // the keyboard or a turn of the phone changes the room
- const h=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0;
+ // iOS can keep the old, short height of the keyboard after the app was away: with no field in focus no keyboard is up, so the whole window counts
+ const ae=document.activeElement,typing=!!(vv&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName));
+ const h=typing?vv.height:innerHeight,top=typing?vv.offsetTop:0,ox=vv?Math.round(vv.offsetLeft):0;
  document.body.style.height=h+'px';document.body.style.top=top+'px';
+ document.body.style.left=ox?ox+'px':'';document.body.style.right=ox?-ox+'px':'';   // the view was pushed sideways (a zoom after typing): follow it back
  window.scrollTo(0,0);
  follow(450);
 }
@@ -2640,6 +2878,11 @@ $('ovc').addEventListener('focusin',e=>{   // the sheet is shorter while the key
 if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 else addEventListener('resize',fit);
 addEventListener('orientationchange',()=>setTimeout(fit,300));
+const fitLater=()=>[0,150,600,1500].forEach(ms=>setTimeout(fit,ms));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fitLater()});   // back in the app: measure again, the keyboard may be gone
+addEventListener('pageshow',fitLater);
+addEventListener('focus',fitLater);
+document.addEventListener('focusout',()=>setTimeout(fit,120));
 txt.addEventListener('focus',()=>{fit();setTimeout(fit,100);setTimeout(fit,400)});
 txt.addEventListener('blur',()=>{ac.hidden=true;setTimeout(fit,100)});
 L.addEventListener('scroll',()=>{if(anim)return;const d=L.scrollHeight-L.scrollTop-L.clientHeight;stick=d<80;$('dn').classList.toggle('show',d>240)});

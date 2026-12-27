@@ -55,14 +55,15 @@ The node is deliberately **dumb and frugal**: it keeps as little as possible and
 | `lib/ed25519/` | Cryptography for keys and signatures |
 | `arch/esp32/` | Own copy of AsyncElegantOTA (updating through `/update`) |
 | `platformio.ini` | Build settings: board, radio pins, `-D` flags, libraries |
+| `scripts/gzip-page.py` | Packs `web_page.h` and `update_page.h` with gzip during the build and writes `web_page_gz.h` and `update_page_gz.h` into the build folder (not in the repo) |
 | `scripts/progname.py` | Sets the file name `MC7580` and adds the git commit and build time as `GIT_COMMIT` and `BUILD_EPOCH` |
 | `scripts/merge-bin.py` | Makes `MC7580-merged.bin` (bootloader + partitions + app in one file for address `0x0`) |
 | `.github/workflows/build.yml` | Builds with PlatformIO on GitHub and makes a release for a tag |
 | `README.md`, `TECHNISCH.md`, `CODE.md` (each also as `.en.md`), `docs/` | Documentation (Dutch and English) and example screens |
 
-From `app/` the build only takes `main.cpp` (see `build_src_filter` in `platformio.ini`); `web_page.h`, `update_page.h` and `icon.h` come along through `#include`.
+From `app/` the build only takes `main.cpp` (see `build_src_filter` in `platformio.ini`); `icon.h` comes along through `#include`. The two pages first go through `scripts/gzip-page.py`: `main.cpp` includes the packed `web_page_gz.h` and `update_page_gz.h`, so `web_page.h` itself is no longer compiled.
 
-**Why one file for the page?** The page is in the program itself and is sent straight from flash memory. No file system, no loose files that can get out of step, and not a single request to the internet.
+**Why one file for the page?** The page is in the program itself (packed with gzip, about 79 kB instead of 266 kB) and is sent straight from flash memory with `Content-Encoding: gzip`. No file system, no loose files that can get out of step, and not a single request to the internet.
 
 ## How the firmware runs: threads and hand-over
 
@@ -83,6 +84,7 @@ The mesh code (`BaseChatMesh`, the contact list, the radio) is not thread-safe. 
 | `pending_conv` + `pc_op/pc_name/pc_key` | `/api/conv` | add a conversation (`op=1`) or delete it (`op=2`) |
 | `pending_dm` + `pd_key/pd_text` | `/api/dm` | send a private message (`dmSend`) |
 | `pending_adv` | `/api/advert` | send your own advert |
+| `pending_card` / `card_ready` | `/api/card` | make your own advert as hex text (contact link); the loop makes it, `GET /api/card` returns it |
 | `pending_switch` + `sw_*` | `/api/switch` | switch group or region (`applyChannel`) |
 | `pending_store` + `store_pending` | `/api/store` | listen to favourite groups in the background |
 | `pending_key` + `pk_*` | `/api/key` | store or erase a group's private key |
@@ -157,6 +159,8 @@ Per repeater two counters, kept in `hopStat()` from `logRx` (so before duplicate
 ### The RX log (`rxlog[40]`)
 A ring buffer with the last 40 received packets and their header details (type, route, path, SNR). This feeds the RX log screen in the console. `rx_seq` keeps counting; record `n` is in slot `(n-1) % RX_N`, so the page can ask exactly "everything after number x".
 
+For saving the RX log as JSON there is a second, optional buffer (`rxraw`): off by default, and then nothing is reserved. `POST /api/rxraw` (`on=1`) reserves one block of 16 kB (`rxRawSet`, refuses with 507 when too little memory is free) and `logRxRaw` then keeps every received packet as it came in (`rxRawAdd`): a byte ring with an index of 160 records, the oldest making room. `GET /api/rxraw?after=` returns them, at most 20 at a time (`more`). After a restart it is off again. The page collects them up to 500 and turns them into `[{timestamp, snr, packet}]`, the same format as the MeshCore app.
+
 ### Channel load (`air_ms`, `airAdd`)
 Every received packet adds its estimated transmission time (airtime) to a bucket per second, over the last minute. `airLoadTenths()` turns that into a percentage, which the page shows as a thin line under the status bar.
 
@@ -180,7 +184,7 @@ Every received packet adds its estimated transmission time (airtime) to a bucket
 
 **Tracking packets (`tracks[16]`, `findTrack`).** After sending, `trackLast()` remembers the packet's hash with the message id. That is how `logTx` recognises when the packet goes on the air and `logRx` when a repeater sends it back.
 
-**Regions (scope).** A region is a transport code derived from the name: the key is the first 16 bytes of the SHA-256 of `"#" + name`. Repeaters (MeshCore 1.10 and higher) only let a packet with a region code through if they know that region. The node puts the code on every outgoing flood packet (`applyChannel`, `floodOut`).
+**Regions (scope).** A region is a transport code derived from the name: the key is the first 16 bytes of the SHA-256 of `"#" + name`. Repeaters (MeshCore 1.10 and higher) only let a packet with a region code through if they know that region. The node puts the code on every outgoing flood packet (`applyChannel`, `floodOut`). **A region of its own per group:** `prefs.scope` is the default region (private messages, adverts, groups without their own region). A table `gs_name[]`/`gs_scope[]` (max 16, file `/gscope`) also keeps the region per group. `groupScope(g)` returns a **copy** (`String`) of the region of a group, because the table can shift when a row disappears; `gsSet`/`gsDel`/`gsFind` maintain it. `applyChannel(channel, scope, default)` sets the region of the group you are in, and `floodOut(pkt, delay, group)` picks, for every outgoing flood packet, the region of that group (without a group: the default region). `-` means *no region on purpose*; empty means *use the default region*. A reply to a flood that came in (ACK and return path) uses the region of that packet (`reply_ctx`).
 
 ### Private messages (`Conv`, `dm*`)
 This is where most of the work is. The idea: a private message needs the other person's **public key**, and that is only in their advert.
@@ -190,7 +194,8 @@ This is where most of the work is. The idea: a private message needs the other p
 - `dmCatch()`: if an advert from a person comes in whose name matches a waiting conversation, the node takes over the key and stores it.
 - `dmApplyContacts()`: puts the people from `convs[]` into the mesh as contacts (without a known route: `OUT_PATH_UNKNOWN`). Called after every change.
 - `dmSend()`: sending through `sendMessage`. The mesh chooses by itself: if it has a learned route, the message goes direct, otherwise as a flood. The message goes straight into the store as "sent".
-- `dmTick()` (every `loop()`): if no confirmation comes within the expected time (+1 second), a new attempt follows. In total **three attempts**; the third always goes as a flood, because the old route may be out of date. After that the message is marked failed. The page shows a button "Opnieuw" (again).
+- `dmTick()` (every `loop()`): if no confirmation comes within the expected time (+1 second), a new attempt follows. With a known route that is **four attempts**: two over the route, then the node erases the route and two go out as a flood (the old route may be out of date). Without a route it is three floods. After that the message is marked failed. The page shows a repeat button (↻); it erases the route at once and sends **three floods** (`o.manual`, `o.max = 3`), with attempt number `o.base + o.n` (`base` = the repeats so far plus one). The pause grows: `(est + dm_wait_extra) × (1 + 0.5 × n)`. The wait of a flood takes the distance into account: `floodWait()` uses the length of the last learned route (`conv_hops[]`, also after it was erased), or else the hops of the last advert (`heard[].hops`), and applies the same formula as for a direct path. With attempt number 0 the packet would be bit for bit equal to the first, and every repeater that saw that one drops it (`wasSeen`, 160 hashes over type and content). Above 3 the number sits in an extra tail byte (`composeMsgPacket`); if the text is too long for that, `dmSend` falls back to `att & 3`.
+- `onPeerDataRecv()`: a private message that arrives as a flood gets its confirmation (ACK and return path) in the **same region**; if it came without a region, the answer goes without one. This way a confirmation is not lost when two nodes have a different default region. Everything the node sends itself as a private message or advert uses the default region (`prefs.scope`); a group message uses the region of that group (`gs_*`, file `/gscope`).
 - `dm_out[4]` (`DM_OUT_MAX`): the messages waiting for a confirmation. If all slots are taken, the oldest gives up.
 - `sendAdvert()`: your own advert as a flood (with the chosen region). It contains **no location**, only name and public key.
 
@@ -220,6 +225,7 @@ For the page, the node does what the official MeshCore app does for a repeater. 
 - OLED (128×64): shows the name, the wifi network and the IP address for the first 30 seconds. The PRG button wakes it again. Only redraw when something changes (`oled_key`), to spare flicker and I²C traffic.
 
 ### Security of the web side
+- **`host_name` / `hostNorm()` / `hostLoad()` / `hostSave()`**: the name of the node on the network (`<name>.local`). It lives in its own file `/hostname` (empty or missing = `mc7580`), so the stored settings do not change. `hostNorm` keeps only `a-z`, `0-9` and `-`. Used by `WiFi.setHostname`, `MDNS.begin` and the OLED screen; the page sends it with the other settings and it takes effect after the restart. A name without a dot or ending in `.local` passes `crossSite()`.
 - **`crossSite()` / `denyCross()`**: a page on the internet could make your browser send to `http://mc7580.local`. Requests that come from another site (`Sec-Fetch-Site`), with a foreign `Origin`, or with a host name that is not the node itself (against DNS rebinding), are refused. Valid are an IP address, `mc7580.local` or a name without a dot. For the write routes this is always on. The read routes with messages and conversations (`/api/messages`, `/api/msg`, `/api/convs`, `/api/adverts`) go through `denyRead()`, which only applies the check if you have set `set crosssite on` in the console (`cross_read`, off by default, stored as the third byte of `/radiox`). That is a choice because a host name with a dot then also blocks reading; an IP address and `mc7580.local` always work.
 - **The lock** (`lock_on`, `isLocked`, `denyLocked`): when locked the node only allows reading, sending and switching between known groups and regions. The password is only a hash (SHA-256 with a prefix) in `/lock`. A wrong attempt delays 3 seconds (`lock_cool`). Unlocked stays valid for 10 minutes and is extended on use. The explanation for users is in [TECHNISCH.en.md](TECHNISCH.en.md#access-and-locking).
 - **`heapLow()`**: if free memory drops below 30 kB, the larger routes refuse with 503 instead of letting the node hang.
@@ -253,7 +259,8 @@ Radio → `logRxRaw` (signal) → `logRx` (RX log, watch lists) → the mesh dec
 1. Both sides need each other's advert. At "Nieuw bericht" (new message) you choose someone from the heard adverts ("Chat"), or you tap "Chat" at "nog geen advert" (no advert yet) and the node waits until that advert arrives (`dmCatch`). If the page already knows the key, for example because you entered name and key yourself, `dmStart` goes straight to `/api/conv` with `op=add` and `k=`.
 2. The page also sends your own advert, at most once a minute, so the other person can find you too.
 3. Sending: `POST /api/dm` → `pending_dm` → `dmSend` → `sendMessage`.
-4. The other person sends a confirmation. `processAck` sets the message to **arrived** (✓✓). Without a confirmation `dmTick` attempts follow, the last one as a flood.
+4. The other person sends a confirmation. `processAck` sets the message to **arrived** (✓✓). Without a confirmation `dmTick` attempts follow: first over the route, then as a flood.
+5. What goes over the air (time stamp, attempt number, ACK hash, duplicate packets, region) is in `TECHNISCH.en.md`, under *Private messages under the hood*. There is no message id: `DmOut.id` is the local number of the bubble, `DmOut.ts` the time stamp that stays the same in all attempts, `DmOut.acks[]` the expected ACK per attempt.
 
 ## Storage: what is where
 
@@ -271,7 +278,8 @@ Radio → `logRxRaw` (signal) → `logRx` (RX log, watch lists) → the mesh dec
 | Auto-retry on/off | Node, flash | `/retry` | yes |
 | Path hash size (1 to 3) | Node, flash | `/pathhash` (2 bytes) | yes |
 | Radio extras (transmit power, CAD, `crosssite`) | Node, flash | `/radiox` (3 bytes) | yes |
-| Favourites (groups and regions) | Node, flash | `/favs.json` | yes |
+| Favourites (groups) and your own list of regions | Node, flash | `/favs.json` | yes |
+| Region per group (`gs_name`/`gs_scope`, max `GS_MAX` = 16) | Node, flash | `/gscope` | yes |
 | Push (ntfy): server and topic; state per group or conversation | Node, flash | `/ntfy`, `/ntfyg` | yes |
 | Messages (max 200) | Node, RAM | `msgs[]` | **no** |
 | Heard adverts (max 64) | Node, RAM | `heard[]` | **no** |
@@ -306,10 +314,10 @@ Everything the page needs. All POST routes go through `denyCross`. Whatever chan
 
 | Route | What |
 |---|---|
-| `GET /` | The page. With `ETag` (build date), so the browser keeps it and the node answers 304 for an equal version |
+| `GET /` | The page, gzipped. With `ETag` (build date), so the browser keeps it and the node answers 304 for an equal version |
 | `GET /icon.png`, `/apple-touch-icon*.png`, `/favicon.ico` | The logo |
 | `GET /ping` | Small test whether the node is reachable |
-| `GET /api/state` | Name, group, region, radio, wifi, clock, load, version, memory (`ht` total, `hf` free, `hm` lowest free amount since start), `ph` path hash size, `tx`, `cad`, `xs` (cross-site) and `lo` (lock on) for the Expert settings, CPU, names of private groups |
+| `GET /api/state` | Name, group, region, radio, wifi, clock, load, version, memory (`ht` total, `hf` free, `hm` lowest free amount since start), `ph` path hash size, `tc` chip temperature (tenths of °C) and `bv` battery voltage (mV), both measured in `loop()` every 10 seconds (0 = not yet), `tx`, `cad`, `xs` (cross-site) and `lo` (lock on) for the Expert settings, CPU, names of private groups |
 | `GET /api/messages?after=&ch=` | Messages of one group or conversation after an id, **at most 50** at a time (`more` says whether there are more), plus status updates (`upd`) of the last 30 own messages |
 | `GET /api/msg?i=` | Details of one message: path, echoes, signal |
 | `GET /api/seen` | What the node hears on the radio: counters per group and region |
@@ -317,14 +325,16 @@ Everything the page needs. All POST routes go through `denyCross`. Whatever chan
 | `GET/POST /api/push`, `POST /api/pushmode`, `POST /api/pushtest` | Push (ntfy): server and topic (`/ntfy`), state per group or conversation (`/ntfyg`: `0`/`1`/`2` + name, only what differs from the default: group `2` = only on @name, conversation `0`; an old group state `1` counts as `2`, conversation = `@` + 8 hex), test notification. `pushNote()` is called after `addMsg` in both receive hooks; a small queue (4) and a short task (`pushTask`, 10 kB stack) do the sending with `HTTPClient` (https without certificate check, `http://` also works). There is no RAM table: the state is read from the file for each message |
 | `GET/POST /api/favs` | Keep favourites on the node (`/favs.json`), so they are on every phone |
 | `POST /api/store` | Which groups listen along in the background |
-| `POST /api/switch` | Switch group or region |
+| `POST /api/switch` | Switch group (`channel`), set the region of a group (`scopeset=1&scope=…&for=`) or the default region (`defset=1&scope=…`) |
 | `POST /api/key`, `/api/keyget` | Set or request a group's private key |
 | `GET /api/adverts` | The heard adverts |
 | `GET /api/convs` | The conversations with counter, last message and route |
 | `POST /api/conv` | Add or delete a conversation |
 | `POST /api/dm` | Send a private message (also for the button "Opnieuw" (again): the page sends the text once more) |
 | `POST /api/advert` | Send your own advert |
+| `POST /api/card`, `GET /api/card` | Your own advert as hex text (the page puts `meshcore://` in front) |
 | `POST /api/retry` | Auto-retry of group messages on or off (`on=1`/`0`) |
+| `POST /api/resend` | Repeat once by hand (`id`); at most once per 2 s, the count keeps running |
 | `POST /api/hash` | Set path hash size (`v=1`, `2` or `3`) |
 | `GET/POST /api/rptpw` | Saved repeater password: POST stores or erases (`k`, `pw`), GET only says which repeaters have one. With `POST /api/rpt` and `op=login` and `s=1` the node uses the saved password |
 | `GET/POST /api/rpt` | Repeater management: POST makes a request (`op`, `k`, `a`, `v`), GET returns the state and the answer |
@@ -333,6 +343,7 @@ Everything the page needs. All POST routes go through `denyCross`. Whatever chan
 | `POST /api/id/export`, `/api/id/import` | Backup and restore of the key |
 | `GET /api/auth`, `POST /api/login`, `/api/logout`, `/api/loginset` | Logging in (own password, separate from `settings.lock`). All other routes (except `/`, `/ping` and the icons) return `401` if login is on and the cookie `mc` is missing (`denyAuth` at the top of every route). In the page a wrapped `fetch` catches every `401` and shows `#lgn`; `#lkb` is the lock at the top left |
 | `GET /api/log?after=`, `GET /api/rx`, `POST /api/cmd` | The console: log, RX log and commands |
+| `GET /api/rxraw?after=`, `POST /api/rxraw` | Raw packets for the JSON export of the RX log; on or off (`on=1`/`0`), off by default |
 | `GET /api/hops`, `POST /api/hops` | Screen *Ontvangst statistieken* (reception statistics): counters per repeater; POST erases them |
 | `GET /api` | Overview of the diagnostic routes. **Deliberately last**, otherwise it also catches the routes below it |
 | `/update` | The page comes from `app/update_page.h` (a page of its own registered before the library's); the upload itself (POST) is done by AsyncElegantOTA. Behind `otaGate`: only if the node is not locked, you are logged in and the request does not come from another site. The page works out the MD5 itself (the library demands it), checks that the file begins with the byte `0xE9`, follows the progress and waits with `/ping` until the node is back |
