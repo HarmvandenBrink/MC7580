@@ -23,6 +23,9 @@
 #include <helpers/IdentityStore.h>
 #include <helpers/TransportKeyStore.h>
 #include <target.h>
+#ifdef HELTEC_LORA_V4
+#include <TxPower.h>          // antenna power <-> chip setting, from variants/heltec_v4
+#endif
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #define SSD1306_NO_SPLASH
@@ -36,7 +39,19 @@
 /* ---- radio extras set from the console: TX power and channel activity detection (CAD, listen before talk) ---- */
 #define RADIOX_FILE "/radiox"
 static volatile bool cad_on = false;                 // read by the mesh (getCADEnabled)
+#ifdef HELTEC_LORA_V4
+// V4: tx_dbm is the power at the antenna; the amplifier behind the radio chip is counted in (see TxPower.h)
+static int8_t tx_dbm = V4_ANT_DEFAULT;
+static bool txKct() { return board.loRaFEMControl.getFEMType() == KCT8103L_PA; }   // V4.3; known after board.begin()
+static int txMin() { return v4AntMin(txKct()); }
+static int txMax() { return V4_ANT_MAX; }
+static int8_t txChip(int dbm) { return v4ChipPower(dbm, txKct()); }
+#else
 static int8_t tx_dbm = LORA_TX_POWER;
+static int txMin() { return -9; }
+static int txMax() { return 22; }
+static int8_t txChip(int dbm) { return (int8_t)dbm; }
+#endif
 static volatile bool cross_read = false;             // console: set crosssite on = reading messages also needs the cross-site check (see denyRead)
 static volatile int pending_tx = -100;               // applied by loop(), the radio is only touched from there
 static bool rx_boost = true;                         // SX126x boosted receive gain (MeshCore: radio.rxgain), on by default like the build setting
@@ -50,7 +65,7 @@ static void loadRadioX() {
   if (!f) return;
   int8_t t = 0; uint8_t c = 0;
   if (f.read((uint8_t*)&t, 1) == 1 && f.read(&c, 1) == 1) {
-    if (t >= -9 && t <= 22) tx_dbm = t;
+    if (t >= txMin() && t <= txMax()) tx_dbm = t;
     cad_on = c ? true : false;
     uint8_t g = 0;
     if (f.read(&g, 1) == 1) cross_read = g ? true : false;   // older files have no third byte: off
@@ -2883,7 +2898,11 @@ static String runCmd(String c) {
       "get cad       CAD aan of uit?\n"
       "set cad on|off\n"
       "get tx        zendvermogen (dBm)\n"
+#ifdef HELTEC_LORA_V4
+      "set tx N      vermogen aan de antenne, t/m 28 dBm\n"
+#else
       "set tx N      -9 tot 22 dBm\n"
+#endif
       "get crosssite stand tonen\n"
       "set crosssite on|off\n"
       "status        overzicht van de node\n"
@@ -2920,7 +2939,11 @@ static String runCmd(String c) {
     String k = c.length() > 4 ? c.substring(4) : String("");
     k.trim();
     if (k == "cad") { snprintf(b, sizeof(b), "cad %s\n", cad_on ? "on" : "off"); o = b; }
+#ifdef HELTEC_LORA_V4
+    else if (k == "tx") { snprintf(b, sizeof(b), "tx %d dbm aan de antenne (radiochip %d)\n", (int)tx_dbm, (int)txChip(tx_dbm)); o = b; }
+#else
     else if (k == "tx") { snprintf(b, sizeof(b), "tx %d dbm\n", (int)tx_dbm); o = b; }
+#endif
     else if (k == "crosssite") { snprintf(b, sizeof(b), "crosssite %s\n", cross_read ? "on" : "off"); o = b; }
     else if (k == "radio.rxgain") { snprintf(b, sizeof(b), "radio.rxgain %s\n", rx_boost ? "on" : "off"); o = b; }
 #ifdef HELTEC_LORA_V4
@@ -2952,7 +2975,7 @@ static String runCmd(String c) {
       char* endp = NULL;
       long v = strtol(val.c_str(), &endp, 10);
       if (endp == val.c_str() || *endp) o = "tx moet een heel getal zijn, bijvoorbeeld set tx 14\n";
-      else if (v < -9 || v > 22) o = "tx moet tussen -9 en 22 dbm liggen\n";
+      else if (v < txMin() || v > txMax()) { snprintf(b, sizeof(b), "tx moet tussen %d en %d dbm liggen\n", txMin(), txMax()); o = b; }
       else {
         tx_dbm = (int8_t)v;
         pending_tx = (int)v;
@@ -2976,7 +2999,7 @@ static String runCmd(String c) {
         snprintf(b, sizeof(b), "radio.fem.rxgain %s (bewaard)\n", fem_rx ? "on" : "off");
         o = b;
       }
-    } else o = "set cad on|off | set tx -9..22 | set crosssite on|off | set radio.rxgain on|off | set radio.fem.rxgain on|off\n";
+    } else o = "set cad on|off | set tx <dbm> (t/m 28, aan de antenne) | set crosssite on|off | set radio.rxgain on|off | set radio.fem.rxgain on|off\n";
 #else
     } else o = "set cad on|off | set tx -9..22 | set crosssite on|off | set radio.rxgain on|off\n";
 #endif
@@ -3395,6 +3418,7 @@ static void setupWeb() {
     j += "\"ph\":" + String(path_hash_bytes) + ",";
     j += "\"tx\":" + String((int)tx_dbm) + ",\"cad\":" + String(cad_on ? "true" : "false") + ",\"xs\":" + String(cross_read ? "true" : "false") + ",\"lo\":" + String(lock_on ? "true" : "false") + ",\"li\":" + String(login_on ? "true" : "false") + ",";
 #ifdef HELTEC_LORA_V4
+    j += "\"txr\":[" + String(txMin()) + "," + String(txMax()) + "],";   // the range of tx on this board, at the antenna; without it the page uses -9..22
     if (board.femLnaControllable()) j += "\"fe\":" + String(fem_rx ? "true" : "false") + ",";   // only present when the board can switch its receive amplifier
 #endif
     j += "\"ar\":" + String(retry_prefs.on ? "true" : "false") + ",\"lk\":" + String(isLocked() ? "true" : "false") + ",";
@@ -4405,7 +4429,7 @@ void setup() {
 
   radio_driver.setParams(prefs.freq, prefs.bw, prefs.sf, prefs.cr);
   loadRadioX();
-  radio_driver.setTxPower(tx_dbm);
+  radio_driver.setTxPower(txChip(tx_dbm));
   if (!rx_boost) radio_driver.setRxBoostedGainMode(false);   // the build default is on
 #ifdef HELTEC_LORA_V4
   if (fem_rx && board.femLnaControllable()) board.setLoRaFemLnaEnabled(true);
@@ -4577,7 +4601,7 @@ void loop() {
   retryTick();
 
   if (pending_tx != -100) {
-    radio_driver.setTxPower((int8_t)pending_tx);
+    radio_driver.setTxPower(txChip(pending_tx));
     pending_tx = -100;
   }
   if (pending_boost >= 0) {
