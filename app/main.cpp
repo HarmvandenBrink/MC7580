@@ -10,6 +10,7 @@
 #include <WiFiClientSecure.h>
 #include <ESPmDNS.h>
 #include <time.h>
+#include <esp_sntp.h>
 #include <strings.h>
 #include <esp_freertos_hooks.h>
 #include <esp_system.h>
@@ -38,6 +39,12 @@ static volatile bool cad_on = false;                 // read by the mesh (getCAD
 static int8_t tx_dbm = LORA_TX_POWER;
 static volatile bool cross_read = false;             // console: set crosssite on = reading messages also needs the cross-site check (see denyRead)
 static volatile int pending_tx = -100;               // applied by loop(), the radio is only touched from there
+static bool rx_boost = true;                         // SX126x boosted receive gain (MeshCore: radio.rxgain), on by default like the build setting
+static volatile int pending_boost = -1;              // applied by loop(): -1 nothing, 0 off, 1 on
+#ifdef HELTEC_LORA_V4
+static bool fem_rx = false;                          // V4.3: receive amplifier of the board (MeshCore: radio.fem.rxgain), off by default like MeshCore
+static volatile int pending_fem = -1;                // applied by loop(): -1 nothing, 0 off, 1 on
+#endif
 static void loadRadioX() {
   File f = SPIFFS.open(RADIOX_FILE, "r");
   if (!f) return;
@@ -47,6 +54,14 @@ static void loadRadioX() {
     cad_on = c ? true : false;
     uint8_t g = 0;
     if (f.read(&g, 1) == 1) cross_read = g ? true : false;   // older files have no third byte: off
+    uint8_t h = 0;
+    if (f.read(&h, 1) == 1) {                                // fourth byte: receive amplifier of the V4 (other boards write 0); older files have none: off
+#ifdef HELTEC_LORA_V4
+      fem_rx = h ? true : false;
+#endif
+      uint8_t r = 1;
+      if (f.read(&r, 1) == 1) rx_boost = r ? true : false;   // fifth byte: boosted gain; missing: on
+    }
   }
   f.close();
 }
@@ -56,6 +71,12 @@ static void saveRadioX() {
   f.write((uint8_t)tx_dbm);
   f.write((uint8_t)(cad_on ? 1 : 0));
   f.write((uint8_t)(cross_read ? 1 : 0));
+#ifdef HELTEC_LORA_V4
+  f.write((uint8_t)(fem_rx ? 1 : 0));
+#else
+  f.write((uint8_t)0);
+#endif
+  f.write((uint8_t)(rx_boost ? 1 : 0));
   f.close();
 }
 
@@ -85,7 +106,7 @@ static float cpu_core[2] = {0, 0};        // percent busy per core, 1 minute ave
 
 /* ------------------------------ CONFIGURATION ------------------------------ */
 
-#define FIRMWARE_VER_TEXT "MC7580 v4.1.1"
+#define FIRMWARE_VER_TEXT "MC7580 v4.2"
 #ifndef GIT_COMMIT
   #define GIT_COMMIT "onbekend"      // set by scripts/progname.py
 #endif
@@ -899,7 +920,7 @@ static bool pushSave(bool on, String sv, String tp) {
   return true;
 }
 // 0 = off, 1 = every message, 2 = only when we are mentioned
-static uint8_t pushDefault(const char* key) { return key[0] == '@' ? 0 : 2; }   // a group tells you when you are mentioned ("2") until set to off; a private chat stays off until switched on
+static uint8_t pushDefault(const char* key) { return key[0] == '@' ? 1 : 2; }   // a group tells you when you are mentioned ("2") and a private chat every message ("1"), until set to off (only used when push itself is on)
 static uint8_t pushMode(const char* key) {
   uint8_t m = pushDefault(key);
   File f = SPIFFS.open(PUSHG_FILE, "r");
@@ -1449,7 +1470,8 @@ protected:
     dm_seen_next = (dm_seen_next + 1) % 8;
     char line[200];
     snprintf(line, sizeof(line), "%s: %s", from.name, text);
-    rxcLink(pkt, addMsg(getRTCClock()->getCurrentTime(), pkt->isRouteDirect() ? 0 : (pkt->path_len & 63), 0, line, pkt, dmTag(from.id.pub_key)));
+    // 255 = it came over a known route: every repeater takes itself off that path, so the number of hops cannot be seen here (it is not "direct")
+    rxcLink(pkt, addMsg(getRTCClock()->getCurrentTime(), pkt->isRouteDirect() ? 255 : (pkt->path_len & 63), 0, line, pkt, dmTag(from.id.pub_key)));
     if (push_on) {
       char k[12];
       k[0] = '@';
@@ -1874,7 +1896,7 @@ public:
       ContactInfo* c = lookupContactByPubKey(key, 32);
       if (c) { strncpy(c->name, name, sizeof(c->name) - 1); continue; }
       ContactInfo ci;
-      memset(&ci, 0, sizeof(ci));
+      memset((void*)&ci, 0, sizeof(ci));   // all zero on purpose (as MeshCore does); the cast keeps the compiler quiet
       ci.id = mesh::Identity(key);
       strncpy(ci.name, name, sizeof(ci.name) - 1);
       ci.type = ADV_TYPE_CHAT;
@@ -2095,7 +2117,7 @@ public:
       }
       crumb(2);   // replacing the repeater contact
       ContactInfo ci;
-      memset(&ci, 0, sizeof(ci));
+      memset((void*)&ci, 0, sizeof(ci));   // all zero on purpose (as MeshCore does); the cast keeps the compiler quiet
       ci.id = mesh::Identity(rpt_key);
       strncpy(ci.name, rpt_name, sizeof(ci.name) - 1);
       ci.type = ADV_TYPE_REPEATER;
@@ -2195,6 +2217,7 @@ static volatile uint32_t pending_resend = 0;   // own group message that the pag
 static uint32_t resend_last = 0;               // millis() of the last hand-made resend: at most one every 2 s
 static char pending_text[161];
 static uint32_t pending_browser_time = 0;
+static volatile uint32_t pending_set_time = 0;   // the page found the node clock wrong while NTP does not work: set it (done in loop())
 static volatile bool pending_save = false;
 static WebPrefs pending_prefs;
 static volatile uint32_t restart_at = 0;
@@ -2346,12 +2369,25 @@ static bool connectWifi() {
   return WiFi.status() == WL_CONNECTED;
 }
 
+// Internet time. The system clock is also set at boot (a start date), by the phone and by a restored backup,
+// so "the clock has a valid time" says nothing about NTP: only this callback does.
+static volatile bool ntp_got = false;   // an NTP server answered; handled in loop()
+static void ntpStart() {
+  sntp_set_time_sync_notification_cb([](struct timeval*) { ntp_got = true; });
+  configTime(0, 0, "ntppool1.time.nl", "ntppool2.time.nl", "nl.pool.ntp.org");
+}
+static void ntpWhy(void*) {   // a task of its own: a failing DNS lookup takes seconds, and the radio must not wait for it
+  IPAddress ip;
+  if (WiFi.hostByName("ntppool1.time.nl", ip) != 1) DLOG.println("NTP: geen tijd van internet: wifi verbonden, maar geen DNS (geen internet?)");
+  else DLOG.println("NTP: geen tijd van internet: DNS werkt, maar de NTP-server antwoordt niet (UDP 123 geblokkeerd?)");
+  vTaskDelete(NULL);
+}
+
 static void startWifi() {
   if (connectWifi()) {
     DLOG.printf("wifi connected: %s\n", WiFi.localIP().toString().c_str());
-    configTime(0, 0, "ntppool1.time.nl", "ntppool2.time.nl", "nl.pool.ntp.org");
+    ntpStart();
     MDNS.begin(host_name);   // http://<host>.local
-    for (int i = 0; i < 20 && time(nullptr) < 1700000000; i++) delay(250);   // wait for NTP (max 5 s)
   } else {
     DLOG.println("no wifi: starting setup access point");
     ap_mode = true;
@@ -2365,7 +2401,17 @@ static void startWifi() {
 // ---- OLED (128x64, I2C): shows the wifi name and ip address for the first 30 s after start ----
 #define OLED_ADDR   0x3C
 #define OLED_RESET  21
-#define OLED_VEXT   36          // Heltec V3: LOW = display power on
+#ifdef HELTEC_LORA_V4
+  #define HW_TESTED false   // built from the MeshCore pin definitions, not tried on a real Heltec V4 yet
+#else
+  #define HW_TESTED true
+#endif
+#define OLED_VEXT   36          // the pin that powers the display (and other extras)
+#ifdef HELTEC_LORA_V4
+  #define OLED_VEXT_ON  HIGH    // Heltec V4: HIGH = on
+#else
+  #define OLED_VEXT_ON  LOW     // Heltec V3: LOW = on
+#endif
 #define OLED_SECS   30
 static Adafruit_SSD1306 oled(128, 64, &Wire, OLED_RESET);
 static bool oled_on = false;
@@ -2377,7 +2423,7 @@ static String oled_key;
 static void oledOn() {
   if (oled_on) return;
   pinMode(OLED_VEXT, OUTPUT);
-  digitalWrite(OLED_VEXT, LOW);
+  digitalWrite(OLED_VEXT, OLED_VEXT_ON);
   delay(50);
   Wire.setClock(400000);
   oled_on = oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR, true, false);
@@ -2387,7 +2433,7 @@ static void oledOn() {
 static void oledOff() {
   if (!oled_on) return;
   oled.ssd1306_command(SSD1306_DISPLAYOFF);
-  digitalWrite(OLED_VEXT, HIGH);
+  digitalWrite(OLED_VEXT, !OLED_VEXT_ON);
   oled_on = false;
 }
 
@@ -2861,7 +2907,12 @@ static String runCmd(String c) {
       "rpt cmd X ..  opdracht sturen\n"
       "dmack [+/-ms] wachttijd op de ACK van een privébericht (direct pad)\n"
       "dmwacht [+/-ms] extra wachttijd voor opnieuw sturen (standaard 1000)\n"
-      "update        firmware-update\n";
+      "update        firmware-update\n"
+      "get|set radio.rxgain on|off  ontvangstversterking van de radiochip\n"
+#ifdef HELTEC_LORA_V4
+      "get|set radio.fem.rxgain on|off  ontvangstversterker van de V4.3\n"
+#endif
+      ;
   } else if (c == "advert") {
     pending_adv = true;   // loop() sends it
     o = "advert wordt verstuurd\n";
@@ -2871,7 +2922,13 @@ static String runCmd(String c) {
     if (k == "cad") { snprintf(b, sizeof(b), "cad %s\n", cad_on ? "on" : "off"); o = b; }
     else if (k == "tx") { snprintf(b, sizeof(b), "tx %d dbm\n", (int)tx_dbm); o = b; }
     else if (k == "crosssite") { snprintf(b, sizeof(b), "crosssite %s\n", cross_read ? "on" : "off"); o = b; }
-    else o = "get cad | get tx | get crosssite\n";
+    else if (k == "radio.rxgain") { snprintf(b, sizeof(b), "radio.rxgain %s\n", rx_boost ? "on" : "off"); o = b; }
+#ifdef HELTEC_LORA_V4
+    else if (k == "radio.fem.rxgain") { o = board.femLnaControllable() ? (String("radio.fem.rxgain ") + (fem_rx ? "on" : "off") + "\n") : String("radio.fem.rxgain: deze V4 heeft geen schakelbare ontvangstversterker\n"); }
+    else o = "get cad | get tx | get crosssite | get radio.rxgain | get radio.fem.rxgain\n";
+#else
+    else o = "get cad | get tx | get crosssite | get radio.rxgain\n";
+#endif
   } else if (c.startsWith("set ") && isLocked()) {
     o = "vergrendeld: typ eerst unlock <wachtwoord>\n";
   } else if (c.startsWith("set ")) {
@@ -2903,7 +2960,26 @@ static String runCmd(String c) {
         snprintf(b, sizeof(b), "tx %d dbm (bewaard)\n", (int)v);
         o = b;
       }
-    } else o = "set cad on|off | set tx -9..22 | set crosssite on|off\n";
+    } else if (key == "radio.rxgain" && (val == "on" || val == "1" || val == "off" || val == "0")) {
+      rx_boost = (val == "on" || val == "1");
+      pending_boost = rx_boost ? 1 : 0;
+      saveRadioX();
+      snprintf(b, sizeof(b), "radio.rxgain %s (bewaard)\n", rx_boost ? "on" : "off");
+      o = b;
+#ifdef HELTEC_LORA_V4
+    } else if (key == "radio.fem.rxgain" && (val == "on" || val == "1" || val == "off" || val == "0")) {
+      if (!board.femLnaControllable()) o = "radio.fem.rxgain: deze V4 heeft geen schakelbare ontvangstversterker\n";
+      else {
+        fem_rx = (val == "on" || val == "1");
+        pending_fem = fem_rx ? 1 : 0;
+        saveRadioX();
+        snprintf(b, sizeof(b), "radio.fem.rxgain %s (bewaard)\n", fem_rx ? "on" : "off");
+        o = b;
+      }
+    } else o = "set cad on|off | set tx -9..22 | set crosssite on|off | set radio.rxgain on|off | set radio.fem.rxgain on|off\n";
+#else
+    } else o = "set cad on|off | set tx -9..22 | set crosssite on|off | set radio.rxgain on|off\n";
+#endif
   } else if (c == "version") {
     snprintf(b, sizeof(b), "%s commit %s, gebouwd %lu (unix)\n", FIRMWARE_VER_TEXT, GIT_COMMIT, (unsigned long)BUILD_EPOCH);
     o = b;
@@ -2961,7 +3037,7 @@ static void setupWeb() {
   server.on("/", HTTP_GET, [](AsyncWebServerRequest* r) {
     DLOG.println("[mc7580] GET /");
     if (r->header("If-None-Match") == PAGE_ETAG) { r->send(304); return; }   // the browser has this version already
-    AsyncWebServerResponse* resp = r->beginResponse_P(200, "text/html", WEB_PAGE_GZ, WEB_PAGE_GZ_LEN);
+    AsyncWebServerResponse* resp = r->beginResponse(200, "text/html", WEB_PAGE_GZ, WEB_PAGE_GZ_LEN);
     resp->addHeader("Content-Encoding", "gzip");
     resp->addHeader("Vary", "Accept-Encoding");
     resp->addHeader("Cache-Control", "no-cache");
@@ -2971,7 +3047,7 @@ static void setupWeb() {
 
   // home-screen icon (iPhone looks for these names by itself)
   auto icon = [](AsyncWebServerRequest* r) {
-    AsyncWebServerResponse* resp = r->beginResponse_P(200, "image/png", ICON_PNG, sizeof(ICON_PNG));
+    AsyncWebServerResponse* resp = r->beginResponse(200, "image/png", ICON_PNG, sizeof(ICON_PNG));
     resp->addHeader("Cache-Control", "public, max-age=86400");
     r->send(resp);
   };
@@ -3318,9 +3394,13 @@ static void setupWeb() {
     j += "\"id\":\"" + String(id) + "\",\"ip\":\"" + ip + "\",";
     j += "\"ph\":" + String(path_hash_bytes) + ",";
     j += "\"tx\":" + String((int)tx_dbm) + ",\"cad\":" + String(cad_on ? "true" : "false") + ",\"xs\":" + String(cross_read ? "true" : "false") + ",\"lo\":" + String(lock_on ? "true" : "false") + ",\"li\":" + String(login_on ? "true" : "false") + ",";
+#ifdef HELTEC_LORA_V4
+    if (board.femLnaControllable()) j += "\"fe\":" + String(fem_rx ? "true" : "false") + ",";   // only present when the board can switch its receive amplifier
+#endif
     j += "\"ar\":" + String(retry_prefs.on ? "true" : "false") + ",\"lk\":" + String(isLocked() ? "true" : "false") + ",";
     j += "\"up\":" + String((unsigned)(millis() / 1000)) + ",";
     j += "\"gv\":\"" FIRMWARE_VER_TEXT "\",";
+    j += "\"hw\":\"" + String(board.getManufacturerName()) + "\"" + (HW_TESTED ? "" : ",\"hwt\":0") + ",";   // which board this is; hwt:0 = not tested on this board
     j += "\"gc\":\"" GIT_COMMIT "\",\"gb\":" + String((unsigned long)BUILD_EPOCH) + ",";
     j += "\"ht\":" + String((unsigned)ESP.getHeapSize()) + ",\"hf\":" + String((unsigned)ESP.getFreeHeap()) + ",\"hm\":" + String((unsigned)ESP.getMinFreeHeap()) + ",";
     j += "\"c1\":" + String((int)(cpu_avg[0] * 10)) + ",\"c5\":" + String((int)(cpu_avg[1] * 10)) + ",\"c15\":" + String((int)(cpu_avg[2] * 10)) + ",\"fw\":" + String(flashFwTenths()) + ",\"fs\":" + String(flashFsTenths()) + ",\"fsk\":" + String((unsigned)(SPIFFS.usedBytes() / 1024)) + ",\"k0\":" + String((int)(cpu_core[0] * 10)) + ",\"k1\":" + String((int)(cpu_core[1] * 10)) + ",\"tc\":" + String((int)chip_t10) + ",\"bv\":" + String((int)bat_mv) + ",";
@@ -3448,6 +3528,14 @@ static void setupWeb() {
     r->send(200, "application/json", j);
   });
 
+  // the public key alone (not secret): shown on the identity screen without touching the private key
+  server.on("/api/id/pub", HTTP_GET, [](AsyncWebServerRequest* r) {
+    if (denyAuth(r)) return;
+    String j = "{\"pub\":\"" + hexStr(the_mesh.myPubKey(), 32) + "\"}";
+    AsyncWebServerResponse* resp = r->beginResponse(200, "application/json", j);
+    resp->addHeader("Cache-Control", "no-store");
+    r->send(resp);
+  });
   // identity: show the keys, or replace the identity with a backup (private key, 128 hex characters)
   server.on("/api/id/export", HTTP_POST, [](AsyncWebServerRequest* r) {
     if (denyAuth(r)) return;
@@ -3867,6 +3955,14 @@ static void setupWeb() {
     }
   });
 
+  // the phone tells the time while the node has no internet time (the node never trusts it when NTP works)
+  server.on("/api/time", HTTP_POST, [](AsyncWebServerRequest* r) {
+    if (denyAuth(r)) return;
+    if (denyCross(r)) return;
+    uint32_t t = strtoul(param(r, "t").c_str(), NULL, 10);
+    if (t > 1700000000 && !ntp_ok) pending_set_time = t;
+    r->send(204);
+  });
   // a private message: id = the 8 hex characters of the conversation
   server.on("/api/dm", HTTP_POST, [](AsyncWebServerRequest* r) {
     if (denyAuth(r)) return;
@@ -3953,6 +4049,12 @@ static void setupWeb() {
     text.trim();
     if (text.length() == 0) { r->send(400, "text/plain", "leeg bericht"); return; }
     if (pending_send) { r->send(429, "text/plain", "vorig bericht wordt nog verstuurd"); return; }
+    if (pending_switch) { r->send(429, "text/plain", "de groep wordt nog gewisseld"); return; }   // else it would still go to the old group
+    if (r->hasParam("ch", true)) {   // the group the page shows: another phone may have switched the node in the meantime
+      char ch[32];
+      normName(ch, sizeof(ch), param(r, "ch"), true);
+      if (ch[0] && strcmp(ch, prefs.channel) != 0) { r->send(409, "text/plain", "niet verstuurd: de node staat op een andere groep. Kies de groep opnieuw"); return; }
+    }
     strncpy(pending_text, text.c_str(), sizeof(pending_text) - 1);
     pending_text[sizeof(pending_text) - 1] = 0;
     pending_browser_time = strtoul(param(r, "t").c_str(), NULL, 10);
@@ -4067,7 +4169,7 @@ static void setupWeb() {
   server.on("/update", HTTP_GET, [](AsyncWebServerRequest* r) {
     if (!authOk(r)) { r->redirect("/"); return; }
     if (!otaGate(r)) { r->send(403, "text/plain; charset=utf-8", "Vergrendeld: ontgrendel eerst de instellingen in de chat (opdracht unlock <wachtwoord>) en open deze pagina opnieuw."); return; }
-    AsyncWebServerResponse* resp = r->beginResponse_P(200, "text/html", UPDATE_PAGE_GZ, UPDATE_PAGE_GZ_LEN);
+    AsyncWebServerResponse* resp = r->beginResponse(200, "text/html", UPDATE_PAGE_GZ, UPDATE_PAGE_GZ_LEN);
     resp->addHeader("Content-Encoding", "gzip");
     resp->addHeader("Cache-Control", "no-store");
     r->send(resp);
@@ -4206,7 +4308,7 @@ static void fbStop(bool connected) {
   WiFi.setAutoReconnect(true);
   WiFi.setSleep(false);
   if (connected) {
-    configTime(0, 0, "ntppool1.time.nl", "ntppool2.time.nl", "nl.pool.ntp.org");
+    ntpStart();
     MDNS.end();
     MDNS.begin(host_name);
     DLOG.println("wifi terug: noodnetwerk uit");
@@ -4304,6 +4406,10 @@ void setup() {
   radio_driver.setParams(prefs.freq, prefs.bw, prefs.sf, prefs.cr);
   loadRadioX();
   radio_driver.setTxPower(tx_dbm);
+  if (!rx_boost) radio_driver.setRxBoostedGainMode(false);   // the build default is on
+#ifdef HELTEC_LORA_V4
+  if (fem_rx && board.femLnaControllable()) board.setLoRaFemLnaEnabled(true);
+#endif
 
   watchSet(wch, String("public,") + prefs.channel, true);
   watchSet(wrg, gsAllScopes(), false);
@@ -4347,6 +4453,18 @@ void loop() {
     reps_dirty = false;
     last_rep_save = millis();
     saveReps();
+  }
+
+  if (pending_set_time) {
+    uint32_t t = pending_set_time;
+    pending_set_time = 0;
+    if (!ntp_ok) {
+      uint32_t cur = rtc_clock.getCurrentTime();
+      if ((t > cur ? t - cur : cur - t) > 3) {
+        rtc_clock.setCurrentTime(t);
+        DLOG.println("NTP: klok gezet via de telefoon (internettijd werkt niet)");
+      }
+    }
   }
 
   // send request from web page
@@ -4462,6 +4580,16 @@ void loop() {
     radio_driver.setTxPower((int8_t)pending_tx);
     pending_tx = -100;
   }
+  if (pending_boost >= 0) {
+    radio_driver.setRxBoostedGainMode(pending_boost == 1);
+    pending_boost = -1;
+  }
+#ifdef HELTEC_LORA_V4
+  if (pending_fem >= 0) {
+    board.setLoRaFemLnaEnabled(pending_fem == 1);
+    pending_fem = -1;
+  }
+#endif
 
   // channel / region switch from the web page
   if (pending_switch) {
@@ -4533,16 +4661,19 @@ void loop() {
   // but only when saved credentials exist and nobody is using the setup page
   if (ap_mode && prefs.ssid[0] && millis() > 300000 && millis() - last_web > 300000) ESP.restart();
 
-  // keep clock synced with NTP
+  // clock: only a real answer from an NTP server counts (see ntpStart), never "the clock looks filled in"
   static uint32_t last_ntp = 0;
-  if (!ap_mode && (last_ntp == 0 || millis() - last_ntp > 300000)) {
-    time_t t = time(nullptr);
-    if (t > 1700000000) {
-      rtc_clock.setCurrentTime((uint32_t)t);
-      ntp_ok = true;
-      last_ntp = millis() ? millis() : 1;
-    } else if (millis() > 30000) {
-      last_ntp = millis();   // no internet time yet; retry in 5 minutes
+  if (ntp_got) {
+    ntp_got = false;
+    rtc_clock.setCurrentTime((uint32_t)time(nullptr));
+    if (!ntp_ok) DLOG.println("NTP: tijd gezet via internet");
+    ntp_ok = true;
+  } else if (!ntp_ok && millis() > 30000 && (last_ntp == 0 || millis() - last_ntp > 300000)) {
+    last_ntp = millis();   // no internet time yet: say why in the log (filter on NTP) and try again every 5 minutes
+    if (WiFi.status() != WL_CONNECTED) DLOG.println("NTP: geen tijd van internet: geen wifi");
+    else {
+      xTaskCreate(ntpWhy, "ntpwhy", 4096, NULL, 1, NULL);
+      ntpStart();
     }
   }
 }

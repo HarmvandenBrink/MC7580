@@ -50,6 +50,8 @@ De node is bewust **dom en zuinig**: hij bewaart zo weinig mogelijk en de telefo
 | `app/icon.h` | Het logo (180×180 PNG) als bytes, voor het beginscherm van de telefoon |
 | `src/` | De MeshCore-kern (`Mesh`, `Dispatcher`, `Packet`, `Identity`) en `src/helpers/` (onder meer `BaseChatMesh`, de radio-aansturing, `IdentityStore`) |
 | `variants/heltec_v3/` | Pinnen en radio-instellingen van de Heltec V3 (`target.h`) |
+| `variants/heltec_v4/` | Idem voor de Heltec V4 (niet getest), met de aansturing van de zendversterker uit MeshCore |
+| `boards/` | Bordbeschrijving voor PlatformIO (`heltec_v4.json`, uit MeshCore) |
 | `lib/ed25519/` | Cryptografie voor sleutels en handtekeningen |
 | `arch/esp32/` | Eigen kopie van AsyncElegantOTA (updaten via `/update`) |
 | `platformio.ini` | Bouwinstellingen: board, radiopinnen, `-D`-vlaggen, bibliotheken |
@@ -219,7 +221,7 @@ De node doet voor de pagina wat de officiële MeshCore-app voor een repeater doe
 - `startWifi()`: probeert je wifi (20 seconden). Lukt dat niet, dan start de node de open toegangspunt `MC7580-Setup` voor de eerste instelling. Staat er een wifi-naam in en is er 5 minuten niemand op de setuppagina geweest, dan herstart de node om opnieuw te proberen (bijvoorbeeld na een stroomuitval waarbij de router nog opstart). Staat inloggen aan, dan start de node bij een mislukte start in plaats daarvan het noodnetwerk (zie `fbTick()`).
 - `fbTick()` / `fbStart()` / `fbStop()`: noodnetwerk `MC7580` (open, alleen met inlogwachtwoord). Na 60 s zonder wifi: modus AP+STA, automatisch opnieuw verbinden uit. Elke 120 s een asynchrone scan, alleen als er geen telefoon op het noodnetwerk zit; wordt de opgeslagen wifi gezien dan `WiFi.begin()`, en bij verbinding gaat het noodnetwerk uit (NTP en mDNS opnieuw). Zonder inlogwachtwoord stopt het noodnetwerk. `ap_mode` (setupnetwerk) blijft apart; het "ap"-veld in `/api/state` blijft daaraan gekoppeld.
 - `WiFi.setSleep(false)`: geen wifi-slaapstand, zodat de pagina direct antwoordt.
-- De klok komt van NTP (`ntppool1.time.nl`, enz.) en wordt elke 5 minuten bijgewerkt. Is er geen internet, dan zet de pagina de klok via de tijd van de telefoon (`pending_browser_time`).
+- De klok komt van NTP (`ntppool1.time.nl`, enz.; `ntpStart()`). `ntp_ok` wordt alleen gezet als een NTP-server echt antwoordt (terugroepfunctie van SNTP, `ntp_got`), niet omdat de systeemklok gevuld is: die krijgt bij het opstarten al een begindatum. Lukt het niet, dan volgt elke 5 minuten een nieuwe poging en zet `ntpWhy()` de reden in het log. Tot die tijd zet de pagina de klok op de tijd van de telefoon: via `/api/time` (`pending_set_time`) en bij het versturen (`pending_browser_time`).
 - OLED (128×64): toont de eerste 30 seconden de naam, het wifi-netwerk en het IP-adres. De PRG-knop wekt hem weer. Alleen opnieuw tekenen als er iets verandert (`oled_key`), om flikkeren en I²C-verkeer te sparen.
 
 ### Beveiliging van de webkant
@@ -233,7 +235,7 @@ De node doet voor de pagina wat de officiële MeshCore-app voor een repeater doe
 De ESP32-S3 heeft twee kernen. Een **idle-hook** telt hoe vaak de idle-taak draait; hoe minder, hoe drukker de kern. Een hook die "blijf draaien" vraagt houdt de kern wakker, dus dat staat maar 0,1 seconde per seconde aan. Het 100%-referentiepunt wordt bij het opstarten gemeten en groeit mee met de hoogste idle-snelheid van de laatste vijf minuten, zodat een te lage start zichzelf corrigeert. De gemiddelden over 1, 5 en 15 minuten werken als de load averages op Linux. Dit bepaalt hoe vol de CPU-balkjes in de instellingen zijn.
 
 ### De console (`runCmd`)
-De opdrachten (`help`, `advert`, `get`/`set`, `version`, `uptime`, `heap`, `flash`, `cpu`, `wifi`, `radio`, `msgs`, `status`, `reboot`, `settings.lock`/`unlock`, `get`/`set crosssite`) zijn gewone tekstvergelijkingen. Wijzigende opdrachten (`set`, `reboot`) werken niet als de node vergrendeld is. De uitvoer komt in een ringbuffer (`LogPrint`, 6 kB) die tegelijk naar de seriële poort gaat; de pagina leest hem af via `/api/log?pos=`.
+De opdrachten (`help`, `advert`, `get`/`set`, `version`, `uptime`, `heap`, `flash`, `cpu`, `wifi`, `radio`, `msgs`, `status`, `reboot`, `settings.lock`/`unlock`, `get`/`set crosssite`, `get`/`set radio.rxgain`, op de V4 ook `radio.fem.rxgain`) zijn gewone tekstvergelijkingen. Wijzigende opdrachten (`set`, `reboot`) werken niet als de node vergrendeld is. De uitvoer komt in een ringbuffer (`LogPrint`, 6 kB) die tegelijk naar de seriële poort gaat; de pagina leest hem af via `/api/log?pos=`.
 
 ### `setup()` en `loop()` in volgorde
 `setup()`: idle-hooks en CPU-ijking, mutex aanmaken, bord en radio starten, SPIFFS koppelen, alles inlezen (`loadPrefs`, `loadReps`, `loadConvs`, `loadRetryPrefs`, `loadStore`, `loadKeys`, `loadLock`), de mesh starten en gesprekken als contacten zetten, radio-instellingen toepassen, kijklijsten vullen, display en wifi starten, routes aanmelden.
@@ -275,7 +277,7 @@ Radio → `logRxRaw` (signaal) → `logRx` (RX-log, kijklijsten) → de mesh ont
 | Inlogwachtwoord (alleen een hash; het bestand bestaat = inloggen aan) en de sleutels van ingelogde telefoons (4 × 16 bytes) | Node, flash | `/loginpw`, `/sess` | ja |
 | Auto-herhalen aan/uit | Node, flash | `/retry` | ja |
 | Pad-hashgrootte (1 tot 3) | Node, flash | `/pathhash` (2 bytes) | ja |
-| Radio-extra's (zendvermogen, CAD, `crosssite`) | Node, flash | `/radiox` (3 bytes) | ja |
+| Radio-extra's (zendvermogen, CAD, `crosssite`, versterking: `radio.rxgain`, V4: `radio.fem.rxgain`) | Node, flash | `/radiox` (5 bytes) | ja |
 | Favorieten (groepen) en je eigen lijst met regio's | Node, flash | `/favs.json` | ja |
 | Regio per groep (`gs_name`/`gs_scope`, max `GS_MAX` = 16) | Node, flash | `/gscope` | ja |
 | Push (ntfy): server en topic; stand per groep of gesprek | Node, flash | `/ntfy`, `/ntfyg` | ja |
@@ -320,7 +322,7 @@ Alles wat de pagina nodig heeft. Alle POST-routes gaan door `denyCross`. Wat ins
 | `GET /api/msg?i=` | Details van één bericht: pad, echo's, signaal |
 | `GET /api/seen` | Wat de node op de radio hoort: tellers per groep en regio |
 | `POST /api/watch` | De namen die de node moet herkennen |
-| `GET/POST /api/push`, `POST /api/pushmode`, `POST /api/pushtest` | Push (ntfy): server en topic (`/ntfy`), stand per groep of gesprek (`/ntfyg`: `0`/`1`/`2` + naam, alleen wat afwijkt van de standaard: groep `2` = alleen bij @naam, gesprek `0`; een oude groepsstand `1` telt als `2`, gesprek = `@` + 8 hex), testmelding. `pushNote()` wordt aangeroepen na `addMsg` in beide ontvangsthaken; een kleine wachtrij (4) en een korte taak (`pushTask`, 10 kB stack) doen het versturen met `HTTPClient` (https zonder certificaatcontrole, `http://` kan ook). Er is geen RAM-tabel: de stand wordt per bericht uit het bestand gelezen |
+| `GET/POST /api/push`, `POST /api/pushmode`, `POST /api/pushtest` | Push (ntfy): server en topic (`/ntfy`), stand per groep of gesprek (`/ntfyg`: `0`/`1`/`2` + naam, alleen wat afwijkt van de standaard: groep `2` = alleen bij @naam, gesprek `1`; een oude groepsstand `1` telt als `2`, gesprek = `@` + 8 hex), testmelding. `pushNote()` wordt aangeroepen na `addMsg` in beide ontvangsthaken; een kleine wachtrij (4) en een korte taak (`pushTask`, 10 kB stack) doen het versturen met `HTTPClient` (https zonder certificaatcontrole, `http://` kan ook). Er is geen RAM-tabel: de stand wordt per bericht uit het bestand gelezen |
 | `GET/POST /api/favs` | Favorieten bewaren op de node (`/favs.json`), zodat ze op elke telefoon staan |
 | `POST /api/store` | Welke groepen op de achtergrond meeluisteren |
 | `POST /api/switch` | Van groep wisselen (`channel`), de regio van een groep instellen (`scopeset=1&scope=…&for=`) of de standaardregio (`defset=1&scope=…`) |
@@ -339,6 +341,8 @@ Alles wat de pagina nodig heeft. Alle POST-routes gaan door `denyCross`. Wat ins
 | `POST /api/rptout` | De node vergeet de sessie bij de repeater; het bewaarde wachtwoord blijft |
 | `POST /api/send` | Groepsbericht versturen |
 | `POST /api/settings` | Instellingen opslaan en herstarten |
+| `GET /api/id/pub` | Alleen de publieke sleutel, voor het scherm Identiteit |
+| `POST /api/time` | Tijd van de telefoon (`t`); telt alleen zolang NTP niet werkt |
 | `POST /api/id/export`, `/api/id/import` | Back-up en herstel van de sleutel |
 | `GET /api/auth`, `POST /api/login`, `/api/logout`, `/api/loginset` | Inloggen (eigen wachtwoord, los van `settings.lock`). Alle andere routes (behalve `/`, `/ping` en de icoontjes) geven `401` als inloggen aan staat en de cookie `mc` ontbreekt (`denyAuth` bovenaan elke route). In de pagina vangt een omwikkelde `fetch` elke `401` op en toont `#lgn`; `#lkb` is het slot links boven |
 | `GET /api/log?after=`, `GET /api/rx`, `POST /api/cmd` | De console: log, RX-log en opdrachten |

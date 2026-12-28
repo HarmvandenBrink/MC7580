@@ -20,13 +20,15 @@ The web interface is in Dutch. Labels in *italics* are shown as on screen, with 
 - [Diagnostics: API pages](#diagnostics-api-pages)
 
 ## Flashing and updating
-The first time you flash the **complete** file `mc7580-merged.bin` at address `0x0` of the Heltec V3 (ESP32-S3), over USB. You can do this with a web flasher that accepts your own `.bin`, or with `esptool`:
+The first time you flash the **complete** file `mc7580-v3-merged.bin` at address `0x0` of the Heltec V3 (ESP32-S3), over USB. You can do this with a web flasher that accepts your own `.bin`, or with `esptool`:
 
 ```
-esptool.py --chip esp32s3 write_flash 0x0 mc7580-merged.bin
+esptool.py --chip esp32s3 write_flash 0x0 mc7580-v3-merged.bin
 ```
 
-After that you can update without a cable: open `http://mc7580.local/update` (or your node's IP address, or Settings → Expert → *Update*) and choose `mc7580-upgrade.bin`. The page shows which version is installed now, shows the progress and checks the file (checksum); when the node is reachable again, the button *Chat herladen* (reload chat) becomes active. Your settings, key and conversations are kept. Messages are in working memory and disappear on restart.
+**Heltec V4 (not tested):** use `mc7580-v4-merged.bin` (first time) and `mc7580-v4-upgrade.bin` (updates). Always flash the file that belongs to your board; a V3 file on a V4 (or the other way round) does not work properly. See [Heltec V4](#heltec-v4-not-tested).
+
+After that you can update without a cable: open `http://mc7580.local/update` (or your node's IP address, or Settings → Expert → *Update*) and choose `mc7580-v3-upgrade.bin`. The page shows which version is installed now, shows the progress and checks the file (checksum); when the node is reachable again, the button *Chat herladen* (reload chat) becomes active. Your settings, key and conversations are kept. Messages are in working memory and disappear on restart.
 
 **First start:** connect to the wifi `MC7580-Setup`, go to <http://192.168.4.1> and choose your network. After that the node is reachable at <http://mc7580.local>.
 
@@ -36,10 +38,24 @@ Make a backup of your key before an update (Settings → key backup). A failed f
 
 ## Building
 GitHub → Actions → **Build MC7580** → Run workflow. Then download the artifact `MC7580-heltec-v3`:
-- `mc7580-merged.bin`: for flashing the first time (address `0x0`)
-- `mc7580-upgrade.bin`: for updates through the web page (`/update`)
+- `mc7580-v3-merged.bin`: for flashing the first time (address `0x0`)
+- `mc7580-v3-upgrade.bin`: for updates through the web page (`/update`)
 
-For a tag such as `v3.0` the workflow also makes a release with both files. The code is C++ for PlatformIO (Arduino, ESP32-S3) based on MeshCore 1.19. The web page is a single file, `app/web_page.h` (plain HTML, CSS and JavaScript, without external libraries). During the build the page is packed with gzip (about 3.4 times smaller) and put in the firmware like that; the browser unpacks it by itself.
+The same build also makes the Heltec V4 (artifact `MC7580-heltec-v4-NIET-GETEST` with `mc7580-v4-merged.bin` and `mc7580-v4-upgrade.bin`). If that build fails, the V3 build and the release still go ahead.
+
+For a tag such as `v3.0` the workflow also makes a release with all available files. The code is C++ for PlatformIO (Arduino, ESP32-S3) based on MeshCore 1.19. The web page is a single file, `app/web_page.h` (plain HTML, CSS and JavaScript, without external libraries). During the build the page is packed with gzip (about 3.4 times smaller) and put in the firmware like that; the browser unpacks it by itself.
+
+## Heltec V4 (not tested)
+The V4 build (`MC7580_V4` in `platformio.ini`) is made with the pins and the power-amplifier control from MeshCore (`variants/heltec_v4/`, taken over from MeshCore). It is **not tested on a real Heltec V4**: that a V4 starts it, the radio works and the screen turns on has not been seen yet. Only the OLED variant is prepared, not the TFT one.
+
+What differs from the V3:
+- **Transmit power:** the V4 has an extra amplifier. The value at *Transmit power* is what the radio chip outputs; the amplifier makes more of it. The default is therefore **10** (about 22 dBm at the antenna according to MeshCore) instead of 22 as on the V3. A higher value drives the amplifier harder; mind the transmit powers you are allowed to use.
+- **Screen:** the power for the little screen (Vext) is switched on with a high signal on the V4, and with a low one on the V3.
+- **Amplifier:** the V4.2 and V4.3 have a different amplifier chip. The firmware recognises it by itself at start-up.
+- **Receive amplifier:** only the V4.3 can switch the extra receive amplifier (LNA). As in MeshCore it is **off by default**. Switch it with `set radio.fem.rxgain on` or `off` in the console (`get radio.fem.rxgain` shows the state), or with the switch *Ontvangstversterker (V4.3)* (receive amplifier) under Settings (with Expert on). The choice is kept. The V4.2 and the V3 do not have that switch. Not tested yet.
+- Under Settings the version line shows which board it is, and on the V4 `niet getest op dit bord` (not tested on this board).
+
+If something does not work, feel free to report it.
 
 ## Access and locking
 By default there is **no login**: anyone on your wifi who knows the address can read, write and change the settings. If you do not want that, turn on the lock in the [console](#console), or with the switch *Instellingen vergrendelen* (lock settings) under Settings → Beveiliging (security; visible with Expert on):
@@ -152,7 +168,7 @@ Settings has *Browsermeldingen* (browser notifications). When it is on, this hap
 A background tab does not ask for new messages by itself. When *Browsermeldingen* is on, the page therefore checks every 5 seconds whether anything has been added. That costs the node almost nothing.
 
 **Push (ntfy), optional.** Under Settings → Meldingen you enter a server (for example `ntfy.sh`) and a topic yourself. The node then sends an https request to that server itself, and the ntfy app from a third party on your phone shows the notification, also when the page is closed. Without a server and topic the node does nothing with the internet. There are no default values.
-- **Group:** only a push when someone mentions you with @name (switch *Push bij @naam* (push on @name) in the group's expanded menu, on by default). **Private conversation:** a push for every message if you turn that on in the conversation's expanded menu (off by default).
+- **Group:** only a push when someone mentions you with @name (switch *Push bij @naam* (push on @name) in the group's expanded menu, on by default). **Private conversation:** a push for every message unless you turn that off in the conversation's expanded menu (on by default once push is on).
 - The notification never contains the message text or the sender, only "Je bent genoemd in #group" (you were mentioned) or "Nieuw privébericht" (new private message).
 - The connection is encrypted, but the server's certificate is not checked; the node therefore cannot see whether it is talking to the real server.
 - The topic works as a password: anyone who knows it can read along and send fake notifications. Choose a topic nobody can guess.

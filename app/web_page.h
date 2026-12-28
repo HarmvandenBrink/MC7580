@@ -78,7 +78,6 @@ body.ddopen #cog{margin-left:auto}
 :is(#dd,#rgp) .shr:has(.shd):active{background:rgba(128,128,128,.22)}
 :is(#dd,#rgp) .shkr{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 16px}
 :is(#dd,#rgp) .kin{flex:1;min-width:0;background:none;border:0;border-radius:0;padding:10px 0;color:var(--fg);font:16px/1.5 ui-monospace,Menlo,monospace;resize:none;overflow:hidden;white-space:pre;-webkit-appearance:none;outline:0}
-:is(#dd,#rgp) .kin.kemp{font-family:inherit;white-space:pre-wrap;min-height:24px}
 :is(#dd,#rgp) .kin::placeholder{color:var(--mut);font-family:inherit}
 :is(#dd,#rgp) .kic{display:flex;flex:0 0 auto}
 :is(#dd,#rgp) .kb{background:none;border:0;border-radius:0;padding:0;width:42px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--acc)}
@@ -112,6 +111,7 @@ body.lgnon #lgn{display:flex}
 #cog svg{display:block}
 #ovt{flex:1;text-align:center}
 #ovi[hidden]{display:none}
+#r_fe[hidden]{display:none!important}
 #ovi.on{color:var(--acc)}
 #cfg .cfh{font-size:12px;line-height:1.4;color:var(--mut);margin:7px 8px 0}
 #st{font-size:11.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -148,8 +148,8 @@ body.lgnon #lgn{display:flex}
 .msg.mine .meta,.msg.mine .ms{color:rgba(255,255,255,.72)}
 .msg.mine .ms.ok{color:#fff}
 .mt.mtx{float:none;clear:both;margin:6px 0 -1px}
-.msg.mine .ms.bad{display:inline-flex;align-items:center;gap:4px;background:#d32f2f;color:#fff;font-weight:700;border-radius:99px;padding:2px 3px 2px 10px;font-size:12px}
-.ms.bad .rpt{background:rgba(255,255,255,.26);color:#fff;border-radius:99px;padding:2px 9px;margin:0;font-size:15px}
+.msg.mine .ms.bad{display:inline-flex;align-items:center;gap:6px;background:#d32f2f;color:#fff;font-weight:700;border-radius:99px;padding:3px 11px;font-size:12px}.ms.bad.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}.ms.bad.tap:active{filter:brightness(.88)}
+.ms.bad .rpt{background:none;color:#fff;padding:0;margin:0;font-size:15px;pointer-events:none}
 .dmx.bad{color:#d9534f;font-weight:600}
 :root[data-theme=dark] .dmx.bad{color:#ff7b73}
 .msg.tome{box-shadow:inset 3px 0 0 var(--acc)}
@@ -422,7 +422,7 @@ small{color:var(--mut)}
 .prof{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--gc);border-radius:22px;margin-top:4px}
 :root[data-theme=dark] .prof{background:var(--gec)}
 .pbd{flex:1;min-width:0}
-#cfg .prof input{display:block;width:100%;padding:2px 0;border:0;background:none;border-radius:0;font-size:24px;font-weight:600;color:var(--fg)}
+#pnm{padding:2px 0;font-size:24px;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pnm.em{color:var(--mut)}.prof{cursor:pointer;-webkit-tap-highlight-color:transparent}.prof:active{filter:brightness(.94)}
 #pid{display:flex;align-items:center;gap:6px;width:100%;padding:4px 0 0;border:0;background:none;border-radius:0;text-align:left;font-size:14px;color:var(--mut)}
 #pid span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pid .ch{margin-left:auto;flex:none}
@@ -594,6 +594,10 @@ body.dmv #chCh{cursor:pointer}
 #seg.sg #chCh{margin-left:0;color:var(--fg)}
 #seg.sg #chRg{flex:none;margin-left:0;padding:0 14px 0 15px;color:var(--mut);border-radius:0 19px 19px 0;background:linear-gradient(var(--gl-bd),var(--gl-bd)) left center/1px 18px no-repeat}
 @media(min-width:900px){#seg.sg{margin-left:calc(var(--lw) + var(--cl) - 16px)}}
+#seg.sw #chCh,#seg.sw #chDm{display:flex;align-items:center;justify-content:center}
+#seg.sw .cn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#seg.sw .cb{flex:none}
+@media(max-width:429px){#seg.sw #chCh,#seg.sw #chDm{padding:0 9px;font-size:15px}#seg.sw .cb{margin-left:5px;padding:0 5px;font-size:12px}}
 #seg.sw .chip.on{background:var(--sgp);color:var(--sgt);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .dmtabs{margin:12px 14px 2px;padding:3px;gap:0;background:var(--sgb);border:1px solid var(--gl-bd);border-radius:22px}
 .dmtabs .dmtab{height:34px;background:none;border:0;box-shadow:none;color:var(--mut);border-radius:19px}
@@ -688,100 +692,102 @@ select option{background:var(--gc);color:var(--fg)}
 #rp .rpf{margin:0 0 6px}#rp .rpf input{display:block;width:100%;box-sizing:border-box}
 #rp .rpfc{display:flex;gap:8px;margin:10px 2px 12px;flex-wrap:wrap}#rp .rpfc button{border:0;background:var(--sgb);color:var(--fg);border-radius:16px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}#rp .rpfc button.on{background:var(--acc);color:#fff}
 </style></head><body class="boot"><div id="splash" aria-hidden="true">MC<b>7580</b></div>
-<div id="lgn" role="dialog" aria-label="Inloggen"><div class="bn">MC<b>7580</b></div><p>Deze node is vergrendeld</p><input type="password" id="lgp" placeholder="Wachtwoord" autocomplete="current-password" maxlength="32"><div class="er" id="lge" aria-live="polite"></div><button type="button" id="lgb">Ontgrendelen</button><button type="button" id="lgr" hidden>Wachtwoord resetten</button></div>
+<div id="lgn" role="dialog" aria-label="Inloggen" data-ia="m.login"><div class="bn">MC<b>7580</b></div><p data-i="m.lgn">Deze node is vergrendeld</p><input type="password" id="lgp" placeholder="Wachtwoord" data-ip="m.lgp" autocomplete="current-password" maxlength="32"><div class="er" id="lge" aria-live="polite"></div><button type="button" id="lgb" data-i="m.unlock">Ontgrendelen</button><button type="button" id="lgr" hidden data-i="m.lgr">Wachtwoord resetten</button></div>
 <header>
 <div class="top">
 <span id="brand" aria-hidden="true">MC<b>7580</b></span>
 <button type="button" id="bk" aria-label="Groepenlijst"><svg class="bk1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg class="bkx" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<button type="button" class="sec" id="lkb" aria-label="Vergrendelen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+<button type="button" class="sec" id="lkb" aria-label="Vergrendelen" data-ia="m.lock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
 <span id="seg"><span class="chip" id="chCh">groep</span>
 <button type="button" class="chip" id="chDm" hidden>Berichten</button>
 <button type="button" class="chip" id="chRg">regio ▾</button></span>
-<button type="button" class="sec" id="cog" aria-label="Instellingen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 4.64 L10.05 1.99 L13.95 1.99 L14.25 4.64 L15.61 5.20 L17.70 3.54 L20.46 6.30 L18.80 8.39 L19.36 9.75 L22.01 10.05 L22.01 13.95 L19.36 14.25 L18.80 15.61 L20.46 17.70 L17.70 20.46 L15.61 18.80 L14.25 19.36 L13.95 22.01 L10.05 22.01 L9.75 19.36 L8.39 18.80 L6.30 20.46 L3.54 17.70 L5.20 15.61 L4.64 14.25 L1.99 13.95 L1.99 10.05 L4.64 9.75 L5.20 8.39 L3.54 6.30 L6.30 3.54 L8.39 5.20 Z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
+<button type="button" class="sec" id="cog" aria-label="Instellingen" data-ia="s.title"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 4.64 L10.05 1.99 L13.95 1.99 L14.25 4.64 L15.61 5.20 L17.70 3.54 L20.46 6.30 L18.80 8.39 L19.36 9.75 L22.01 10.05 L22.01 13.95 L19.36 14.25 L18.80 15.61 L20.46 17.70 L17.70 20.46 L15.61 18.80 L14.25 19.36 L13.95 22.01 L10.05 22.01 L9.75 19.36 L8.39 18.80 L6.30 20.46 L3.54 17.70 L5.20 15.61 L4.64 14.25 L1.99 13.95 L1.99 10.05 L4.64 9.75 L5.20 8.39 L3.54 6.30 L6.30 3.54 L8.39 5.20 Z"/><circle cx="12" cy="12" r="3.1"/></svg></button>
 </div>
 <div id="st">laden...</div><div id="vu"><i id="vui"></i></div>
 </header>
 <button type="button" id="nw"></button>
 <div id="ddb"></div><div id="dd"></div><div id="rgp"></div>
-<div id="banner">Nog geen wifi ingesteld. Tik op ⚙ rechtsboven, kies je netwerk en voer het wachtwoord in.</div>
+<div id="banner" data-i="m.banner">Nog geen wifi ingesteld. Tik op ⚙ rechtsboven, kies je netwerk en voer het wachtwoord in.</div>
 <div id="list"></div>
 <form id="snd" autocomplete="off">
-<button type="button" id="dn" aria-label="Naar het laatste bericht"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<div id="rb"><i></i><span></span><button type="button" aria-label="Reactie annuleren">✕</button></div>
+<button type="button" id="dn" aria-label="Naar het laatste bericht" data-ia="m.last"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="rb"><i></i><span></span><button type="button" aria-label="Reactie annuleren" data-ia="m.rcancel">✕</button></div>
 <div id="ac" hidden></div>
-<button type="button" class="sec" id="atb" title="Noem iemand">@</button>
+<button type="button" class="sec" id="atb" title="Noem iemand" data-it="m.at">@</button>
 <textarea id="txt" rows="1" placeholder="Bericht naar de groep..." enterkeyhint="send" autocapitalize="sentences" required></textarea>
-<button type="submit" id="go" aria-label="Stuur"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button type="submit" id="go" aria-label="Stuur" data-ia="m.send"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </form>
-<div id="con" class="k-cli"><div id="conh"><button type="button" id="conx" aria-label="Terug"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ctab" id="cstt">CLI</span><span class="crt"><span class="cact"><button type="button" id="conp">Pauze</button><button type="button" id="conc">Wis</button></span></span></div><pre id="log"></pre><input id="lgf" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="filter, bv. advert"><div id="rxt"><button type="button" id="rxon">Ruw bewaren: uit</button><button type="button" id="rxsv" disabled>Opslaan als JSON</button><small id="rxhint"></small></div><div id="rxl"></div><div id="stl"></div><div id="out"><div id="ol"></div><div class="pr"><b>&gt;</b><input id="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="send" aria-label="opdracht"></div></div></div>
-<div id="ov"><div id="ovh"><button type="button" id="ovx" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="ovt"></span><button type="button" id="ovi" aria-label="Uitleg" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button></div><div id="ovc"></div></div>
+<div id="con" class="k-cli"><div id="conh"><button type="button" id="conx" aria-label="Terug" data-ia="m.back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ctab" id="cstt">CLI</span><span class="crt"><span class="cact"><button type="button" id="conp">Pauze</button><button type="button" id="conc" data-i="m.clear">Wis</button></span></span></div><pre id="log"></pre><input id="lgf" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="filter, bv. advert" data-ip="m.filter"><div id="rxt"><button type="button" id="rxon">Ruw bewaren: uit</button><button type="button" id="rxsv" disabled>Opslaan als JSON</button><small id="rxhint"></small></div><div id="rxl"></div><div id="stl"></div><div id="out"><div id="ol"></div><div class="pr"><b>&gt;</b><input id="cmd" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="send" aria-label="opdracht"></div></div></div>
+<div id="ov"><div id="ovh"><button type="button" id="ovx" aria-label="Sluiten" data-ia="m.close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="ovt"></span><button type="button" id="ovi" aria-label="Uitleg" data-ia="m.expl" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button></div><div id="ovc"></div></div>
 <div id="cfgbox" hidden>
 <form id="cfg">
-<div id="rptabs" hidden><button type="button" class="on">Node</button><button type="button">Repeaters</button></div><div id="rp" hidden></div>
-<div class="prof"><div class="pbd"><input name="name" id="f_name" maxlength="20" placeholder="Naam" aria-label="Naam" autocomplete="off"><button type="button" id="pid"><span id="pidt">Node-ID</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-left:auto"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg><span class="ch" style="margin-left:0">›</span></button></div></div>
-<div class="cs" data-k="radio"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l0 -3"/><path d="M10 18l0 -6"/><path d="M14 18l0 -9"/><path d="M18 18l0 -12"/></svg><span>Radio</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div id="rptabs" hidden><button type="button" class="on">Node</button><button type="button" data-i="m.reps">Repeaters</button></div><div id="rp" hidden></div>
+<div class="prof"><div class="pbd"><input type="hidden" name="name" id="f_name"><div id="pnm"></div><button type="button" id="pid"><span id="pidt">Node-ID</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-left:auto"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg><span class="ch" style="margin-left:0">›</span></button></div></div>
+<div class="cs" data-k="radio"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l0 -3"/><path d="M10 18l0 -6"/><path d="M14 18l0 -9"/><path d="M18 18l0 -12"/></svg><span data-i="s.g.radio">Radio</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp">
-<label class="fl"><span>Frequentie (MHz)</span><input name="freq" id="f_freq" inputmode="decimal"></label>
-<label class="fl"><span>Bandbreedte (kHz)</span><input name="bw" id="f_bw" inputmode="decimal"></label>
+<label class="fl"><span data-i="s.freq">Frequentie (MHz)</span><input name="freq" id="f_freq" inputmode="decimal"></label>
+<label class="fl"><span data-i="s.bw">Bandbreedte (kHz)</span><input name="bw" id="f_bw" inputmode="decimal"></label>
 <label class="fl"><span>SF</span><input name="sf" id="f_sf" inputmode="numeric"></label>
 <label class="fl"><span>CR</span><input name="cr" id="f_cr" inputmode="numeric"></label>
-<label class="fl xi"><span>Zendvermogen (dBm)</span><input id="f_tx" inputmode="numeric" autocomplete="off"></label>
-<div class="fl swrow xi"><span class="t">Kanaal controleren (CAD)</span><label class="sw"><input type="checkbox" id="f_cad"><span class="sl"></span></label></div>
+<label class="fl xi"><span data-i="s.tx">Zendvermogen (dBm)</span><input id="f_tx" inputmode="numeric" autocomplete="off"></label>
+<div class="fl swrow xi"><span class="t" data-i="s.cad">Kanaal controleren (CAD)</span><label class="sw"><input type="checkbox" id="f_cad"><span class="sl"></span></label></div>
+<div class="fl swrow xi" id="r_fe" hidden><span class="t" data-i="s.fe">Ontvangstversterker (V4.3)<i class="wm" data-i="s.untested">Niet getest</i></span><label class="sw"><input type="checkbox" id="f_fe"><span class="sl"></span></label></div>
 </div>
-<p class="cfh">Pas dit alleen aan als je netwerk een andere radio-instelling gebruikt. Alle nodes in een netwerk moeten dezelfde frequentie, bandbreedte, SF en CR hebben.</p>
-<p class="cfh xi" id="xHr">Zendvermogen: een hoger vermogen verbruikt meer en is niet overal toegestaan (-9 tot 22). CAD wacht met zenden tot het kanaal vrij is.</p>
+<p class="cfh" data-i="s.h.radio">Pas dit alleen aan als je netwerk een andere radio-instelling gebruikt. Alle nodes in een netwerk moeten dezelfde frequentie, bandbreedte, SF en CR hebben.</p>
+<p class="cfh xi" id="xHr" data-i="s.h.tx">Zendvermogen: een hoger vermogen verbruikt meer en is niet overal toegestaan (-9 tot 22). CAD wacht met zenden tot het kanaal vrij is.</p>
 </div></div>
-<div class="cs" data-k="berichten"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1"/></svg><span>Berichten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
-<div class="grp"><div class="fl swrow"><span class="t">Auto herhalen</span><label class="sw"><input type="checkbox" id="f_ar"><span class="sl"></span></label></div>
-<label class="fl"><span>Standaardregio</span><input name="scope" id="f_scope" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="geen"></label><input type="hidden" name="scopeset" value="1">
-<label class="fl xi"><span>Pad-hashgrootte</span><select id="f_ph"><option value="1">1 byte · 64 hops</option><option value="2">2 bytes · 32 hops</option><option value="3">3 bytes · 21 hops</option></select></label></div>
-<p class="cfh">Standaardregio: de regio voor privéberichten en voor nieuwe groepen. Elke groep kan zijn eigen regio hebben (tik op de pijl bij de groep).</p>
-<p class="cfh">Auto herhalen stuurt je bericht opnieuw (na 5 seconden, maximaal 3 keer) als geen repeater het herhaalt.</p>
-<p class="cfh xi">Pad-hashgrootte: hoeveel bytes van elke repeater in je bericht worden bijgehouden. 2 bytes is de standaard van nieuwere netwerken: minder verwarring tussen repeaters en maximaal 32 hops. Kies alleen 1 byte als repeaters bij jou in de buurt nog oud zijn.</p>
+<div class="cs" data-k="berichten"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1"/></svg><span data-i="s.g.msgs">Berichten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div class="grp"><div class="fl swrow"><span class="t" data-i="s.ar">Auto herhalen</span><label class="sw"><input type="checkbox" id="f_ar"><span class="sl"></span></label></div>
+<label class="fl"><span data-i="s.scope">Standaardregio</span><input name="scope" id="f_scope" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="geen" data-ip="s.ph.none"></label><input type="hidden" name="scopeset" value="1">
+<label class="fl xi"><span data-i="s.ph">Pad-hashgrootte</span><select id="f_ph"><option value="1" data-i="s.ph1">1 byte · 64 hops</option><option value="2" data-i="s.ph2">2 bytes · 32 hops</option><option value="3" data-i="s.ph3">3 bytes · 21 hops</option></select></label></div>
+<p class="cfh" data-i="s.h.scope">Standaardregio: de regio voor privéberichten en voor nieuwe groepen. Elke groep kan zijn eigen regio hebben (tik op de pijl bij de groep).</p>
+<p class="cfh" data-i="s.h.ar">Auto herhalen stuurt je bericht opnieuw (na 5 seconden, maximaal 3 keer) als geen repeater het herhaalt.</p>
+<p class="cfh xi" data-i="s.h.ph">Pad-hashgrootte: hoeveel bytes van elke repeater in je bericht worden bijgehouden. 2 bytes is de standaard van nieuwere netwerken: minder verwarring tussen repeaters en maximaal 32 hops. Kies alleen 1 byte als repeaters bij jou in de buurt nog oud zijn.</p>
 </div></div>
-<div class="cs" data-k="meldingen"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><span>Meldingen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
-<div class="grp"><div class="fl swrow"><span class="t">Browsermeldingen<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_ntf"><span class="sl"></span></label></div></div>
+<div class="cs" data-k="meldingen"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><span data-i="s.g.notif">Meldingen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div class="grp"><div class="fl swrow"><span class="t" data-i="s.browser">Browsermeldingen<i class="wm" data-i="s.direct">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_ntf"><span class="sl"></span></label></div></div>
 <p class="cfh" id="ntfH"></p>
-<div class="grp" style="margin-top:14px"><div class="fl swrow"><span class="t">Push naar je telefoon</span><label class="sw"><input type="checkbox" id="f_push"><span class="sl"></span></label></div>
-<label class="fl pf"><span>Server</span><input id="f_ps" type="text" inputmode="url" maxlength="60" placeholder="adres van de server" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label>
-<label class="fl pf"><span>Topic</span><input id="f_pt" type="text" maxlength="36" placeholder="eigen topicnaam" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label>
-<div class="fl pf"><span>Test</span><button type="button" id="pushTb">Stuur testmelding</button></div></div>
+<div class="grp" style="margin-top:14px"><div class="fl swrow"><span class="t" data-i="s.push">Push naar je telefoon</span><label class="sw"><input type="checkbox" id="f_push"><span class="sl"></span></label></div>
+<label class="fl pf"><span data-i="s.server">Server</span><input id="f_ps" type="text" inputmode="url" maxlength="60" placeholder="adres van de server" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-ip="s.ph.server"></label>
+<label class="fl pf"><span data-i="s.topic">Topic</span><input id="f_pt" type="text" maxlength="36" placeholder="eigen topicnaam" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-ip="s.ph.topic"></label>
+<div class="fl pf"><span data-i="s.test">Test</span><button type="button" id="pushTb" data-i="s.pushtest">Stuur testmelding</button></div></div>
 <p class="cfh" id="pushH"></p>
 </div></div>
-<div class="cs" data-k="weergave"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span>Weergave</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
-<div class="grp"><div class="fl swrow"><span class="t">Donkere modus</span><label class="sw"><input type="checkbox" id="f_dark"><span class="sl"></span></label></div></div>
-<p class="cfh">Het thema wisselt meteen op het scherm. Het wordt bewaard (en de balk bovenin je telefoon volgt) na Opslaan en herstarten.</p>
+<div class="cs" data-k="weergave"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span data-i="s.g.view">Weergave</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div class="grp"><label class="fl"><span data-i="s.lang">Taal</span><select id="f_lang"><option value="auto" data-i="s.lang.auto">Automatisch</option><option value="nl">Nederlands</option><option value="en">English</option><option value="de">Deutsch</option></select></label><div class="fl swrow"><span class="t" data-i="s.dark">Donkere modus</span><label class="sw"><input type="checkbox" id="f_dark"><span class="sl"></span></label></div></div>
+<p class="cfh" data-i="s.h.lang">De taal wisselt meteen en wordt alleen op dit apparaat bewaard.</p>
+<p class="cfh" data-i="s.h.dark">Het thema wisselt meteen op het scherm. Het wordt bewaard (en de balk bovenin je telefoon volgt) na Opslaan en herstarten.</p>
 </div></div>
-<div class="cs" data-k="wifi"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 16.97 0"/></svg><span>Wifi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div class="cs" data-k="wifi"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 16.97 0"/></svg><span data-i="s.g.wifi">Wifi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp">
-<label class="fl"><span>Netwerk</span><select id="f_net"></select></label>
-<label class="fl"><span>Of typ de naam</span><input name="ssid" id="f_ssid" autocapitalize="off"></label>
-<label class="fl"><span>Wachtwoord</span><input name="pass" id="f_pass" type="password" autocomplete="new-password" placeholder="leeg = ongewijzigd"></label>
-<label class="fl xi"><span>Hostnaam</span><input name="host" id="f_host" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="31" placeholder="mc7580"></label>
+<label class="fl"><span data-i="s.net">Netwerk</span><select id="f_net"></select></label>
+<label class="fl"><span data-i="s.ssid">Of typ de naam</span><input name="ssid" id="f_ssid" autocapitalize="off"></label>
+<label class="fl"><span data-i="s.pass">Wachtwoord</span><input name="pass" id="f_pass" type="password" autocomplete="new-password" placeholder="leeg = ongewijzigd" data-ip="s.ph.pass"></label>
+<label class="fl xi"><span data-i="s.host">Hostnaam</span><input name="host" id="f_host" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="31" placeholder="mc7580"></label>
 </div>
-<p class="cfh">Kies je netwerk in de lijst, of typ de naam als het niet verschijnt. Laat het wachtwoord leeg om het huidige te houden. Met Expert kun je de hostnaam wijzigen (het adres wordt <i>naam</i>.local), handig met twee nodes op één netwerk.</p>
+<p class="cfh" data-ih="s.h.wifi">Kies je netwerk in de lijst, of typ de naam als het niet verschijnt. Laat het wachtwoord leeg om het huidige te houden. Met Expert kun je de hostnaam wijzigen (het adres wordt <i>naam</i>.local), handig met twee nodes op één netwerk.</p>
 </div></div>
-<div class="cs" data-k="beveiliging"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg><span>Beveiliging</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div class="cs" data-k="beveiliging"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg><span data-i="s.g.sec">Beveiliging</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
 <div class="grp">
-<div class="fl swrow"><span class="t">Inlogwachtwoord<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_li"><span class="sl"></span></label></div>
+<div class="fl swrow"><span class="t" data-i="s.login">Inlogwachtwoord<i class="wm" data-i="s.direct">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_li"><span class="sl"></span></label></div>
 <div id="lip" class="xlp xlk" hidden></div>
-<div class="fl swrow xi"><span class="t">Cross-site bescherming<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_xs"><span class="sl"></span></label></div>
-<div class="fl swrow xi"><span class="t">Instellingen vergrendelen<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_lk"><span class="sl"></span></label></div>
+<div class="fl swrow xi"><span class="t" data-i="s.xs">Cross-site bescherming<i class="wm" data-i="s.direct">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_xs"><span class="sl"></span></label></div>
+<div class="fl swrow xi"><span class="t" data-i="s.lock">Instellingen vergrendelen<i class="wm" data-i="s.direct">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_lk"><span class="sl"></span></label></div>
 <div id="lkp" class="xlp xlk xi" hidden></div>
 </div>
-<p class="cfh" id="xHs">Het inlogwachtwoord houdt de pagina dicht voor wie het niet kent. Wachtwoorden gaan onversleuteld over je wifi.</p>
-<p class="cfh xi">Cross-site bescherming controleert ook het lezen van berichten; staat het aan, dan werkt de pagina niet meer via een naam met een punt, open de node dan via het IP-adres of mc7580.local. Het slot voor de instellingen vergrendelt alleen de instellingen.</p>
+<p class="cfh" id="xHs" data-i="s.h.login">Het inlogwachtwoord houdt de pagina dicht voor wie het niet kent. Wachtwoorden gaan onversleuteld over je wifi.</p>
+<p class="cfh xi" data-i="s.h.xs">Cross-site bescherming controleert ook het lezen van berichten; staat het aan, dan werkt de pagina niet meer via een naam met een punt, open de node dan via het IP-adres of mc7580.local. Het slot voor de instellingen vergrendelt alleen de instellingen.</p>
 </div></div>
-<div class="cs" data-k="expert"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg><span>Expert</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
-<div class="grp"><div class="fl swrow"><span class="t">Expert instellingen<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_xp"><span class="sl"></span></label></div>
-<div class="fl swrow"><span class="t">Repeaterbeheer<i class="wm">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_rpt"><span class="sl"></span></label></div></div>
-<p class="cfh">Toont extra instellingen in de groepen hierboven (zendvermogen, CAD, pad-hashgrootte, beveiliging) en het gereedschap onder de groepen, voor wie weet wat hij doet.</p>
-<p class="cfh">Repeaterbeheer toont het tabblad Repeaters bovenaan, waar je repeaters kunt bekijken en beheren.</p>
+<div class="cs" data-k="expert"><button type="button" class="csh" aria-expanded="false"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg><span data-i="s.g.expert">Expert</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csb">
+<div class="grp"><div class="fl swrow"><span class="t" data-i="s.expert">Expert instellingen<i class="wm" data-i="s.direct">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_xp"><span class="sl"></span></label></div>
+<div class="fl swrow"><span class="t" data-i="s.rptmgr">Repeaterbeheer<i class="wm" data-i="s.direct">Werkt direct</i></span><label class="sw"><input type="checkbox" id="f_rpt"><span class="sl"></span></label></div></div>
+<p class="cfh" data-i="s.h.expert">Toont extra instellingen in de groepen hierboven (zendvermogen, CAD, pad-hashgrootte, beveiliging) en het gereedschap onder de groepen, voor wie weet wat hij doet.</p>
+<p class="cfh" data-i="s.h.rpt">Repeaterbeheer toont het tabblad Repeaters bovenaan, waar je repeaters kunt bekijken en beheren.</p>
 </div></div>
-<button type="submit" class="pbtn">Opslaan en herstarten</button>
-<div class="gl xi">Gereedschap</div>
+<button type="submit" class="pbtn" data-i="s.save">Opslaan en herstarten</button>
+<div class="gl xi" data-i="s.tools">Gereedschap</div>
 <div class="xbt xi"><button type="button" data-t="cli">CLI</button><button type="button" data-t="rx">RX-log</button><button type="button" data-t="log">Log</button><button type="button" data-t="st">Stats</button><button type="button" id="x_up">Update</button></div>
-<p class="cfh xi">De console laat zien wat de node doet en neemt opdrachten aan (typ <b>help</b>). Stats laat zien welke repeaters je hoort en welke je berichten herhalen. Met Update installeer je nieuwe firmware.</p>
+<p class="cfh xi" data-ih="s.h.tools">De console laat zien wat de node doet en neemt opdrachten aan (typ <b>help</b>). Stats laat zien welke repeaters je hoort en welke je berichten herhalen. Met Update installeer je nieuwe firmware.</p>
 <div id="infobox"><p><small id="info"></small></p>
 <p><small id="sys" style="line-height:1.6"></small></p></div>
 <div id="brandv"><div class="bn">MC<b>7580</b></div><small id="bver"></small></div>
@@ -789,6 +795,30 @@ select option{background:var(--gc);color:var(--fg)}
 </div>
 <script>
 const $=id=>document.getElementById(id);
+/* languages: every text of the page lives in LNG[lang]. Fixed text in the markup carries data-i (text), data-ih (html), data-ip (placeholder) or data-ia (aria-label); nl is the fallback. The choice is kept on this device only. */
+const LNG={nl:{"s.g.radio": "Radio","s.g.msgs": "Berichten","s.g.notif": "Meldingen","s.g.view": "Weergave","s.g.wifi": "Wifi","s.g.sec": "Beveiliging","s.g.expert": "Expert","s.freq": "Frequentie (MHz)","s.bw": "Bandbreedte (kHz)","s.tx": "Zendvermogen (dBm)","s.cad": "Kanaal controleren (CAD)","s.fe": "Ontvangstversterker (V4.3)","s.untested": "Niet getest","s.direct": "Werkt direct","s.h.radio": "Pas dit alleen aan als je netwerk een andere radio-instelling gebruikt. Alle nodes in een netwerk moeten dezelfde frequentie, bandbreedte, SF en CR hebben.","s.h.tx": "Zendvermogen: een hoger vermogen verbruikt meer en is niet overal toegestaan (-9 tot 22). CAD wacht met zenden tot het kanaal vrij is.","s.ar": "Auto herhalen","s.scope": "Standaardregio","s.ph.none": "geen","s.ph": "Pad-hashgrootte","s.ph1": "1 byte · 64 hops","s.ph2": "2 bytes · 32 hops","s.ph3": "3 bytes · 21 hops","s.h.scope": "Standaardregio: de regio voor privéberichten en voor nieuwe groepen. Elke groep kan zijn eigen regio hebben (tik op de pijl bij de groep).","s.h.ar": "Auto herhalen stuurt je bericht opnieuw (na 5 seconden, maximaal 3 keer) als geen repeater het herhaalt.","s.h.ph": "Pad-hashgrootte: hoeveel bytes van elke repeater in je bericht worden bijgehouden. 2 bytes is de standaard van nieuwere netwerken: minder verwarring tussen repeaters en maximaal 32 hops. Kies alleen 1 byte als repeaters bij jou in de buurt nog oud zijn.","s.browser": "Browsermeldingen","s.push": "Push naar je telefoon","s.server": "Server","s.ph.server": "adres van de server","s.topic": "Topic","s.ph.topic": "eigen topicnaam","s.test": "Test","s.pushtest": "Stuur testmelding","s.dark": "Donkere modus","s.h.dark": "Het thema wisselt meteen op het scherm. Het wordt bewaard (en de balk bovenin je telefoon volgt) na Opslaan en herstarten.","s.net": "Netwerk","s.ssid": "Of typ de naam","s.pass": "Wachtwoord","s.ph.pass": "leeg = ongewijzigd","s.host": "Hostnaam","s.h.wifi": "Kies je netwerk in de lijst, of typ de naam als het niet verschijnt. Laat het wachtwoord leeg om het huidige te houden. Met Expert kun je de hostnaam wijzigen (het adres wordt <i>naam</i>.local), handig met twee nodes op één netwerk.","s.login": "Inlogwachtwoord","s.xs": "Cross-site bescherming","s.lock": "Instellingen vergrendelen","s.h.login": "Het inlogwachtwoord houdt de pagina dicht voor wie het niet kent. Wachtwoorden gaan onversleuteld over je wifi.","s.h.xs": "Cross-site bescherming controleert ook het lezen van berichten; staat het aan, dan werkt de pagina niet meer via een naam met een punt, open de node dan via het IP-adres of mc7580.local. Het slot voor de instellingen vergrendelt alleen de instellingen.","s.expert": "Expert instellingen","s.rptmgr": "Repeaterbeheer","s.h.expert": "Toont extra instellingen in de groepen hierboven (zendvermogen, CAD, pad-hashgrootte, beveiliging) en het gereedschap onder de groepen, voor wie weet wat hij doet.","s.h.rpt": "Repeaterbeheer toont het tabblad Repeaters bovenaan, waar je repeaters kunt bekijken en beheren.","s.save": "Opslaan en herstarten","s.tools": "Gereedschap","s.h.tools": "De console laat zien wat de node doet en neemt opdrachten aan (typ <b>help</b>). Stats laat zien welke repeaters je hoort en welke je berichten herhalen. Met Update installeer je nieuwe firmware.","s.ph.name": "Naam","s.lang": "Taal","s.lang.auto": "Automatisch","s.h.lang": "De taal wisselt meteen en wordt alleen op dit apparaat bewaard.","s.title": "Instellingen","u.h": "u","dec": ",","s.unknown": "onbekend","s.version": "versie","s.untestedboard": "niet getest op dit bord","s.commit": "Commit","s.built": "gebouwd","s.uptime": "Uptime","s.batt": "Accu","s.low": "laag","s.ram": "RAM geheugen","s.peak": "piek","s.flash": "Flash: firmware {0}% · opslag {1}% ({2} KB)","s.percore": "Per kern","s.ip": "IP-adres","s.locked": "🔒 Vergrendeld: berichten versturen en wisselen tussen bekende groepen","s.nodeid": "Node-ID {0}","s.pick": "- kies -","s.n1": "Toont het aantal ongelezen berichten in de tabtitel en speelt een korte toon bij nieuwe berichten die je nog niet zag. Werkt alleen zolang deze pagina open staat. ","s.n2": "Een pop-up kan op dit adres niet: de browser staat dat alleen toe op een beveiligd adres (https). Op een laptop met Chrome kun je dit adres toestaan via chrome://flags/#unsafely-treat-insecure-origin-as-secure. Op iPhone zijn pop-ups voor deze pagina niet mogelijk.","s.n3": "Pop-ups staan aan.","s.n4": "Pop-ups zijn in de browser geblokkeerd.","s.n5": "Bij het aanzetten vraagt de browser toestemming voor pop-ups.","s.n6": " Een bericht waarin iemand jou met @naam noemt, geeft altijd de toon, ook als je die groep open hebt. Per groep kun je meldingen uitzetten: klap de groep open in de groepenlijst.","s.p1": "Stuurt een melding naar de ntfy-app op je telefoon, ook als deze pagina dicht is. Er gaat alleen een korte tekst weg zoals \"Je bent genoemd in #naam\" of \"Nieuw privébericht\": nooit de tekst van het bericht of de naam van de afzender. Zonder server en topic doet de node niets met internet. ","s.p2": "Vul de server in (bijvoorbeeld ntfy.sh, of je eigen server) en kies een eigen topic: iedereen die het topic kent kan de meldingen lezen, dus maak het lang en moeilijk te raden. Installeer de ntfy-app en abonneer je op hetzelfde topic. De verbinding is versleuteld, maar de node controleert het certificaat van de server niet. ","s.p3": "Bij een groep krijg je alleen een melding als iemand jou met @naam noemt, ook als je die groep open hebt; uitzetten kan in het uitklapmenu van de groep. Een privégesprek zet je aan in het uitklapmenu van het gesprek.","s.p4": "Als het aan staat, verschijnt er per groep en per gesprek een schakelaar voor push.","e.noconn": "Geen verbinding met de node.","s.notready": "De node antwoordt nog niet; probeer het zo opnieuw.","s.busy": "Bezig…","s.sent": "Verstuurd ✓","s.nosrv": "Geen verbinding met de server","s.srvsays": "Server zegt: ","s.toolong": "Duurt te lang; kijk in de Log","e.noconn2": "Geen verbinding met de node","s.txbad": "Zendvermogen: een heel getal van -9 tot 22 dBm.","s.savefail": "Opslaan mislukt","s.savefail2": ". Controleer de instellingen en probeer het opnieuw.","s.l1": "Kies een wachtwoord. Daarmee kun je de instellingen later weer ontgrendelen.","s.l2": "Kies een wachtwoord (3 tot 32 tekens)","s.l3": "Vergrendeling aanzetten","s.l4": "Wachtwoord: 3 tot 32 tekens, niet on, off of pw.","s.l5": "Vergrendeld. Vul je wachtwoord in om de instellingen 10 minuten te ontgrendelen.","s.l6": "Wachtwoord","s.l7": "Ontgrendelen (10 minuten)","s.l8": "Ontgrendeld: je kunt de instellingen nu wijzigen. Zet de schuif uit om de vergrendeling te verwijderen.","s.l9": "Nu vergrendelen","s.l10": "Nieuw wachtwoord","s.l11": "Wachtwoord wijzigen","s.l12": "Ontgrendel eerst met je wachtwoord om de vergrendeling uit te zetten.","s.l13": "Kies een wachtwoord voor deze pagina. Elke nieuwe telefoon moet het één keer invullen.","s.l14": "Herhaal het wachtwoord","s.l15": "Wachtwoord: 3 tot 32 tekens.","s.l16": "De twee wachtwoorden zijn niet gelijk.","s.l17": "Inlogwachtwoord aanzetten","m.last": "Naar het laatste bericht","m.send": "Stuur","m.at": "Noem iemand","m.rcancel": "Reactie annuleren","m.lock": "Vergrendelen","m.login": "Inloggen","m.lgn": "Deze node is vergrendeld","m.lgp": "Wachtwoord","m.unlock": "Ontgrendelen","m.lgr": "Wachtwoord resetten","m.banner": "Nog geen wifi ingesteld. Tik op ⚙ rechtsboven, kies je netwerk en voer het wachtwoord in.","m.close": "Sluiten","m.back": "Terug","m.reps": "Repeaters","m.expl": "Uitleg","m.clear": "Wis","m.filter": "filter, bv. advert"},
+ en:{"s.g.radio": "Radio","s.g.msgs": "Messages","s.g.notif": "Notifications","s.g.view": "Display","s.g.wifi": "Wi-Fi","s.g.sec": "Security","s.g.expert": "Expert","s.freq": "Frequency (MHz)","s.bw": "Bandwidth (kHz)","s.tx": "Transmit power (dBm)","s.cad": "Check channel (CAD)","s.fe": "Receive amplifier (V4.3)","s.untested": "Not tested","s.direct": "Takes effect immediately","s.h.radio": "Only change this if your network uses a different radio setting. All nodes in a network must use the same frequency, bandwidth, SF and CR.","s.h.tx": "Transmit power: a higher power uses more energy and is not allowed everywhere (-9 to 22). CAD waits to transmit until the channel is free.","s.ar": "Auto repeat","s.scope": "Default region","s.ph.none": "none","s.ph": "Path hash size","s.ph1": "1 byte · 64 hops","s.ph2": "2 bytes · 32 hops","s.ph3": "3 bytes · 21 hops","s.h.scope": "Default region: the region for private messages and for new groups. Each group can have its own region (tap the arrow next to the group).","s.h.ar": "Auto repeat sends your message again (after 5 seconds, at most 3 times) if no repeater repeats it.","s.h.ph": "Path hash size: how many bytes of each repeater are kept in your message. 2 bytes is the default of newer networks: less confusion between repeaters and a maximum of 32 hops. Only choose 1 byte if repeaters near you are still old.","s.browser": "Browser notifications","s.push": "Push to your phone","s.server": "Server","s.ph.server": "address of the server","s.topic": "Topic","s.ph.topic": "your own topic name","s.test": "Test","s.pushtest": "Send test notification","s.dark": "Dark mode","s.h.dark": "The theme changes right away on screen. It is kept (and the bar at the top of your phone follows) after Save and restart.","s.net": "Network","s.ssid": "Or type the name","s.pass": "Password","s.ph.pass": "empty = unchanged","s.host": "Host name","s.h.wifi": "Choose your network from the list, or type the name if it does not appear. Leave the password empty to keep the current one. With Expert on you can change the host name (the address becomes <i>name</i>.local), handy with two nodes on one network.","s.login": "Login password","s.xs": "Cross-site protection","s.lock": "Lock settings","s.h.login": "The login password keeps the page closed for anyone who does not know it. Passwords travel unencrypted over your wifi.","s.h.xs": "Cross-site protection also checks the reading of messages; when it is on, the page no longer works through a name with a dot, so open the node through the IP address or mc7580.local. The lock for the settings only locks the settings.","s.expert": "Expert settings","s.rptmgr": "Repeater management","s.h.expert": "Shows extra settings in the groups above (transmit power, CAD, path hash size, security) and the tools below the groups, for those who know what they are doing.","s.h.rpt": "Repeater management shows the Repeaters tab at the top, where you can view and manage repeaters.","s.save": "Save and restart","s.tools": "Tools","s.h.tools": "The console shows what the node is doing and accepts commands (type <b>help</b>). Stats shows which repeaters you hear and which ones repeat your messages. With Update you install new firmware.","s.ph.name": "Name","s.lang": "Language","s.lang.auto": "Automatic","s.h.lang": "The language changes right away and is kept on this device only.","s.title": "Settings","u.h": "h","dec": ".","s.unknown": "unknown","s.version": "version","s.untestedboard": "not tested on this board","s.commit": "Commit","s.built": "built","s.uptime": "Uptime","s.batt": "Battery","s.low": "low","s.ram": "RAM usage","s.peak": "peak","s.flash": "Flash: firmware {0}% · storage {1}% ({2} KB)","s.percore": "Per core","s.ip": "IP address","s.locked": "🔒 Locked: you can only send messages and switch between known groups","s.nodeid": "Node ID {0}","s.pick": "- choose -","s.n1": "Shows the number of unread messages in the tab title and plays a short tone for new messages you have not seen yet. Only works while this page is open. ","s.n2": "A pop-up is not possible at this address: the browser only allows it on a secure address (https). On a laptop with Chrome you can allow this address via chrome://flags/#unsafely-treat-insecure-origin-as-secure. On iPhone, pop-ups are not possible for this page.","s.n3": "Pop-ups are on.","s.n4": "Pop-ups are blocked in the browser.","s.n5": "When you turn this on, the browser asks for permission for pop-ups.","s.n6": " A message in which someone mentions you with @name always plays the tone, even if you have that group open. You can turn off notifications per group: unfold the group in the group list.","s.p1": "Sends a notification to the ntfy app on your phone, even when this page is closed. Only a short text leaves the node, such as \"You were mentioned in #name\" or \"New private message\": never the text of the message or the name of the sender. Without a server and topic the node does nothing with the internet. ","s.p2": "Enter the server (for example ntfy.sh, or your own server) and choose your own topic: anyone who knows the topic can read the notifications, so make it long and hard to guess. Install the ntfy app and subscribe to the same topic. The connection is encrypted, but the node does not check the certificate of the server. ","s.p3": "For a group you only get a notification when someone mentions you with @name, even if you have that group open; you can turn it off in the unfold menu of the group. You turn on a private conversation in the unfold menu of the conversation.","s.p4": "When it is on, a push switch appears for each group and each conversation.","e.noconn": "No connection to the node.","s.notready": "The node is not answering yet; try again in a moment.","s.busy": "Working…","s.sent": "Sent ✓","s.nosrv": "No connection to the server","s.srvsays": "Server says: ","s.toolong": "Takes too long; check the Log","e.noconn2": "No connection to the node","s.txbad": "Transmit power: a whole number from -9 to 22 dBm.","s.savefail": "Saving failed","s.savefail2": ". Check the settings and try again.","s.l1": "Choose a password. You use it to unlock the settings later.","s.l2": "Choose a password (3 to 32 characters)","s.l3": "Turn on lock","s.l4": "Password: 3 to 32 characters, not on, off or pw.","s.l5": "Locked. Enter your password to unlock the settings for 10 minutes.","s.l6": "Password","s.l7": "Unlock (10 minutes)","s.l8": "Unlocked: you can change the settings now. Turn the switch off to remove the lock.","s.l9": "Lock now","s.l10": "New password","s.l11": "Change password","s.l12": "First unlock with your password to turn the lock off.","s.l13": "Choose a password for this page. Every new phone has to enter it once.","s.l14": "Repeat the password","s.l15": "Password: 3 to 32 characters.","s.l16": "The two passwords are not the same.","s.l17": "Turn on login password","m.last": "To the latest message","m.send": "Send","m.at": "Mention someone","m.rcancel": "Cancel reply","m.lock": "Lock","m.login": "Log in","m.lgn": "This node is locked","m.lgp": "Password","m.unlock": "Unlock","m.lgr": "Reset password","m.banner": "No wifi set up yet. Tap ⚙ at the top right, choose your network and enter the password.","m.close": "Close","m.back": "Back","m.reps": "Repeaters","m.expl": "Explanation","m.clear": "Clear","m.filter": "filter, e.g. advert"},
+ de:{"dec": ",","e.noconn": "Keine Verbindung zum Node.","e.noconn2": "Keine Verbindung zum Node","s.ar": "Automatisch wiederholen","s.batt": "Akku","s.browser": "Browser-Benachrichtigungen","s.built": "erstellt","s.busy": "Wird gesendet…","s.bw": "Bandbreite (kHz)","s.cad": "Kanal prüfen (CAD)","s.commit": "Commit","s.dark": "Dunkelmodus","s.direct": "Wirkt sofort","s.expert": "Experteneinstellungen","s.fe": "Empfangsverstärker (V4.3)","s.flash": "Flash: Firmware {0}% · Speicher {1}% ({2} KB)","s.freq": "Frequenz (MHz)","s.g.expert": "Experte","s.g.msgs": "Nachrichten","s.g.notif": "Benachrichtigungen","s.g.radio": "Funk","s.g.sec": "Sicherheit","s.g.view": "Anzeige","s.g.wifi": "WLAN","s.h.ar": "Automatisch wiederholen sendet deine Nachricht erneut (nach 5 Sekunden, höchstens 3-mal), wenn sie kein Repeater wiederholt.","s.h.dark": "Das Design wechselt sofort auf dem Bildschirm. Es wird gespeichert (und die Leiste oben an deinem Telefon folgt) nach Speichern und Neustart.","s.h.expert": "Zeigt zusätzliche Einstellungen in den Gruppen oben (Sendeleistung, CAD, Pfad-Hash-Größe, Sicherheit) und die Werkzeuge unter den Gruppen, für alle, die wissen, was sie tun.","s.h.lang": "Die Sprache wechselt sofort und wird nur auf diesem Gerät gespeichert.","s.h.login": "Das Login-Passwort hält die Seite für alle geschlossen, die es nicht kennen. Passwörter werden unverschlüsselt über dein WLAN gesendet.","s.h.ph": "Pfad-Hash-Größe: wie viele Bytes jedes Repeaters in deiner Nachricht festgehalten werden. 2 Bytes ist der Standard neuerer Netzwerke: weniger Verwechslungen zwischen Repeatern und höchstens 32 Hops. Wähle nur 1 Byte, wenn Repeater in deiner Nähe noch alt sind.","s.h.radio": "Ändere dies nur, wenn dein Netzwerk eine andere Funkeinstellung verwendet. Alle Nodes in einem Netzwerk müssen dieselbe Frequenz, Bandbreite, SF und CR haben.","s.h.rpt": "Die Repeater-Verwaltung zeigt oben den Tab Repeater, in dem du Repeater ansehen und verwalten kannst.","s.h.scope": "Standardregion: die Region für private Nachrichten und für neue Gruppen. Jede Gruppe kann ihre eigene Region haben (tippe auf den Pfeil bei der Gruppe).","s.h.tools": "Die Konsole zeigt, was der Node tut, und nimmt Befehle an (tippe <b>help</b>). Stats zeigt, welche Repeater du hörst und welche deine Nachrichten wiederholen. Mit Update installierst du neue Firmware.","s.h.tx": "Sendeleistung: eine höhere Leistung verbraucht mehr Strom und ist nicht überall erlaubt (-9 bis 22). CAD wartet mit dem Senden, bis der Kanal frei ist.","s.h.wifi": "Wähle dein Netzwerk aus der Liste oder tippe den Namen ein, falls es nicht erscheint. Lass das Passwort leer, um das aktuelle zu behalten. Mit Experte kannst du den Hostnamen ändern (die Adresse lautet dann <i>name</i>.local), praktisch bei zwei Nodes in einem Netzwerk.","s.h.xs": "Cross-Site-Schutz prüft auch das Lesen von Nachrichten; ist er an, funktioniert die Seite nicht mehr über einen Namen mit Punkt, öffne den Node dann über die IP-Adresse oder mc7580.local. Die Sperre für die Einstellungen sperrt nur die Einstellungen.","s.host": "Hostname","s.ip": "IP-Adresse","s.l1": "Wähle ein Passwort. Damit kannst du die Einstellungen später wieder entsperren.","s.l10": "Neues Passwort","s.l11": "Passwort ändern","s.l12": "Entsperre zuerst mit deinem Passwort, um die Sperre auszuschalten.","s.l13": "Wähle ein Passwort für diese Seite. Jedes neue Telefon muss es einmal eingeben.","s.l14": "Passwort wiederholen","s.l15": "Passwort: 3 bis 32 Zeichen.","s.l16": "Die beiden Passwörter sind nicht gleich.","s.l17": "Login-Passwort einschalten","s.l2": "Wähle ein Passwort (3 bis 32 Zeichen)","s.l3": "Sperre einschalten","s.l4": "Passwort: 3 bis 32 Zeichen, nicht on, off oder pw.","s.l5": "Gesperrt. Gib dein Passwort ein, um die Einstellungen 10 Minuten zu entsperren.","s.l6": "Passwort","s.l7": "Entsperren (10 Minuten)","s.l8": "Entsperrt: du kannst die Einstellungen jetzt ändern. Schalte den Schalter aus, um die Sperre zu entfernen.","s.l9": "Jetzt sperren","s.lang": "Sprache","s.lang.auto": "Automatisch","s.lock": "Einstellungen sperren","s.locked": "🔒 Gesperrt: du kannst nur Nachrichten senden und zwischen bekannten Gruppen wechseln","s.login": "Login-Passwort","s.low": "niedrig","s.n1": "Zeigt die Anzahl ungelesener Nachrichten im Tab-Titel und spielt einen kurzen Ton bei neuen Nachrichten, die du noch nicht gesehen hast. Funktioniert nur, solange diese Seite geöffnet ist. ","s.n2": "Ein Pop-up ist unter dieser Adresse nicht möglich: Der Browser erlaubt das nur auf einer gesicherten Adresse (https). Auf einem Laptop mit Chrome kannst du diese Adresse über chrome://flags/#unsafely-treat-insecure-origin-as-secure erlauben. Auf dem iPhone sind Pop-ups für diese Seite nicht möglich.","s.n3": "Pop-ups sind eingeschaltet.","s.n4": "Pop-ups sind im Browser blockiert.","s.n5": "Beim Einschalten fragt der Browser nach der Erlaubnis für Pop-ups.","s.n6": " Eine Nachricht, in der dich jemand mit @name erwähnt, spielt immer den Ton, auch wenn du diese Gruppe geöffnet hast. Du kannst Benachrichtigungen pro Gruppe ausschalten: Klappe die Gruppe in der Gruppenliste auf.","s.net": "Netzwerk","s.nodeid": "Node-ID {0}","s.nosrv": "Keine Verbindung zum Server","s.notready": "Der Node antwortet noch nicht; versuche es gleich noch einmal.","s.p1": "Sendet eine Benachrichtigung an die ntfy-App auf deinem Telefon, auch wenn diese Seite geschlossen ist. Es wird nur ein kurzer Text gesendet, etwa „Du wurdest in #name erwähnt“ oder „Neue private Nachricht“: nie der Text der Nachricht oder der Name des Absenders. Ohne Server und Topic macht der Node nichts mit dem Internet. ","s.p2": "Gib den Server ein (zum Beispiel ntfy.sh oder deinen eigenen Server) und wähle ein eigenes Topic: Jeder, der das Topic kennt, kann die Benachrichtigungen lesen, also wähle es lang und schwer zu erraten. Installiere die ntfy-App und abonniere dasselbe Topic. Die Verbindung ist verschlüsselt, aber der Node prüft das Zertifikat des Servers nicht. ","s.p3": "Bei einer Gruppe bekommst du nur eine Benachrichtigung, wenn dich jemand mit @name erwähnt, auch wenn du diese Gruppe geöffnet hast; ausschalten kannst du das im Aufklappmenü der Gruppe. Eine private Unterhaltung schaltest du im Aufklappmenü der Unterhaltung ein.","s.p4": "Wenn es eingeschaltet ist, erscheint für jede Gruppe und jede Unterhaltung ein Schalter für Push.","s.pass": "Passwort","s.peak": "Spitze","s.percore": "Pro Kern","s.ph": "Pfad-Hash-Größe","s.ph.name": "Name","s.ph.none": "keine","s.ph.pass": "leer = unverändert","s.ph.server": "Adresse des Servers","s.ph.topic": "eigener Topic-Name","s.ph1": "1 Byte · 64 Hops","s.ph2": "2 Bytes · 32 Hops","s.ph3": "3 Bytes · 21 Hops","s.pick": "- wählen -","s.push": "Push auf dein Telefon","s.pushtest": "Testbenachrichtigung senden","s.ram": "RAM-Nutzung","s.rptmgr": "Repeater-Verwaltung","s.save": "Speichern und neu starten","s.savefail": "Speichern fehlgeschlagen","s.savefail2": ". Prüfe die Einstellungen und versuche es erneut.","s.scope": "Standardregion","s.sent": "Gesendet ✓","s.server": "Server","s.srvsays": "Server meldet: ","s.ssid": "Oder Namen eingeben","s.test": "Test","s.title": "Einstellungen","s.toolong": "Dauert zu lange; sieh im Log nach","s.tools": "Werkzeuge","s.topic": "Topic","s.tx": "Sendeleistung (dBm)","s.txbad": "Sendeleistung: eine ganze Zahl von -9 bis 22 dBm.","s.unknown": "unbekannt","s.untested": "Nicht getestet","s.untestedboard": "auf diesem Board nicht getestet","s.uptime": "Laufzeit","s.version": "Version","s.xs": "Cross-Site-Schutz","u.h": "h","m.last": "Zur letzten Nachricht","m.send": "Senden","m.at": "Jemanden erwähnen","m.rcancel": "Antwort abbrechen","m.lock": "Sperren","m.login": "Anmelden","m.lgn": "Dieser Node ist gesperrt","m.lgp": "Passwort","m.unlock": "Entsperren","m.lgr": "Passwort zurücksetzen","m.banner": "WLAN ist noch nicht eingerichtet. Tippe oben rechts auf ⚙, wähle dein Netzwerk und gib das Passwort ein.","m.close": "Schließen","m.back": "Zurück","m.reps": "Repeater","m.expl": "Erklärung","m.clear": "Leeren","m.filter": "Filter, z. B. advert"}};
+/* _d('Dutch text',args): the Dutch text is its own key (nl needs no table); en and de come from DEN and DDE; {0} {1} are filled with the arguments */
+const DEN={'via pad':'via path','via een bekend pad, aantal hops niet te zien':'via a known path, number of hops not visible','Jij: ':'You: ','eigen netwerk':'own network','De naam wordt bewaard met Opslaan en herstarten.':'The name is saved with Save and restart.','Naam bewaren':'Keep name','Naam wijzigen':'Edit name','Ik begrijp het, toon sleutel':'I understand, show key','Let op: dit is je private sleutel, het geheim van je identiteit. Wie hem ziet, kan zich voordoen als jou. Toon hem alleen om hem te bewaren, en zorg dat niemand meekijkt.':'Note: this is your private key, the secret of your identity. Whoever sees it can pose as you. Only show it to back it up, and make sure nobody is looking over your shoulder.','Private sleutel':'Private key','Je publieke sleutel is je adres in het mesh. Anderen mogen hem gerust kennen.':'Your public key is your address in the mesh. It is fine for others to know it.',' (of andere)':' (or others)',' (sommige opdrachten geven geen antwoord)':' (some commands give no answer)',' Uitloggen vergeet alleen de sessie: het bewaarde wachtwoord blijft staan.':' Logging out only forgets the session: the saved password stays.','(deze node)':'(this node)','(leeg antwoord)':'(empty answer)','(mogelijk)':'(possibly)','+ Nieuw bericht':'+ New message','+ Nieuwe groep':'+ New group',', of de klok van de node staat nog niet goed (de repeater weigert dan het inloggen)':', or the clock of the node is not right yet (the repeater then refuses the login)','. Actief na herstarten van de repeater.':'. Active after the repeater restarts.','. Probeer het opnieuw.':'. Try again.','1 nieuw bericht':'1 new message','1 sprong':'1 hop','<naam>':'<name>','<nieuw>':'<new>','<rechten>':'<rights>','Aan':'On','Acties':'Actions','Advert ontvangen':'Advert received','Advertentie verzenden':'Send advert','Advertenties':'Adverts','Adverts':'Adverts','Adverts bekijken':'View adverts','Algemeen':'General','Alle':'All','Alle adverts wissen':'Delete all adverts','Alleen op deze telefoon; de ander ziet niets. Leeg laten zet de oorspronkelijke naam terug.':'Only on this phone; the other person sees nothing. Leaving it empty restores the original name.','Alleen-lezen aan':'Read-only on','Alleen-lezen wachtwoord':'Read-only password','Andere repeaters die deze repeater direct hoort.':'Other repeaters this repeater hears directly.','Annuleren':'Cancel','Apparaat herstarten':'Restart device','Authenticatie':'Authentication','Automatisch':'Automatic','Automatisch. Tik om zelf een route te kiezen.':'Automatic. Tap to choose a route yourself.','Bandbreedte (kHz)':'Bandwidth (kHz)','Bandbreedte: 7,8 tot 500 kHz.':'Bandwidth: 7.8 to 500 kHz.','Bedrijfstijd':'Uptime','Beheer':'Manage','Beheerder':'Admin','Bericht':'Message','Bericht details':'Message details','Berichten':'Messages','Bewaar':'Save','Bewaar als prv.key':'Save as prv.key','Bewaar op je node':'Keep on your node','Bewaard wachtwoord':'Saved password','Bewaard wachtwoord wissen':'Delete saved password','Bewaard ✓':'Saved ✓','Bezig…':'Working…','Bij nieuw wifi: zoek het nieuwe adres of ga naar mc7580.local':'With new wifi: look up the new address or go to mc7580.local','Bijgewerkt {0}':'Updated {0}','Bijgewerkt {0}. De pijltjes tonen het verschil met de vorige meting.':'Updated {0}. The arrows show the difference with the previous measurement.','Blijven staan tot de repeater herstart':'Stay until the repeater restarts','Breedtegraad':'Latitude','Breedtegraad: tussen -90 en 90.':'Latitude: between -90 and 90.','Buren':'Neighbours','Buren en statistiek':'Neighbours and statistics','Chat':'Chat','Coding rate':'Coding rate','Coding rate: 5 tot 8.':'Coding rate: 5 to 8.','Contact':'Contact','Contactgegevens':'Contact details','Contactinfo':'Contact info','Daarna moet je opnieuw inloggen':'Afterwards you have to log in again','Dat is geen private sleutel: 128 hex-tekens (0-9, a-f) verwacht.':'That is not a private key: 128 hex characters (0-9, a-f) expected.','De andere kopieën van dit bericht zijn niet meer beschikbaar: alleen de eerste is bewaard.':'The other copies of this message are no longer available: only the first was kept.','De berichten van dit gesprek verdwijnen uit de node en van deze telefoon. Je kunt later opnieuw een gesprek met deze persoon beginnen.':'The messages of this conversation disappear from the node and from this phone. You can start a conversation with this person again later.','De eerste 40 van {0}. Zoek op naam om verder te kijken.':'The first 40 of {0}. Search by name to look further.','De groep wordt: {0}':'The group will be: {0}','De lijst is te lang voor één antwoord van de repeater: een deel ontbreekt.':'The list is too long for one answer from the repeater: part of it is missing.','De lijst is vol (20 regio\'s). Haal er eerst een weg.':'The list is full (20 regions). Remove one first.','De naam is 1 tot 30 tekens.':'The name is 1 to 30 characters.','De node bewaart de ruwe pakketten (ongeveer 16 kB geheugen) tot je dit uitzet of de node herstart. Laat dit scherm open voor een langere lijst.':'The node keeps the raw packets (about 16 kB of memory) until you turn this off or the node restarts. Keep this screen open for a longer list.','De node gaf geen antwoord':'The node did not answer','De node herstart. Deze pagina laadt vanzelf opnieuw zodra hij weer klaar is.':'The node is restarting. This page reloads by itself as soon as it is ready again.','De node houdt berichten alleen in het werkgeheugen (weg na een herstart); deze telefoon bewaart een kopie van je gesprekken. De gesprekken zelf (naam en sleutel) blijven op de node bewaard. Maximaal {0} gesprekken.':'The node only keeps messages in working memory (gone after a restart); this phone keeps a copy of your conversations. The conversations themselves (name and key) stay stored on the node. Maximum {0} conversations.','De node is niet (meer) ingelogd bij deze repeater. Tik op Beheerder om opnieuw in te loggen.':'The node is not (or no longer) logged in at this repeater. Tap Admin to log in again.','De node is niet meer ingelogd. Log opnieuw in via Beheer.':'The node is no longer logged in. Log in again via Manage.','De node logt zelf in met het bewaarde wachtwoord.':'The node logs in by itself with the saved password.','De node luistert naar een advert van {0}. Zodra die binnenkomt wordt dit een gewoon gesprek.':'The node is listening for an advert from {0}. As soon as it arrives this becomes a normal conversation.','De opdracht is verstuurd. De repeater herstart, log daarna opnieuw in.':'The command was sent. The repeater is restarting, log in again afterwards.','De repeater antwoordde niet direct. Hij kan te ver weg zijn of alleen via andere repeaters bereikbaar.':'The repeater did not answer directly. It may be too far away or only reachable via other repeaters.','De repeater antwoordde twee keer niet, daarom ben je uitgelogd. ':'The repeater did not answer twice, so you were logged out. ','De repeater gaf geen regio-lijst terug.':'The repeater returned no region list.','De repeater laat zich horen':'The repeater makes itself heard','De sleutel mag alleen 0-9 en a-f bevatten.':'The key may only contain 0-9 and a-f.','De {0} sterkste van {1} · bijgewerkt {2}':'The {0} strongest of {1} · updated {2}','Details niet (meer) beschikbaar: het bericht staat niet meer in het geheugen.':'Details not (or no longer) available: the message is no longer in memory.','Deze adverts bewaart je telefoon (maximaal 200), ook als de node herstart. Veeg een regel naar links om hem te verwijderen. De node zelf onthoudt alleen de laatste adverts in het werkgeheugen.':'Your phone keeps these adverts (at most 200), even if the node restarts. Swipe a row to the left to delete it. The node itself only remembers the latest adverts in its working memory.','Deze groep':'This group','Deze repeater heeft nog geen buren gehoord.':'This repeater has not heard any neighbours yet.','Direct':'Direct','Direct (geen repeater)':'Direct (no repeater)','Direct bereik':'Direct range','Direct, zonder repeaters':'Direct, without repeaters','Dit bericht staat {0} keer onder elkaar':'This message appears {0} times in a row','Drukte laatste minuut: {0}% (airtime van al het ontvangen verkeer, alle groepen)':'Busyness last minute: {0}% (airtime of all received traffic, all groups)','Dubbel ontvangen':'Received twice','Een groep is een naam waar je met je radio op meeluistert en in schrijft. Het # komt er vanzelf voor. Een geheime sleutel stel je daarna in via het pijltje achter de groep.':'A group is a name you listen to and write in with your radio. The # is added automatically. You set a secret key afterwards via the arrow next to the group.','Een sleutel heeft 32 tekens: cijfers 0-9 en letters a-f.':'A key has 32 characters: digits 0-9 and letters a-f.','Eigen opdrachten typ je op het tabblad CLI.':'You type your own commands on the CLI tab.','Eigen route. Tik om te wijzigen of te herstellen.':'Own route. Tap to change or reset.','Eigenaar':'Owner','Er is nu te weinig geheugen vrij om dit aan te zetten.':'There is too little free memory right now to turn this on.','Er zijn nog geen namen om uit te kiezen. Zodra je node iemand in een groep of via een advert hoort, staat die hier. Je kunt ook hierboven een naam typen.':'There are no names to choose from yet. As soon as your node hears someone in a group or through an advert, they appear here. You can also type a name above.','Even wachten, dan opnieuw proberen.':'Wait a moment, then try again.','Even wachten, een ping kan tot ongeveer 10 s duren':'Please wait, a ping can take up to about 10 s','Eén keer invullen. Staat de schakelaar aan, dan bewaart je node het wachtwoord in zijn eigen geheugen (niet op je telefoon) en hoef je het nooit meer in te vullen, ook niet na een herstart van de repeater.':'Fill it in once. If the switch is on, your node keeps the password in its own memory (not on your phone) and you never have to enter it again, not even after the repeater restarts.','Favoriet':'Favourite','Filter op naam':'Filter by name','Filter op naam…':'Filter by name…','Firmware':'Firmware','Firmware-niveau':'Firmware level','Flood-advertentie (uren)':'Flood advert (hours)','Formaat aanpassen':'Resize','Fouten':'Errors','Frequentie (MHz)':'Frequency (MHz)','Frequentie: 300 tot 2500 MHz.':'Frequency: 300 to 2500 MHz.','Ga':'Go','Gast':'Guest','Gastwachtwoord':'Guest password','Gebruik alleen letters, cijfers, - en _ in een regionaam.':'Use only letters, digits, - and _ in a region name.','Gedrag':'Behaviour','Geen':'None','Geen antwoord met het bewaarde wachtwoord. Het blijft bewaard: de repeater kan te ver weg zijn. Vul een nieuw wachtwoord in als het veranderd is.':'No answer with the saved password. It stays saved: the repeater may be too far away. Enter a new password if it has changed.','Geen antwoord van de repeater.':'No answer from the repeater.','Geen antwoord van de repeater. Probeer het opnieuw.':'No answer from the repeater. Try again.','Geen antwoord. Sommige repeaters geven de versie alleen aan beheerders.':'No answer. Some repeaters only give the version to admins.','Geen bevestiging ontvangen. De opdracht kan toch zijn uitgevoerd.':'No confirmation received. The command may have been carried out anyway.','Geen bevestiging van de repeater.':'No confirmation from the repeater.','Geen direct antwoord':'No direct answer','Geen favoriet meer':'No longer a favourite','Geen repeaters gevonden. Pas de zoekopdracht of het filter aan.':'No repeaters found. Change the search or the filter.','Geen verbinding met de node':'No connection to the node','Geheugen vol':'Memory full','Gehoord in de buurt ':'Heard nearby ','Gehoord via':'Heard via','Gehoord via ({0})':'Heard via ({0})','Gekopieerd ✓':'Copied ✓','Gesprek':'Conversation','Gesprek verwijderen':'Delete conversation','Gesprekken':'Conversations','Geteld sinds de laatste herstart. Een naam staat er alleen als je het advert van die repeater hoorde.':'Counted since the last restart. A name only appears if you heard the advert of that repeater.','Gisteren':'Yesterday','Groep verwijderen':'Delete group','Groepen':'Groups','Groepenlijst':'Group list','Groepshash':'Group hash','Hash-grootte':'Hash size','Herhaald door':'Repeated by','Herhalen':'Repeat','Herhaling':'Repeat','Het lukte niet':'That did not work','Het verzoek gaat dan eerst naar de gekozen repeater en van daaruit naar {0}. De keuze wordt op deze telefoon onthouden.':'The request then goes first to the chosen repeater and from there to {0}. The choice is remembered on this phone.','Het wachtwoord blijft bewaard: bij de volgende keer verversen logt je node zelf weer in.':'The password stays saved: the next time you refresh, your node logs in again by itself.','Hij kan te ver weg zijn':'It may be too far away','Hoe vaak de repeater zich laat horen.':'How often the repeater makes itself heard.','Hops: 0 tot 64.':'Hops: 0 to 64.','Houd je vinger in het veld, kies Selecteer alles en dan Kopieer. Plak de link in de MeshCore-app, of bij Nieuw bericht hier.':'Hold your finger in the field, choose Select all and then Copy. Paste the link in the MeshCore app, or under New message here.','Identiteit':'Identity','Identiteit en locatie':'Identity and location','Ingelogd, maar niet als beheerder. Controleer het wachtwoord.':'Logged in, but not as admin. Check the password.','Ingeschakeld':'Enabled','Inloggen':'Log in','Inloggen als gast lukte niet.':'Logging in as guest did not work.','Inloggen lukt niet.':'Logging in does not work.','Inloggen…':'Logging in…','Instellingen':'Settings','Instellingen van dit gesprek':'Settings of this conversation','Interne melding':'Internal notice','Interval: 0 (uit) of 60 tot 240 minuten.':'Interval: 0 (off) or 60 to 240 minutes.','Interval: 3 tot 168 uur.':'Interval: 3 to 168 hours.','Je bent als gast verbonden.':'You are connected as a guest.','Je bent als gast verbonden. Log in als beheerder via Beheer op het tabblad Status.':'You are connected as a guest. Log in as admin via Manage on the Status tab.','Je bent als gast verbonden. Log in als beheerder via Beheer.':'You are connected as a guest. Log in as admin via Manage.','Je bent ingelogd. Vul een nieuw wachtwoord in om het bewaarde wachtwoord te vervangen. Het oude blijft staan tot een nieuw wachtwoord werkt.':'You are logged in. Enter a new password to replace the saved password. The old one stays until a new password works.','Je eigen lijst met regio\'s, voor alle groepen dezelfde. Tik op een regio om hem voor deze groep te kiezen; het kruisje haalt hem uit de lijst. Zonder scope: {0} · andere scope: {1}.':'Your own list of regions, the same for all groups. Tap a region to choose it for this group; the cross removes it from the list. Without scope: {0} · other scope: {1}.','Je groepen blijven ook op de achtergrond bewaard (max. 8, samen 200 berichten). Is het vol, dan gaan eerst de oudste berichten van gewone groepen weg, dan van favorieten. Onbekend verkeer: {0}.':'Your groups are also kept in the background (max. 8, 200 messages in total). When it is full, the oldest messages of normal groups go first, then those of favourites. Unknown traffic: {0}.','Je huidige identiteit wordt vervangen en gaat verloren als je hem niet hebt bewaard. De bewaarde berichten verdwijnen.':'Your current identity will be replaced and lost if you have not backed it up. The stored messages disappear.','Je private sleutel is je identiteit. Wie hem heeft, kan onder jouw naam berichten sturen. Deel hem nooit en bewaar hem veilig.':'Your private key is your identity. Anyone who has it can send messages under your name. Never share it and keep it safe.','Je zit nu in deze groep. Kies eerst een andere groep om het uit te schakelen.':'You are in this group now. First choose another group to turn it off.','Jouw repeaters':'Your repeaters','Kaart ↗':'Map ↗','Kopieer':'Copy','Kopieer sleutel':'Copy key','Kopieer tekst':'Copy text','Kopiëren lukt niet; houd de tekst ingedrukt':'Copying does not work; press and hold the text','Laat het mesh de route zoeken (flood)':'Let the mesh find the route (flood)','Laatst gehoord':'Last heard','Laatste RSSI':'Last RSSI','Laatste SNR':'Last SNR','Laatste uur':'Last hour','Lengtegraad':'Longitude','Lengtegraad: tussen -180 en 180.':'Longitude: between -180 and 180.','Let op':'Note','Let op: verkeerde radio-instellingen maken de repeater onbereikbaar. Radio-wijzigingen worden pas actief na herstarten.':'Note: wrong radio settings make the repeater unreachable. Radio changes only take effect after a restart.','Locatie':'Location','Locatie op de kaart':'Location on the map','Locatie van {0} op de kaart':'Location of {0} on the map','Log eerst in als beheerder via Beheer op het tabblad Status.':'First log in as admin via Manage on the Status tab.','Log opnieuw in via Beheer.':'Log in again via Manage.','Log één keer in als beheerder om te kunnen instellen. Staat de schakelaar Bewaar op je node aan, dan bewaart je node het wachtwoord.':'Log in once as admin to be able to change settings. If the switch Keep on your node is on, your node keeps the password.','Lusdetectie':'Loop detection','Matig':'Moderate','Maximaal 100 tekens.':'At most 100 characters.','Maximaal aantal hops (advert)':'Maximum hops (advert)','Maximaal aantal hops (flood)':'Maximum hops (flood)','Meldingen':'Notices','Mensen':'People','Met een advert kunnen anderen jouw naam en sleutel vinden, en alleen dan kunnen ze je een privébericht sturen. Bij een nieuw gesprek sturen we hem automatisch mee.':'With an advert others can find your name and key, and only then can they send you a private message. With a new conversation we send it along automatically.','Mijn advert versturen':'Send my advert','Mijn contactlink':'My contact link','Mijn contactlink kopiëren':'Copy my contact link','Minimaal':'Minimal','Mislukt':'Failed','Mislukt ':'Failed ','Mislukt, probeer opnieuw.':'Failed, try again.','Mislukt: ':'Failed: ','NIEUW':'NEW','Naam':'Name','Naam en plaats van de repeater, zoals ze in de advertentie staan.':'Name and place of the repeater, as they appear in the advert.','Naam en sleutel invoeren':'Enter name and key','Naam in het mesh: {0}':'Name in the mesh: {0}','Naam van de groep':'Name of the group','Naam voor jezelf':'Name for yourself','Naam, bv. test':'Name, e.g. test','Naam, rol, locatie en een test van het directe bereik.':'Name, role, location and a test of the direct range.','Naar {0}...':'To {0}...','Niet gevonden':'Not found','Niet meer wachten':'Stop waiting','Niets gevonden met dit filter.':'Nothing found with this filter.','Nieuw beheerderswachtwoord':'New admin password','Nieuw bericht':'New message','Nieuw wachtwoord':'New password','Nieuwe groep':'New group','Nieuwe regio toevoegen':'Add new region','Nog geen advert':'No advert yet','Nog geen adverts. Zodra je node er een hoort, staat die hier.':'No adverts yet. As soon as your node hears one, it appears here.','Nog geen berichten':'No messages yet','Nog geen gesprekken. Tik op + Nieuw bericht om er een te beginnen.':'No conversations yet. Tap + New message to start one.','Nog geen herhalingen gehoord. Stuur een bericht.':'No repeats heard yet. Send a message.','Nog geen repeaters gehoord. Wacht tot een repeater een advert stuurt.':'No repeaters heard yet. Wait until a repeater sends an advert.','Nog geen route bekend. Het eerste bericht gaat als flood; zodra de ander antwoordt, leert je node de route.':'No route known yet. The first message goes out as a flood; as soon as the other person replies, your node learns the route.','Nog niet opgehaald. Tik op het ververs-icoon voor de 6 sterkste buren.':'Not fetched yet. Tap the refresh icon for the 6 strongest neighbours.','Nog niet opgehaald. Tik op het ververs-icoon.':'Not fetched yet. Tap the refresh icon.','Nog niets gehoord.':'Nothing heard yet.','Nog niets gehoord. Zodra er pakketten van een groep binnenkomen, verschijnt die hier vanzelf.':'Nothing heard yet. As soon as packets of a group come in, it appears here by itself.','Of de repeater pakketten doorgeeft en hoe ver.':'Whether the repeater passes on packets and how far.','Onbekend':'Unknown','Onbekend (deze node geeft de route nog niet door)':'Unknown (this node does not report the route yet)','Onbekend ({0})':'Unknown ({0})','Onbekende repeater':'Unknown repeater','Onbekende repeater {0}':'Unknown repeater {0}','Onjuist wachtwoord.':'Wrong password.','Ontvangen':'Received','Ontvangst statistieken':'Reception statistics','Ontvangtijd':'Airtime RX','Op deze telefoon blijven ze bewaard.':'They are kept on this phone.','Opgeslagen':'Saved','Ophalen':'Fetch','Ophalen mislukt.':'Fetching failed.','Opnieuw sturen':'Send again','Opslaan als JSON':'Save as JSON','Pad':'Path','Pauze':'Pause','Ping':'Ping','Publieke sleutel':'Public key','Publieke sleutel (64 tekens), of plak een meshcore://-link':'Public key (64 characters), or paste a meshcore:// link','Push bij @naam':'Push on @name','Radio':'Radio','Radio even doof':'Radio briefly deaf','Reactie op {0}':'Reply to {0}','Reageren':'Reply','Regio':'Region','Regio verwijderen':'Delete region','Regio\'s':'Regions','Repeater':'Repeater','Repeaternamen komen uit adverts die deze node heeft opgevangen; onbekende repeaters tonen alleen hun id.':'Repeater names come from adverts this node has heard; unknown repeaters only show their id.','Resetten kan alleen kort na het opstarten van de node.':'Resetting is only possible shortly after the node has started.','Rol':'Role','Route':'Route','Ruisvloer':'Noise floor','Ruw bewaren: {0}':'Keep raw: {0}','SNR heen {0} dB · terug {1} dB · {2} s':'SNR there {0} dB · back {1} dB · {2} s','Selecteer de tekst en kopieer hem zelf.':'Select the text and copy it yourself.','Sessie':'Session','Signaal laatste schakel':'Signal last link','Sleutel':'Key','Sleutel opgeslagen.':'Key saved.','Sleutel plakken…':'Paste key…','Sleutel terugzetten':'Restore key','Sleutel wissen':'Delete key','Sluiten':'Close','Spreading factor':'Spreading factor','Spreading factor: 5 tot 12.':'Spreading factor: 5 to 12.','Standaard regio':'Default region','Standaardscope':'Default scope','Status':'Status','Status ophalen…':'Fetching status…','Streng':'Strict','Tekst voor wie de repeater tegenkomt. Een nieuwe regel kan.':'Text for whoever comes across the repeater. A new line is allowed.','Terug':'Back','Terug, {0} ongelezen':'Back, {0} unread','Terugzetten en herstarten':'Restore and restart','Test of de repeater jou direct hoort':'Test whether the repeater hears you directly','Thuisregio':'Home region','Tijd':'Time','Tijd synchroniseren':'Synchronise time','Tik nogmaals om alles te wissen':'Tap again to delete everything','Tik nogmaals om de radio te wijzigen.':'Tap again to change the radio.','Tik nogmaals om de sleutel te wissen. Zonder sleutel kun je deze groep niet meer lezen, tenzij je de sleutel opnieuw invoert.':'Tap again to delete the key. Without a key you can no longer read this group, unless you enter the key again.','Tik nogmaals om het beheerderswachtwoord te wijzigen.':'Tap again to change the admin password.','Tik nogmaals om te bevestigen':'Tap again to confirm','Tik nogmaals om te stoppen':'Tap again to stop','Tik nogmaals om te verwijderen':'Tap again to delete','Tik nogmaals om te wissen':'Tap again to delete','Tik op Beheerder om het wachtwoord te wijzigen.':'Tap Admin to change the password.','Tik op een repeater om de status te zien. Dat werkt voor elke repeater. Beheren kan alleen met het beheerderswachtwoord. De lijst begint met de repeaters die je direct hoort, daarna 1, 2 en 3 hops verder. Verder weg dan 3 hops staat er niet in, en repeaters die langer dan 8 dagen niets lieten horen ook niet.':'Tap a repeater to see its status. That works for every repeater. Managing is only possible with the admin password. The list starts with the repeaters you hear directly, then 1, 2 and 3 hops further. Repeaters further away than 3 hops are not listed, and neither are repeaters that have not been heard for more than 8 days.','Tik op een repeater voor het volledige pad.':'Tap a repeater for the full path.','Tik op het ververs-icoon om de instellingen uit te lezen.':'Tap the refresh icon to read the settings.','Tik op het ververs-icoon om de regio\'s uit te lezen.':'Tap the refresh icon to read the regions.','Toegang':'Access','Toepassen':'Apply','Toepassen…':'Applying…','Toon meer ({0})':'Show more ({0})','Toon private sleutel':'Show private key','Transportcodes':'Transport codes','Typ help voor de opdrachten. Met update open je de firmware-update.':'Type help for the commands. Type update to open the firmware update.','Type':'Type','Uit':'Off','Uit de lijst halen':'Remove from list','Uit mijn lijst halen':'Remove from my list','Uit: de node bewaart niets extra. Aan: de node bewaart de ruwe pakketten, zodat je ze kunt opslaan.':'Off: the node keeps nothing extra. On: the node keeps the raw packets so you can save them.','Uitgaande wachtrij':'Outgoing queue','Uitgelezen {0}':'Read at {0}','Uitgelogd':'Logged out','Uitgeschakeld: berichten van public worden niet meer bewaard of geteld. De groep blijft in de lijst staan om het weer aan te zetten.':'Turned off: messages from public are no longer kept or counted. The group stays in the list so you can turn it on again.','Uitleg':'Explanation','Uitloggen':'Log out','Uitloggen lukte niet: er loopt nog een verzoek. Probeer het zo opnieuw.':'Logging out did not work: a request is still running. Try again in a moment.','Van → naar':'From → to','Vandaag':'Today','Verbinden':'Connect','Verbinden met het bewaarde wachtwoord…':'Connecting with the saved password…','Verbinden…':'Connecting…','Verbonden met {0}. Typ help voor de opdrachten.':'Connected to {0}. Type help for the commands.','Verder':'Resume','Versie':'Version','Versie ophalen…':'Fetching version…','Verstuurd ✓':'Sent ✓','Verwijderen mislukt':'Deleting failed','Verzonden':'Sent','Via {0}':'Via {0}','Voeding':'Power','Voeg toe':'Add','Volgt in een volgende versie.':'Coming in a later version.','Voor privéberichten, adverts en groepen zonder eigen regio.':'For private messages, adverts and groups without their own region.','Vraagt de repeater om zijn firmwareversie (opdracht ver).':'Asks the repeater for its firmware version (command ver).','Vul het wachtwoord in.':'Enter the password.','Waar de repeater pakketten voor doorstuurt. Een regio die op Uit staat, wordt niet doorgestuurd.':'Which regions the repeater forwards packets for. A region that is Off is not forwarded.','Wacht op advert van {0}…':'Waiting for advert from {0}…','Wachtwoord':'Password','Wachtwoord resetten':'Reset password','Wachtwoord: 1 tot 15 tekens, zonder spaties.':'Password: 1 to 15 characters, no spaces.','Wachtwoorden van de repeater. Let op: een gastwachtwoord betekent dat gasten alleen nog met dat wachtwoord kunnen kijken, ook jij op het tabblad Status zonder beheer. Leegmaken kan via het tabblad CLI.':'Passwords of the repeater. Note: a guest password means that guests can only look with that password, including you on the Status tab without admin. You can clear it via the CLI tab.','Wie deze sleutel heeft, kan meelezen en schrijven in deze groep. Tik op de sleutel om een andere in te voeren. Met de prullenbak wis je hem; daarna is de groep niet meer privé.':'Anyone who has this key can read along and write in this group. Tap the key to enter another one. The trash can deletes it; after that the group is no longer private.','Wis':'Clear','Wordt alleen op verzoek opgehaald, zodat het mesh rustig blijft.':'Only fetched on request, so the mesh stays quiet.','Zeker weten?':'Are you sure?','Zeker weten? Tik nogmaals':'Are you sure? Tap again','Zendtijd':'Airtime TX','Zendvermogen (dBm)':'Transmit power (dBm)','Zendvermogen: 1 tot 22 dBm.':'Transmit power: 1 to 22 dBm.','Zero-hop advertentie (min)':'Zero-hop advert (min)','Zet de klok van de repeater gelijk met deze node':'Set the clock of the repeater to this node','Zo werkt het:':'How it works:','Zoek een naam':'Search for a name','Zoek een naam…':'Search for a name…','Zoek op naam':'Search by name','Zoek repeater':'Search repeater','Zond in drukte':'Transmitted while busy','[naam]':'[name]','aan':'on','advert bekend':'advert known','advert bekend · {0}':'advert known · {0}','advert direct gehoord':'advert heard directly','advert {0}':'advert {0}','afzender':'sender','alleen lezen':'read only','alleen op deze telefoon':'only on this phone','als een advert niet aankomt':'if an advert does not arrive','beheerder':'admin','bezig met inloggen…':'logging in…','bezorgd':'delivered','bijvoorbeeld nl-ge':'for example nl-ge','de groep':'the group','direct':'direct','direct ontvangen, geen repeater ertussen':'received directly, no repeater in between','eigen route':'own route','favoriete groepen':'favourite groups','gast':'guest','geen':'none','geen (zonder scope)':'none (no scope)','geen ontvangst':'no reception','geen scope':'no scope','geen verbinding met de node':'no connection to the node','gehoord {0}':'heard {0}','gesprek':'conversation','gisteren':'yesterday','groep':'group','ingelogd':'logged in','je kunt pas schrijven als jullie allebei elkaars advert hebben. Staat er nog geen advert bij, dan kun je toch op Chat tikken: je node wacht dan tot die persoon een advert stuurt. Jouw advert sturen we automatisch mee. Komt een advert niet aan, bijvoorbeeld door filters of omdat hij maar een paar hops ver komt, voer dan hierboven naam en sleutel zelf in.':'you can only write once you both have each other\'s advert. If there is no advert yet, you can still tap Chat: your node then waits until that person sends an advert. We send your advert along automatically. If an advert does not arrive, for example because of filters or because it only travels a few hops, enter the name and key yourself above.','laatste LoRa-pakket {0} s geleden, SNR {1} dB':'last LoRa packet {0} s ago, SNR {1} dB','laden...':'loading...','leeg = geen':'empty = none','mijn repeater':'my repeater','na {0}× opnieuw':'after {0}× again','naam van een bestaande regio':'name of an existing region','niet bekend bij jouw node · {0}':'not known to your node · {0}','niet bezorgd':'not delivered','nog geen advert':'no advert yet','nog niet gehoord':'not heard yet','nog {0} kopie(ën) niet getoond':'{0} more copy(ies) not shown','nu niet gehoord':'not heard now','onbekend':'unknown','onbekend (klok nog niet gesynchroniseerd)':'unknown (clock not synchronised yet)','onbekende regio':'unknown region','onbekende repeater':'unknown repeater','opdracht':'command','per hop':'per hop','plak hier je private sleutel (128 tekens)':'paste your private key here (128 characters)','poging {0}':'attempt {0}','regio toevoegen, bv. nl-ut':'add region, e.g. nl-ut','regio\'s':'regions','terug bij deze node':'back at this node','thuis':'home','tijd van je browser, nog niet via NTP':'time from your browser, not via NTP yet','tijd via NTP':'time via NTP','tik om opnieuw te proberen':'tap to try again','uit':'off','uitgelogd':'logged out','verstuurd':'sent','wacht op zender':'waiting for sender','zojuist':'just now','{0} bericht gehoord':'{0} message heard','{0} bericht gehoord via':'{0} message heard via','{0} bericht in het geheugen van je node.':'{0} message in the memory of your node.','{0} berichten gehoord':'{0} messages heard','{0} berichten gehoord via':'{0} messages heard via','{0} berichten in het geheugen van je node.':'{0} messages in the memory of your node.','{0} gebruikt {1}, dat niet in je lijst staat.':'{0} uses {1}, which is not in your list.','{0} hop':'{0} hop','{0} hops':'{0} hops','{0} keer gehoord, details niet meer beschikbaar':'heard {0} times, details no longer available','{0} keer herhaald door':'repeated {0} times by','{0} min geleden':'{0} min ago','{0} nieuwe berichten':'{0} new messages','{0} repeater tussen deze node en de ander.':'{0} repeater between this node and the other.','{0} repeaters tussen deze node en de ander.':'{0} repeaters between this node and the other.','{0} sprongen':'{0} hops','{0} u geleden':'{0} h ago','{0} van 64 tekens. Plak de meshcore://-link van de ander (Delen in de MeshCore-app), of de losse sleutel: die staat bij hem onder Instellingen, bij het sleutel-icoon naast de naam.':'{0} of 64 characters. Paste the meshcore:// link of the other person (Share in the MeshCore app), or the bare key: it is in their Settings, at the key icon next to the name.','{0} van {1}':'{0} of {1}','{0}× herhaald':'repeated {0}×','✓ Advertentie verzonden':'✓ Advert sent','✓ Herstart opdracht verstuurd. Log daarna opnieuw in.':'✓ Restart command sent. Log in again afterwards.','✓ Tijd gesynchroniseerd':'✓ Time synchronised','✓ Toegepast':'✓ Applied','✓ Toegepast en opgeslagen':'✓ Applied and saved','✗ Niet toegepast: {0}':'✗ Not applied: {0}','✗ geen herhaling gehoord na {0}× opnieuw sturen':'✗ no repeat heard after sending again {0}×','🔒 Vergrendeld: je kunt wisselen tussen de bekende {0}. Nieuwe toevoegen kan pas na unlock.':'🔒 Locked: you can switch between the known {0}. Adding new ones is only possible after unlock.'};
+const DDE={'via pad':'via Pfad','via een bekend pad, aantal hops niet te zien':'über einen bekannten Pfad, Anzahl der Hops nicht sichtbar','Jij: ':'Du: ','eigen netwerk':'eigenes Netz','De naam wordt bewaard met Opslaan en herstarten.':'Der Name wird mit Speichern und Neustart übernommen.','Naam bewaren':'Name übernehmen','Naam wijzigen':'Name ändern','Ik begrijp het, toon sleutel':'Verstanden, Schlüssel anzeigen','Let op: dit is je private sleutel, het geheim van je identiteit. Wie hem ziet, kan zich voordoen als jou. Toon hem alleen om hem te bewaren, en zorg dat niemand meekijkt.':'Achtung: Das ist dein privater Schlüssel, das Geheimnis deiner Identität. Wer ihn sieht, kann sich als du ausgeben. Zeige ihn nur, um ihn zu sichern, und achte darauf, dass niemand mitschaut.','Private sleutel':'Privater Schlüssel','Je publieke sleutel is je adres in het mesh. Anderen mogen hem gerust kennen.':'Dein öffentlicher Schlüssel ist deine Adresse im Mesh. Andere dürfen ihn ruhig kennen.',' (of andere)':' (oder andere)',' (sommige opdrachten geven geen antwoord)':' (manche Befehle geben keine Antwort)',' Uitloggen vergeet alleen de sessie: het bewaarde wachtwoord blijft staan.':' Abmelden vergisst nur die Sitzung: Das gespeicherte Passwort bleibt.','(deze node)':'(dieser Node)','(leeg antwoord)':'(leere Antwort)','(mogelijk)':'(möglich)','+ Nieuw bericht':'+ Neue Nachricht','+ Nieuwe groep':'+ Neue Gruppe',', of de klok van de node staat nog niet goed (de repeater weigert dan het inloggen)':', oder die Uhr des Nodes stimmt noch nicht (der Repeater verweigert dann die Anmeldung)','. Actief na herstarten van de repeater.':'. Aktiv nach dem Neustart des Repeaters.','. Probeer het opnieuw.':'. Versuche es erneut.','1 nieuw bericht':'1 neue Nachricht','1 sprong':'1 Sprung','<naam>':'<name>','<nieuw>':'<neu>','<rechten>':'<rechte>','Aan':'An','Acties':'Aktionen','Advert ontvangen':'Advert empfangen','Advertentie verzenden':'Advert senden','Advertenties':'Adverts','Adverts':'Adverts','Adverts bekijken':'Adverts ansehen','Algemeen':'Allgemein','Alle':'Alle','Alle adverts wissen':'Alle Adverts löschen','Alleen op deze telefoon; de ander ziet niets. Leeg laten zet de oorspronkelijke naam terug.':'Nur auf diesem Telefon; die andere Person sieht nichts. Leer lassen stellt den ursprünglichen Namen wieder her.','Alleen-lezen aan':'Nur Lesen an','Alleen-lezen wachtwoord':'Nur-Lesen-Passwort','Andere repeaters die deze repeater direct hoort.':'Andere Repeater, die dieser Repeater direkt hört.','Annuleren':'Abbrechen','Apparaat herstarten':'Gerät neu starten','Authenticatie':'Authentifizierung','Automatisch':'Automatisch','Automatisch. Tik om zelf een route te kiezen.':'Automatisch. Tippe, um selbst eine Route zu wählen.','Bandbreedte (kHz)':'Bandbreite (kHz)','Bandbreedte: 7,8 tot 500 kHz.':'Bandbreite: 7,8 bis 500 kHz.','Bedrijfstijd':'Laufzeit','Beheer':'Verwalten','Beheerder':'Administrator','Bericht':'Nachricht','Bericht details':'Nachrichtendetails','Berichten':'Nachrichten','Bewaar':'Speichern','Bewaar als prv.key':'Als prv.key speichern','Bewaar op je node':'Auf deinem Node speichern','Bewaard wachtwoord':'Gespeichertes Passwort','Bewaard wachtwoord wissen':'Gespeichertes Passwort löschen','Bewaard ✓':'Gespeichert ✓','Bezig…':'Wird bearbeitet…','Bij nieuw wifi: zoek het nieuwe adres of ga naar mc7580.local':'Bei neuem WLAN: suche die neue Adresse oder gehe zu mc7580.local','Bijgewerkt {0}':'Aktualisiert {0}','Bijgewerkt {0}. De pijltjes tonen het verschil met de vorige meting.':'Aktualisiert {0}. Die Pfeile zeigen den Unterschied zur vorherigen Messung.','Blijven staan tot de repeater herstart':'Bleiben bis zum Neustart des Repeaters','Breedtegraad':'Breitengrad','Breedtegraad: tussen -90 en 90.':'Breitengrad: zwischen -90 und 90.','Buren':'Nachbarn','Buren en statistiek':'Nachbarn und Statistik','Chat':'Chat','Coding rate':'Coderate','Coding rate: 5 tot 8.':'Coderate: 5 bis 8.','Contact':'Kontakt','Contactgegevens':'Kontaktdaten','Contactinfo':'Kontaktinfo','Daarna moet je opnieuw inloggen':'Danach musst du dich erneut anmelden','Dat is geen private sleutel: 128 hex-tekens (0-9, a-f) verwacht.':'Das ist kein privater Schlüssel: 128 Hex-Zeichen (0-9, a-f) erwartet.','De andere kopieën van dit bericht zijn niet meer beschikbaar: alleen de eerste is bewaard.':'Die anderen Kopien dieser Nachricht sind nicht mehr verfügbar: nur die erste wurde gespeichert.','De berichten van dit gesprek verdwijnen uit de node en van deze telefoon. Je kunt later opnieuw een gesprek met deze persoon beginnen.':'Die Nachrichten dieser Unterhaltung verschwinden vom Node und von diesem Telefon. Du kannst später erneut eine Unterhaltung mit dieser Person beginnen.','De eerste 40 van {0}. Zoek op naam om verder te kijken.':'Die ersten 40 von {0}. Suche nach Namen, um weiterzusehen.','De groep wordt: {0}':'Die Gruppe heißt: {0}','De lijst is te lang voor één antwoord van de repeater: een deel ontbreekt.':'Die Liste ist zu lang für eine Antwort des Repeaters: Ein Teil fehlt.','De lijst is vol (20 regio\'s). Haal er eerst een weg.':'Die Liste ist voll (20 Regionen). Entferne zuerst eine.','De naam is 1 tot 30 tekens.':'Der Name hat 1 bis 30 Zeichen.','De node bewaart de ruwe pakketten (ongeveer 16 kB geheugen) tot je dit uitzet of de node herstart. Laat dit scherm open voor een langere lijst.':'Der Node speichert die Rohpakete (etwa 16 kB Speicher), bis du dies ausschaltest oder der Node neu startet. Lass diesen Bildschirm für eine längere Liste geöffnet.','De node gaf geen antwoord':'Der Node hat nicht geantwortet','De node herstart. Deze pagina laadt vanzelf opnieuw zodra hij weer klaar is.':'Der Node startet neu. Diese Seite lädt sich von selbst neu, sobald er wieder bereit ist.','De node houdt berichten alleen in het werkgeheugen (weg na een herstart); deze telefoon bewaart een kopie van je gesprekken. De gesprekken zelf (naam en sleutel) blijven op de node bewaard. Maximaal {0} gesprekken.':'Der Node hält Nachrichten nur im Arbeitsspeicher (nach einem Neustart weg); dieses Telefon speichert eine Kopie deiner Unterhaltungen. Die Unterhaltungen selbst (Name und Schlüssel) bleiben auf dem Node gespeichert. Höchstens {0} Unterhaltungen.','De node is niet (meer) ingelogd bij deze repeater. Tik op Beheerder om opnieuw in te loggen.':'Der Node ist bei diesem Repeater nicht (mehr) angemeldet. Tippe auf Administrator, um dich erneut anzumelden.','De node is niet meer ingelogd. Log opnieuw in via Beheer.':'Der Node ist nicht mehr angemeldet. Melde dich erneut über Verwalten an.','De node logt zelf in met het bewaarde wachtwoord.':'Der Node meldet sich selbst mit dem gespeicherten Passwort an.','De node luistert naar een advert van {0}. Zodra die binnenkomt wordt dit een gewoon gesprek.':'Der Node wartet auf einen Advert von {0}. Sobald er eintrifft, wird dies eine normale Unterhaltung.','De opdracht is verstuurd. De repeater herstart, log daarna opnieuw in.':'Der Befehl wurde gesendet. Der Repeater startet neu, melde dich danach erneut an.','De repeater antwoordde niet direct. Hij kan te ver weg zijn of alleen via andere repeaters bereikbaar.':'Der Repeater hat nicht direkt geantwortet. Er ist möglicherweise zu weit weg oder nur über andere Repeater erreichbar.','De repeater antwoordde twee keer niet, daarom ben je uitgelogd. ':'Der Repeater hat zweimal nicht geantwortet, deshalb wurdest du abgemeldet. ','De repeater gaf geen regio-lijst terug.':'Der Repeater hat keine Regionsliste zurückgegeben.','De repeater laat zich horen':'Der Repeater lässt sich hören','De sleutel mag alleen 0-9 en a-f bevatten.':'Der Schlüssel darf nur 0-9 und a-f enthalten.','De {0} sterkste van {1} · bijgewerkt {2}':'Die {0} stärksten von {1} · aktualisiert {2}','Details niet (meer) beschikbaar: het bericht staat niet meer in het geheugen.':'Details nicht (mehr) verfügbar: Die Nachricht ist nicht mehr im Speicher.','Deze adverts bewaart je telefoon (maximaal 200), ook als de node herstart. Veeg een regel naar links om hem te verwijderen. De node zelf onthoudt alleen de laatste adverts in het werkgeheugen.':'Dein Telefon speichert diese Adverts (höchstens 200), auch wenn der Node neu startet. Wische eine Zeile nach links, um sie zu löschen. Der Node selbst merkt sich nur die letzten Adverts im Arbeitsspeicher.','Deze groep':'Diese Gruppe','Deze repeater heeft nog geen buren gehoord.':'Dieser Repeater hat noch keine Nachbarn gehört.','Direct':'Direkt','Direct (geen repeater)':'Direkt (kein Repeater)','Direct bereik':'Direkte Reichweite','Direct, zonder repeaters':'Direkt, ohne Repeater','Dit bericht staat {0} keer onder elkaar':'Diese Nachricht steht {0}-mal hintereinander','Drukte laatste minuut: {0}% (airtime van al het ontvangen verkeer, alle groepen)':'Auslastung letzte Minute: {0}% (Sendezeit des gesamten empfangenen Verkehrs, alle Gruppen)','Dubbel ontvangen':'Doppelt empfangen','Een groep is een naam waar je met je radio op meeluistert en in schrijft. Het # komt er vanzelf voor. Een geheime sleutel stel je daarna in via het pijltje achter de groep.':'Eine Gruppe ist ein Name, auf dem du mit deinem Funkgerät mithörst und schreibst. Das # kommt von selbst davor. Einen geheimen Schlüssel stellst du danach über den Pfeil hinter der Gruppe ein.','Een sleutel heeft 32 tekens: cijfers 0-9 en letters a-f.':'Ein Schlüssel hat 32 Zeichen: Ziffern 0-9 und Buchstaben a-f.','Eigen opdrachten typ je op het tabblad CLI.':'Eigene Befehle tippst du auf dem Tab CLI.','Eigen route. Tik om te wijzigen of te herstellen.':'Eigene Route. Tippe zum Ändern oder Zurücksetzen.','Eigenaar':'Eigentümer','Er is nu te weinig geheugen vrij om dit aan te zetten.':'Zurzeit ist zu wenig Speicher frei, um das einzuschalten.','Er zijn nog geen namen om uit te kiezen. Zodra je node iemand in een groep of via een advert hoort, staat die hier. Je kunt ook hierboven een naam typen.':'Es gibt noch keine Namen zur Auswahl. Sobald dein Node jemanden in einer Gruppe oder über einen Advert hört, erscheint er hier. Du kannst oben auch einen Namen eingeben.','Even wachten, dan opnieuw proberen.':'Warte kurz und versuche es dann erneut.','Even wachten, een ping kan tot ongeveer 10 s duren':'Bitte warten, ein Ping kann bis zu etwa 10 s dauern','Eén keer invullen. Staat de schakelaar aan, dan bewaart je node het wachtwoord in zijn eigen geheugen (niet op je telefoon) en hoef je het nooit meer in te vullen, ook niet na een herstart van de repeater.':'Einmal eingeben. Ist der Schalter an, speichert dein Node das Passwort in seinem eigenen Speicher (nicht auf deinem Telefon), und du musst es nie wieder eingeben, auch nicht nach einem Neustart des Repeaters.','Favoriet':'Favorit','Filter op naam':'Nach Namen filtern','Filter op naam…':'Nach Namen filtern…','Firmware':'Firmware','Firmware-niveau':'Firmware-Stufe','Flood-advertentie (uren)':'Flood-Advert (Stunden)','Formaat aanpassen':'Größe ändern','Fouten':'Fehler','Frequentie (MHz)':'Frequenz (MHz)','Frequentie: 300 tot 2500 MHz.':'Frequenz: 300 bis 2500 MHz.','Ga':'Los','Gast':'Gast','Gastwachtwoord':'Gastpasswort','Gebruik alleen letters, cijfers, - en _ in een regionaam.':'Verwende in einem Regionsnamen nur Buchstaben, Ziffern, - und _.','Gedrag':'Verhalten','Geen':'Keine','Geen antwoord met het bewaarde wachtwoord. Het blijft bewaard: de repeater kan te ver weg zijn. Vul een nieuw wachtwoord in als het veranderd is.':'Keine Antwort mit dem gespeicherten Passwort. Es bleibt gespeichert: Der Repeater ist möglicherweise zu weit weg. Gib ein neues Passwort ein, falls es sich geändert hat.','Geen antwoord van de repeater.':'Keine Antwort vom Repeater.','Geen antwoord van de repeater. Probeer het opnieuw.':'Keine Antwort vom Repeater. Versuche es erneut.','Geen antwoord. Sommige repeaters geven de versie alleen aan beheerders.':'Keine Antwort. Manche Repeater geben die Version nur an Administratoren.','Geen bevestiging ontvangen. De opdracht kan toch zijn uitgevoerd.':'Keine Bestätigung erhalten. Der Befehl wurde möglicherweise trotzdem ausgeführt.','Geen bevestiging van de repeater.':'Keine Bestätigung vom Repeater.','Geen direct antwoord':'Keine direkte Antwort','Geen favoriet meer':'Kein Favorit mehr','Geen repeaters gevonden. Pas de zoekopdracht of het filter aan.':'Keine Repeater gefunden. Ändere die Suche oder den Filter.','Geen verbinding met de node':'Keine Verbindung zum Node','Geheugen vol':'Speicher voll','Gehoord in de buurt ':'In der Nähe gehört ','Gehoord via':'Gehört über','Gehoord via ({0})':'Gehört über ({0})','Gekopieerd ✓':'Kopiert ✓','Gesprek':'Unterhaltung','Gesprek verwijderen':'Unterhaltung löschen','Gesprekken':'Unterhaltungen','Geteld sinds de laatste herstart. Een naam staat er alleen als je het advert van die repeater hoorde.':'Gezählt seit dem letzten Neustart. Ein Name steht nur da, wenn du den Advert dieses Repeaters gehört hast.','Gisteren':'Gestern','Groep verwijderen':'Gruppe löschen','Groepen':'Gruppen','Groepenlijst':'Gruppenliste','Groepshash':'Gruppen-Hash','Hash-grootte':'Hash-Größe','Herhaald door':'Wiederholt von','Herhalen':'Wiederholen','Herhaling':'Wiederholung','Het lukte niet':'Das hat nicht geklappt','Het verzoek gaat dan eerst naar de gekozen repeater en van daaruit naar {0}. De keuze wordt op deze telefoon onthouden.':'Die Anfrage geht dann zuerst an den gewählten Repeater und von dort an {0}. Die Wahl wird auf diesem Telefon gespeichert.','Het wachtwoord blijft bewaard: bij de volgende keer verversen logt je node zelf weer in.':'Das Passwort bleibt gespeichert: Beim nächsten Aktualisieren meldet sich dein Node selbst wieder an.','Hij kan te ver weg zijn':'Er ist möglicherweise zu weit entfernt','Hoe vaak de repeater zich laat horen.':'Wie oft sich der Repeater hören lässt.','Hops: 0 tot 64.':'Hops: 0 bis 64.','Houd je vinger in het veld, kies Selecteer alles en dan Kopieer. Plak de link in de MeshCore-app, of bij Nieuw bericht hier.':'Halte den Finger im Feld, wähle Alles auswählen und dann Kopieren. Füge den Link in der MeshCore-App ein oder hier unter Neue Nachricht.','Identiteit':'Identität','Identiteit en locatie':'Identität und Standort','Ingelogd, maar niet als beheerder. Controleer het wachtwoord.':'Angemeldet, aber nicht als Administrator. Prüfe das Passwort.','Ingeschakeld':'Eingeschaltet','Inloggen':'Anmelden','Inloggen als gast lukte niet.':'Anmelden als Gast hat nicht geklappt.','Inloggen lukt niet.':'Anmelden funktioniert nicht.','Inloggen…':'Anmeldung läuft…','Instellingen':'Einstellungen','Instellingen van dit gesprek':'Einstellungen dieser Unterhaltung','Interne melding':'Interne Meldung','Interval: 0 (uit) of 60 tot 240 minuten.':'Intervall: 0 (aus) oder 60 bis 240 Minuten.','Interval: 3 tot 168 uur.':'Intervall: 3 bis 168 Stunden.','Je bent als gast verbonden.':'Du bist als Gast verbunden.','Je bent als gast verbonden. Log in als beheerder via Beheer op het tabblad Status.':'Du bist als Gast verbunden. Melde dich als Administrator über Verwalten auf dem Tab Status an.','Je bent als gast verbonden. Log in als beheerder via Beheer.':'Du bist als Gast verbunden. Melde dich als Administrator über Verwalten an.','Je bent ingelogd. Vul een nieuw wachtwoord in om het bewaarde wachtwoord te vervangen. Het oude blijft staan tot een nieuw wachtwoord werkt.':'Du bist angemeldet. Gib ein neues Passwort ein, um das gespeicherte zu ersetzen. Das alte bleibt, bis ein neues Passwort funktioniert.','Je eigen lijst met regio\'s, voor alle groepen dezelfde. Tik op een regio om hem voor deze groep te kiezen; het kruisje haalt hem uit de lijst. Zonder scope: {0} · andere scope: {1}.':'Deine eigene Liste von Regionen, für alle Gruppen dieselbe. Tippe auf eine Region, um sie für diese Gruppe zu wählen; das Kreuz entfernt sie aus der Liste. Ohne Scope: {0} · anderer Scope: {1}.','Je groepen blijven ook op de achtergrond bewaard (max. 8, samen 200 berichten). Is het vol, dan gaan eerst de oudste berichten van gewone groepen weg, dan van favorieten. Onbekend verkeer: {0}.':'Deine Gruppen werden auch im Hintergrund gespeichert (max. 8, zusammen 200 Nachrichten). Ist der Speicher voll, gehen zuerst die ältesten Nachrichten normaler Gruppen weg, dann die der Favoriten. Unbekannter Verkehr: {0}.','Je huidige identiteit wordt vervangen en gaat verloren als je hem niet hebt bewaard. De bewaarde berichten verdwijnen.':'Deine aktuelle Identität wird ersetzt und geht verloren, wenn du sie nicht gesichert hast. Die gespeicherten Nachrichten verschwinden.','Je private sleutel is je identiteit. Wie hem heeft, kan onder jouw naam berichten sturen. Deel hem nooit en bewaar hem veilig.':'Dein privater Schlüssel ist deine Identität. Wer ihn hat, kann unter deinem Namen Nachrichten senden. Gib ihn nie weiter und bewahre ihn sicher auf.','Je zit nu in deze groep. Kies eerst een andere groep om het uit te schakelen.':'Du bist gerade in dieser Gruppe. Wähle zuerst eine andere Gruppe, um sie auszuschalten.','Jouw repeaters':'Deine Repeater','Kaart ↗':'Karte ↗','Kopieer':'Kopieren','Kopieer sleutel':'Schlüssel kopieren','Kopieer tekst':'Text kopieren','Kopiëren lukt niet; houd de tekst ingedrukt':'Kopieren funktioniert nicht; halte den Text gedrückt','Laat het mesh de route zoeken (flood)':'Das Mesh die Route suchen lassen (Flood)','Laatst gehoord':'Zuletzt gehört','Laatste RSSI':'Letzter RSSI','Laatste SNR':'Letzter SNR','Laatste uur':'Letzte Stunde','Lengtegraad':'Längengrad','Lengtegraad: tussen -180 en 180.':'Längengrad: zwischen -180 und 180.','Let op':'Hinweis','Let op: verkeerde radio-instellingen maken de repeater onbereikbaar. Radio-wijzigingen worden pas actief na herstarten.':'Achtung: Falsche Funkeinstellungen machen den Repeater unerreichbar. Funkänderungen werden erst nach einem Neustart wirksam.','Locatie':'Standort','Locatie op de kaart':'Standort auf der Karte','Locatie van {0} op de kaart':'Standort von {0} auf der Karte','Log eerst in als beheerder via Beheer op het tabblad Status.':'Melde dich zuerst als Administrator über Verwalten auf dem Tab Status an.','Log opnieuw in via Beheer.':'Melde dich erneut über Verwalten an.','Log één keer in als beheerder om te kunnen instellen. Staat de schakelaar Bewaar op je node aan, dan bewaart je node het wachtwoord.':'Melde dich einmal als Administrator an, um Einstellungen ändern zu können. Ist der Schalter Auf deinem Node speichern an, speichert dein Node das Passwort.','Lusdetectie':'Schleifenerkennung','Matig':'Mäßig','Maximaal 100 tekens.':'Höchstens 100 Zeichen.','Maximaal aantal hops (advert)':'Maximale Hops (Advert)','Maximaal aantal hops (flood)':'Maximale Hops (Flood)','Meldingen':'Meldungen','Mensen':'Personen','Met een advert kunnen anderen jouw naam en sleutel vinden, en alleen dan kunnen ze je een privébericht sturen. Bij een nieuw gesprek sturen we hem automatisch mee.':'Mit einem Advert können andere deinen Namen und Schlüssel finden, und nur dann können sie dir eine private Nachricht senden. Bei einer neuen Unterhaltung senden wir ihn automatisch mit.','Mijn advert versturen':'Meinen Advert senden','Mijn contactlink':'Mein Kontaktlink','Mijn contactlink kopiëren':'Meinen Kontaktlink kopieren','Minimaal':'Minimal','Mislukt':'Fehlgeschlagen','Mislukt ':'Fehlgeschlagen ','Mislukt, probeer opnieuw.':'Fehlgeschlagen, versuche es erneut.','Mislukt: ':'Fehlgeschlagen: ','NIEUW':'NEU','Naam':'Name','Naam en plaats van de repeater, zoals ze in de advertentie staan.':'Name und Ort des Repeaters, wie sie im Advert stehen.','Naam en sleutel invoeren':'Name und Schlüssel eingeben','Naam in het mesh: {0}':'Name im Mesh: {0}','Naam van de groep':'Name der Gruppe','Naam voor jezelf':'Name für dich selbst','Naam, bv. test':'Name, z. B. test','Naam, rol, locatie en een test van het directe bereik.':'Name, Rolle, Standort und ein Test der direkten Reichweite.','Naar {0}...':'An {0}...','Niet gevonden':'Nicht gefunden','Niet meer wachten':'Nicht mehr warten','Niets gevonden met dit filter.':'Mit diesem Filter nichts gefunden.','Nieuw beheerderswachtwoord':'Neues Administratorpasswort','Nieuw bericht':'Neue Nachricht','Nieuw wachtwoord':'Neues Passwort','Nieuwe groep':'Neue Gruppe','Nieuwe regio toevoegen':'Neue Region hinzufügen','Nog geen advert':'Noch kein Advert','Nog geen adverts. Zodra je node er een hoort, staat die hier.':'Noch keine Adverts. Sobald dein Node einen hört, erscheint er hier.','Nog geen berichten':'Noch keine Nachrichten','Nog geen gesprekken. Tik op + Nieuw bericht om er een te beginnen.':'Noch keine Unterhaltungen. Tippe auf + Neue Nachricht, um eine zu beginnen.','Nog geen herhalingen gehoord. Stuur een bericht.':'Noch keine Wiederholungen gehört. Sende eine Nachricht.','Nog geen repeaters gehoord. Wacht tot een repeater een advert stuurt.':'Noch keine Repeater gehört. Warte, bis ein Repeater einen Advert sendet.','Nog geen route bekend. Het eerste bericht gaat als flood; zodra de ander antwoordt, leert je node de route.':'Noch keine Route bekannt. Die erste Nachricht geht als Flood; sobald die andere Person antwortet, lernt dein Node die Route.','Nog niet opgehaald. Tik op het ververs-icoon voor de 6 sterkste buren.':'Noch nicht abgerufen. Tippe auf das Aktualisieren-Symbol für die 6 stärksten Nachbarn.','Nog niet opgehaald. Tik op het ververs-icoon.':'Noch nicht abgerufen. Tippe auf das Aktualisieren-Symbol.','Nog niets gehoord.':'Noch nichts gehört.','Nog niets gehoord. Zodra er pakketten van een groep binnenkomen, verschijnt die hier vanzelf.':'Noch nichts gehört. Sobald Pakete einer Gruppe eintreffen, erscheint sie hier von selbst.','Of de repeater pakketten doorgeeft en hoe ver.':'Ob der Repeater Pakete weitergibt und wie weit.','Onbekend':'Unbekannt','Onbekend (deze node geeft de route nog niet door)':'Unbekannt (dieser Node meldet die Route noch nicht)','Onbekend ({0})':'Unbekannt ({0})','Onbekende repeater':'Unbekannter Repeater','Onbekende repeater {0}':'Unbekannter Repeater {0}','Onjuist wachtwoord.':'Falsches Passwort.','Ontvangen':'Empfangen','Ontvangst statistieken':'Empfangsstatistik','Ontvangtijd':'Empfangszeit','Op deze telefoon blijven ze bewaard.':'Auf diesem Telefon bleiben sie gespeichert.','Opgeslagen':'Gespeichert','Ophalen':'Abrufen','Ophalen mislukt.':'Abrufen fehlgeschlagen.','Opnieuw sturen':'Erneut senden','Opslaan als JSON':'Als JSON speichern','Pad':'Pfad','Pauze':'Pause','Ping':'Ping','Publieke sleutel':'Öffentlicher Schlüssel','Publieke sleutel (64 tekens), of plak een meshcore://-link':'Öffentlicher Schlüssel (64 Zeichen) oder meshcore://-Link einfügen','Push bij @naam':'Push bei @name','Radio':'Funk','Radio even doof':'Funk kurz taub','Reactie op {0}':'Antwort an {0}','Reageren':'Antworten','Regio':'Region','Regio verwijderen':'Region löschen','Regio\'s':'Regionen','Repeater':'Repeater','Repeaternamen komen uit adverts die deze node heeft opgevangen; onbekende repeaters tonen alleen hun id.':'Repeater-Namen stammen aus Adverts, die dieser Node empfangen hat; unbekannte Repeater zeigen nur ihre ID.','Resetten kan alleen kort na het opstarten van de node.':'Zurücksetzen ist nur kurz nach dem Start des Nodes möglich.','Rol':'Rolle','Route':'Route','Ruisvloer':'Rauschteppich','Ruw bewaren: {0}':'Roh speichern: {0}','SNR heen {0} dB · terug {1} dB · {2} s':'SNR hin {0} dB · zurück {1} dB · {2} s','Selecteer de tekst en kopieer hem zelf.':'Markiere den Text und kopiere ihn selbst.','Sessie':'Sitzung','Signaal laatste schakel':'Signal letztes Glied','Sleutel':'Schlüssel','Sleutel opgeslagen.':'Schlüssel gespeichert.','Sleutel plakken…':'Schlüssel einfügen…','Sleutel terugzetten':'Schlüssel wiederherstellen','Sleutel wissen':'Schlüssel löschen','Sluiten':'Schließen','Spreading factor':'Spreizfaktor','Spreading factor: 5 tot 12.':'Spreizfaktor: 5 bis 12.','Standaard regio':'Standardregion','Standaardscope':'Standard-Scope','Status':'Status','Status ophalen…':'Status wird abgerufen…','Streng':'Streng','Tekst voor wie de repeater tegenkomt. Een nieuwe regel kan.':'Text für alle, die auf den Repeater stoßen. Ein Zeilenumbruch ist erlaubt.','Terug':'Zurück','Terug, {0} ongelezen':'Zurück, {0} ungelesen','Terugzetten en herstarten':'Wiederherstellen und neu starten','Test of de repeater jou direct hoort':'Testet, ob der Repeater dich direkt hört','Thuisregio':'Heimatregion','Tijd':'Zeit','Tijd synchroniseren':'Zeit synchronisieren','Tik nogmaals om alles te wissen':'Tippe noch einmal, um alles zu löschen','Tik nogmaals om de radio te wijzigen.':'Tippe noch einmal, um den Funk zu ändern.','Tik nogmaals om de sleutel te wissen. Zonder sleutel kun je deze groep niet meer lezen, tenzij je de sleutel opnieuw invoert.':'Tippe noch einmal, um den Schlüssel zu löschen. Ohne Schlüssel kannst du diese Gruppe nicht mehr lesen, es sei denn, du gibst den Schlüssel erneut ein.','Tik nogmaals om het beheerderswachtwoord te wijzigen.':'Tippe noch einmal, um das Administratorpasswort zu ändern.','Tik nogmaals om te bevestigen':'Tippe noch einmal zum Bestätigen','Tik nogmaals om te stoppen':'Tippe noch einmal zum Stoppen','Tik nogmaals om te verwijderen':'Tippe noch einmal zum Löschen','Tik nogmaals om te wissen':'Tippe noch einmal zum Löschen','Tik op Beheerder om het wachtwoord te wijzigen.':'Tippe auf Administrator, um das Passwort zu ändern.','Tik op een repeater om de status te zien. Dat werkt voor elke repeater. Beheren kan alleen met het beheerderswachtwoord. De lijst begint met de repeaters die je direct hoort, daarna 1, 2 en 3 hops verder. Verder weg dan 3 hops staat er niet in, en repeaters die langer dan 8 dagen niets lieten horen ook niet.':'Tippe auf einen Repeater, um seinen Status zu sehen. Das funktioniert bei jedem Repeater. Verwalten geht nur mit dem Administratorpasswort. Die Liste beginnt mit den Repeatern, die du direkt hörst, danach 1, 2 und 3 Hops weiter. Weiter als 3 Hops entfernte Repeater stehen nicht darin, und Repeater, die länger als 8 Tage nichts hören ließen, auch nicht.','Tik op een repeater voor het volledige pad.':'Tippe auf einen Repeater für den vollständigen Pfad.','Tik op het ververs-icoon om de instellingen uit te lezen.':'Tippe auf das Aktualisieren-Symbol, um die Einstellungen auszulesen.','Tik op het ververs-icoon om de regio\'s uit te lezen.':'Tippe auf das Aktualisieren-Symbol, um die Regionen auszulesen.','Toegang':'Zugriff','Toepassen':'Anwenden','Toepassen…':'Wird angewendet…','Toon meer ({0})':'Mehr anzeigen ({0})','Toon private sleutel':'Privaten Schlüssel anzeigen','Transportcodes':'Transportcodes','Typ help voor de opdrachten. Met update open je de firmware-update.':'Tippe help für die Befehle. Mit update öffnest du das Firmware-Update.','Type':'Typ','Uit':'Aus','Uit de lijst halen':'Aus der Liste entfernen','Uit mijn lijst halen':'Aus meiner Liste entfernen','Uit: de node bewaart niets extra. Aan: de node bewaart de ruwe pakketten, zodat je ze kunt opslaan.':'Aus: Der Node speichert nichts zusätzlich. An: Der Node speichert die Rohpakete, damit du sie sichern kannst.','Uitgaande wachtrij':'Ausgangswarteschlange','Uitgelezen {0}':'Ausgelesen {0}','Uitgelogd':'Abgemeldet','Uitgeschakeld: berichten van public worden niet meer bewaard of geteld. De groep blijft in de lijst staan om het weer aan te zetten.':'Ausgeschaltet: Nachrichten von public werden nicht mehr gespeichert oder gezählt. Die Gruppe bleibt in der Liste, damit du sie wieder einschalten kannst.','Uitleg':'Erklärung','Uitloggen':'Abmelden','Uitloggen lukte niet: er loopt nog een verzoek. Probeer het zo opnieuw.':'Abmelden hat nicht geklappt: Es läuft noch eine Anfrage. Versuche es gleich noch einmal.','Van → naar':'Von → an','Vandaag':'Heute','Verbinden':'Verbinden','Verbinden met het bewaarde wachtwoord…':'Verbinden mit dem gespeicherten Passwort…','Verbinden…':'Verbinden…','Verbonden met {0}. Typ help voor de opdrachten.':'Verbunden mit {0}. Tippe help für die Befehle.','Verder':'Weiter','Versie':'Version','Versie ophalen…':'Version wird abgerufen…','Verstuurd ✓':'Gesendet ✓','Verwijderen mislukt':'Löschen fehlgeschlagen','Verzonden':'Gesendet','Via {0}':'Über {0}','Voeding':'Versorgung','Voeg toe':'Hinzufügen','Volgt in een volgende versie.':'Folgt in einer späteren Version.','Voor privéberichten, adverts en groepen zonder eigen regio.':'Für private Nachrichten, Adverts und Gruppen ohne eigene Region.','Vraagt de repeater om zijn firmwareversie (opdracht ver).':'Fragt den Repeater nach seiner Firmware-Version (Befehl ver).','Vul het wachtwoord in.':'Gib das Passwort ein.','Waar de repeater pakketten voor doorstuurt. Een regio die op Uit staat, wordt niet doorgestuurd.':'Für welche Regionen der Repeater Pakete weiterleitet. Eine Region, die auf Aus steht, wird nicht weitergeleitet.','Wacht op advert van {0}…':'Warte auf Advert von {0}…','Wachtwoord':'Passwort','Wachtwoord resetten':'Passwort zurücksetzen','Wachtwoord: 1 tot 15 tekens, zonder spaties.':'Passwort: 1 bis 15 Zeichen, ohne Leerzeichen.','Wachtwoorden van de repeater. Let op: een gastwachtwoord betekent dat gasten alleen nog met dat wachtwoord kunnen kijken, ook jij op het tabblad Status zonder beheer. Leegmaken kan via het tabblad CLI.':'Passwörter des Repeaters. Achtung: Ein Gastpasswort bedeutet, dass Gäste nur noch mit diesem Passwort schauen können, auch du auf dem Tab Status ohne Verwaltung. Leeren geht über den Tab CLI.','Wie deze sleutel heeft, kan meelezen en schrijven in deze groep. Tik op de sleutel om een andere in te voeren. Met de prullenbak wis je hem; daarna is de groep niet meer privé.':'Wer diesen Schlüssel hat, kann in dieser Gruppe mitlesen und schreiben. Tippe auf den Schlüssel, um einen anderen einzugeben. Mit dem Papierkorb löschst du ihn; danach ist die Gruppe nicht mehr privat.','Wis':'Leeren','Wordt alleen op verzoek opgehaald, zodat het mesh rustig blijft.':'Wird nur auf Anfrage abgerufen, damit das Mesh ruhig bleibt.','Zeker weten?':'Sicher?','Zeker weten? Tik nogmaals':'Sicher? Tippe noch einmal','Zendtijd':'Sendezeit','Zendvermogen (dBm)':'Sendeleistung (dBm)','Zendvermogen: 1 tot 22 dBm.':'Sendeleistung: 1 bis 22 dBm.','Zero-hop advertentie (min)':'Zero-Hop-Advert (Min.)','Zet de klok van de repeater gelijk met deze node':'Stellt die Uhr des Repeaters passend zu diesem Node','Zo werkt het:':'So funktioniert es:','Zoek een naam':'Nach einem Namen suchen','Zoek een naam…':'Nach einem Namen suchen…','Zoek op naam':'Nach Namen suchen','Zoek repeater':'Repeater suchen','Zond in drukte':'Sendete bei Auslastung','[naam]':'[name]','aan':'an','advert bekend':'Advert bekannt','advert bekend · {0}':'Advert bekannt · {0}','advert direct gehoord':'Advert direkt gehört','advert {0}':'Advert {0}','afzender':'Absender','alleen lezen':'nur Lesen','alleen op deze telefoon':'nur auf diesem Telefon','als een advert niet aankomt':'wenn ein Advert nicht ankommt','beheerder':'Administrator','bezig met inloggen…':'Anmeldung läuft…','bezorgd':'zugestellt','bijvoorbeeld nl-ge':'zum Beispiel nl-ge','de groep':'die Gruppe','direct':'direkt','direct ontvangen, geen repeater ertussen':'direkt empfangen, kein Repeater dazwischen','eigen route':'eigene Route','favoriete groepen':'Favoritengruppen','gast':'Gast','geen':'keins','geen (zonder scope)':'keine (ohne Scope)','geen ontvangst':'kein Empfang','geen scope':'kein Scope','geen verbinding met de node':'keine Verbindung zum Node','gehoord {0}':'gehört {0}','gesprek':'Unterhaltung','gisteren':'gestern','groep':'Gruppe','ingelogd':'angemeldet','je kunt pas schrijven als jullie allebei elkaars advert hebben. Staat er nog geen advert bij, dan kun je toch op Chat tikken: je node wacht dan tot die persoon een advert stuurt. Jouw advert sturen we automatisch mee. Komt een advert niet aan, bijvoorbeeld door filters of omdat hij maar een paar hops ver komt, voer dan hierboven naam en sleutel zelf in.':'du kannst erst schreiben, wenn ihr beide den Advert des anderen habt. Ist noch kein Advert da, kannst du trotzdem auf Chat tippen: Dein Node wartet dann, bis diese Person einen Advert sendet. Deinen Advert senden wir automatisch mit. Kommt ein Advert nicht an, zum Beispiel wegen Filtern oder weil er nur wenige Hops weit kommt, gib oben Name und Schlüssel selbst ein.','laatste LoRa-pakket {0} s geleden, SNR {1} dB':'letztes LoRa-Paket vor {0} s, SNR {1} dB','laden...':'wird geladen...','leeg = geen':'leer = keine','mijn repeater':'mein Repeater','na {0}× opnieuw':'nach {0}× erneut','naam van een bestaande regio':'Name einer bestehenden Region','niet bekend bij jouw node · {0}':'deinem Node nicht bekannt · {0}','niet bezorgd':'nicht zugestellt','nog geen advert':'noch kein Advert','nog niet gehoord':'noch nicht gehört','nog {0} kopie(ën) niet getoond':'noch {0} Kopie(n) nicht angezeigt','nu niet gehoord':'jetzt nicht gehört','onbekend':'unbekannt','onbekend (klok nog niet gesynchroniseerd)':'unbekannt (Uhr noch nicht synchronisiert)','onbekende regio':'unbekannte Region','onbekende repeater':'unbekannter Repeater','opdracht':'Befehl','per hop':'pro Hop','plak hier je private sleutel (128 tekens)':'füge hier deinen privaten Schlüssel ein (128 Zeichen)','poging {0}':'Versuch {0}','regio toevoegen, bv. nl-ut':'Region hinzufügen, z. B. nl-ut','regio\'s':'Regionen','terug bij deze node':'zurück bei diesem Node','thuis':'Heimat','tijd van je browser, nog niet via NTP':'Zeit deines Browsers, noch nicht über NTP','tijd via NTP':'Zeit über NTP','tik om opnieuw te proberen':'tippe zum Wiederholen','uit':'aus','uitgelogd':'abgemeldet','verstuurd':'gesendet','wacht op zender':'wartet auf Sender','zojuist':'gerade eben','{0} bericht gehoord':'{0} Nachricht gehört','{0} bericht gehoord via':'{0} Nachricht gehört über','{0} bericht in het geheugen van je node.':'{0} Nachricht im Speicher deines Nodes.','{0} berichten gehoord':'{0} Nachrichten gehört','{0} berichten gehoord via':'{0} Nachrichten gehört über','{0} berichten in het geheugen van je node.':'{0} Nachrichten im Speicher deines Nodes.','{0} gebruikt {1}, dat niet in je lijst staat.':'{0} verwendet {1}, das nicht in deiner Liste steht.','{0} hop':'{0} Hop','{0} hops':'{0} Hops','{0} keer gehoord, details niet meer beschikbaar':'{0}-mal gehört, Details nicht mehr verfügbar','{0} keer herhaald door':'{0}-mal wiederholt von','{0} min geleden':'vor {0} Min.','{0} nieuwe berichten':'{0} neue Nachrichten','{0} repeater tussen deze node en de ander.':'{0} Repeater zwischen diesem Node und dem anderen.','{0} repeaters tussen deze node en de ander.':'{0} Repeater zwischen diesem Node und dem anderen.','{0} sprongen':'{0} Sprünge','{0} u geleden':'vor {0} Std.','{0} van 64 tekens. Plak de meshcore://-link van de ander (Delen in de MeshCore-app), of de losse sleutel: die staat bij hem onder Instellingen, bij het sleutel-icoon naast de naam.':'{0} von 64 Zeichen. Füge den meshcore://-Link der anderen Person ein (Teilen in der MeshCore-App) oder den einzelnen Schlüssel: Er steht bei ihr unter Einstellungen, beim Schlüssel-Symbol neben dem Namen.','{0} van {1}':'{0} von {1}','{0}× herhaald':'{0}× wiederholt','✓ Advertentie verzonden':'✓ Advert gesendet','✓ Herstart opdracht verstuurd. Log daarna opnieuw in.':'✓ Neustartbefehl gesendet. Melde dich danach erneut an.','✓ Tijd gesynchroniseerd':'✓ Zeit synchronisiert','✓ Toegepast':'✓ Angewendet','✓ Toegepast en opgeslagen':'✓ Angewendet und gespeichert','✗ Niet toegepast: {0}':'✗ Nicht angewendet: {0}','✗ geen herhaling gehoord na {0}× opnieuw sturen':'✗ keine Wiederholung gehört nach {0}× erneutem Senden','🔒 Vergrendeld: je kunt wisselen tussen de bekende {0}. Nieuwe toevoegen kan pas na unlock.':'🔒 Gesperrt: du kannst zwischen den bekannten {0} wechseln. Neue hinzufügen geht erst nach dem Entsperren.'};
+function _d(k,...a){const s=(lang==='en'?DEN[k]:lang==='de'?DDE[k]:0)||k;return s.replace(/\{(\d)\}/g,(m,i)=>a[i])}
+const LOCALE=()=>lang==='en'?'en-GB':lang==='de'?'de-DE':'nl-NL';
+function langPick(){
+ let p='auto';try{p=localStorage.getItem('dwst_lang')||'auto'}catch(e){}
+ if(!LNG[p]){const n=String(navigator.language||'nl').slice(0,2).toLowerCase();p=LNG[n]?n:'en'}   // automatic: the language of the phone if we have it, otherwise English
+ return p;
+}
+let lang=langPick();
+function _t(k,...a){const s=(LNG[lang]&&LNG[lang][k])||LNG.nl[k]||k;return s.replace(/\{(\d)\}/g,(m,i)=>a[i])}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>{const s=_t(e.dataset.i),n=[...e.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(n)n.nodeValue=s;else if(!e.children.length)e.textContent=s});
+ document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=_t(e.dataset.ih)});
+ document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=_t(e.dataset.ip)});
+ document.querySelectorAll('[data-ia]').forEach(e=>{e.setAttribute('aria-label',_t(e.dataset.ia))});
+ document.querySelectorAll('[data-it]').forEach(e=>{e.title=_t(e.dataset.it)});
+}
 const _fx=window.fetch.bind(window);
 let liOn=false;
 /* login: a 401 from the node (login is on and this phone has no cookie yet) shows the password screen */
@@ -796,20 +826,20 @@ window.fetch=async function(){const r=await _fx.apply(null,arguments);if(r.statu
 function lgnShow(){if(document.body.classList.contains('lgnon'))return;document.body.classList.add('lgnon');document.body.classList.remove('boot');setTimeout(()=>{try{$('lgp').focus()}catch(e){}},50)}
 async function lgnGo(){
  const v=$('lgp').value.trim(),e=$('lge');e.textContent='';
- if(!v){e.textContent='Vul het wachtwoord in.';return}
+ if(!v){e.textContent=_d('Vul het wachtwoord in.');return}
  try{const r=await _fx('/api/login',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'pw='+encodeURIComponent(v)});
   if(r.ok){location.reload();return}
-  e.textContent=r.status===403?'Onjuist wachtwoord.':r.status===429?'Even wachten, dan opnieuw proberen.':'Inloggen lukt niet.';
- }catch(x){e.textContent='Geen verbinding met de node.'}
+  e.textContent=r.status===403?_d('Onjuist wachtwoord.'):r.status===429?_d('Even wachten, dan opnieuw proberen.'):_d('Inloggen lukt niet.');
+ }catch(x){e.textContent=_t('e.noconn')}
 }
 $('lgb').onclick=lgnGo;
 let lgrT=0;
 $('lgr').onclick=async()=>{
  const b=$('lgr');
- if(!lgrT){b.textContent='Zeker weten? Tik nogmaals';lgrT=setTimeout(()=>{lgrT=0;b.textContent='Wachtwoord resetten'},4000);return}
+ if(!lgrT){b.textContent=_d('Zeker weten? Tik nogmaals');lgrT=setTimeout(()=>{lgrT=0;b.textContent=_d('Wachtwoord resetten')},4000);return}
  clearTimeout(lgrT);lgrT=0;
- try{const r=await _fx('/api/lreset',{method:'POST'});if(r.ok){location.reload();return}$('lge').textContent='Resetten kan alleen kort na het opstarten van de node.'}catch(e){$('lge').textContent='Geen verbinding met de node.'}
- b.textContent='Wachtwoord resetten';
+ try{const r=await _fx('/api/lreset',{method:'POST'});if(r.ok){location.reload();return}$('lge').textContent=_d('Resetten kan alleen kort na het opstarten van de node.')}catch(e){$('lge').textContent=_t('e.noconn')}
+ b.textContent=_d('Wachtwoord resetten');
 };
 $('lgp').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();lgnGo()}};
 $('lkb').onclick=async()=>{try{await _fx('/api/logout',{method:'POST'})}catch(e){}location.reload()};
@@ -829,25 +859,25 @@ function noteName(n){
  if(names.length>30)names.length=30;
  try{localStorage.setItem('dwst_names',JSON.stringify(names))}catch(e){}
 }
-function fmtFull(t){return t<1600000000?'onbekend (klok nog niet gesynchroniseerd)':new Date(t*1000).toLocaleString('nl-NL')}
+function fmtFull(t){return t<1600000000?_d('onbekend (klok nog niet gesynchroniseerd)'):new Date(t*1000).toLocaleString(LOCALE())}
 function statText(s,n,r,f){   // ✓ sent, ✓✓ a repeater passed it on; the text comes only when it took more than one go (sent again r times)
- const x=r>0?' '+r+'× herhaald':'';
+ const x=r>0?' '+_d('{0}× herhaald',r):'';
  if(s>=2)return '✓✓'+x;
- if(f)return '✗ geen herhaling gehoord na '+r+'× opnieuw sturen';
- return s==1?'✓'+x:'wacht op zender';
+ if(f)return _d('✗ geen herhaling gehoord na {0}× opnieuw sturen',r);
+ return s==1?'✓'+x:_d('wacht op zender');
 }
 function statDm(el,s,r,f){
- el.className='ms'+(s>=2?' ok':f?' bad':'');
+ el.className='ms'+(s>=2?' ok':f?' bad':'');el.onclick=null;
  const mt=el.parentNode;if(mt&&mt.classList&&mt.classList.contains('mt'))mt.classList.toggle('mtx',!!(f||r>0));   // a status with words (tries, failed) goes under the text, never beside it
  el.textContent='';
- if(s>=2){el.textContent='✓✓'+(r>0?' · na '+r+'× opnieuw':'');el.title='bezorgd';return}   // two ticks say it: delivered
+ if(s>=2){el.textContent='✓✓'+(r>0?' · '+_d('na {0}× opnieuw',r):'');el.title=_d('bezorgd');return}   // two ticks say it: delivered
  if(f){
-  el.appendChild(document.createTextNode('Mislukt '));el.title='niet bezorgd'+(r>0?' na '+r+'× opnieuw':'');
-  const b=document.createElement('button');b.type='button';b.className='rpt';b.textContent='↻';b.title='Opnieuw sturen';b.setAttribute('aria-label','Opnieuw sturen');b.disabled=Date.now()<rsLock;
-  b.onclick=e=>{e.stopPropagation();dmRetry(el,b)};el.appendChild(b);return;
+  el.appendChild(document.createTextNode(_d('Mislukt ')));el.title=_d('niet bezorgd')+(r>0?' '+_d('na {0}× opnieuw',r):'');
+  const b=document.createElement('button');b.type='button';b.className='rpt';b.textContent='↻';b.title=_d('Opnieuw sturen');b.setAttribute('aria-label',_d('Opnieuw sturen'));b.disabled=Date.now()<rsLock;
+  b.onclick=e=>{e.stopPropagation();dmRetry(el,b)};el.appendChild(b);el.classList.add('tap');el.onclick=e=>{e.stopPropagation();dmRetry(el,b)};return;
  }
  const i=document.createElement('span');i.className='spin';i.textContent='↻';el.appendChild(i);
- el.appendChild(document.createTextNode(' ✓'+(r>0?' · poging '+(r+1)+(r<4?'/4':''):'')));el.title='verstuurd';
+ el.appendChild(document.createTextNode(' ✓'+(r>0?' · '+_d('poging {0}',(r+1)+(r<4?'/4':'')):'')));el.title=_d('verstuurd');
 }
 let arOn=true,rsLock=0;   // arOn: the node repeats by itself (3 times); rsLock: moment until which the repeat button waits (2 s between two taps)
 function arSet(v){if(arOn===v)return;arOn=v;if(isDm())return;for(const k in els){const e=els[k];if(e._a)stat(e,...e._a)}}   // the setting changed: bubbles that are already there change with it
@@ -859,11 +889,11 @@ function stat(el,s,n,r,f){   // a message that came in several times is one bubb
 }
 function draw(el,s,n,r,f){
  if(isDm()){statDm(el,s,r,f);return}
- el.className='ms'+(s>=2?' ok':f?' bad':'');
+ el.className='ms'+(s>=2?' ok':f?' bad':'');el.onclick=null;
  el.textContent='';
  if(s<2&&(f||!arOn)&&el.dataset.i){   // not repeated by itself (any more): the arrow is a button, one tap sends the message once more
-  const b=document.createElement('button');b.type='button';b.className='rpt';b.textContent='↻';b.title='Opnieuw sturen';b.setAttribute('aria-label','Opnieuw sturen');
-  b.disabled=Date.now()<rsLock;b.onclick=e=>{e.stopPropagation();resend(el,b)};el.appendChild(b);el.appendChild(document.createTextNode(' '));
+  const b=document.createElement('button');b.type='button';b.className='rpt';b.textContent='↻';b.title=_d('Opnieuw sturen');b.setAttribute('aria-label',_d('Opnieuw sturen'));
+  b.disabled=Date.now()<rsLock;b.onclick=e=>{e.stopPropagation();resend(el,b)};el.appendChild(b);el.appendChild(document.createTextNode(' '));if(f){el.classList.add('tap');el.onclick=e=>{e.stopPropagation();resend(el,b)}}
  }else if(s<2&&!f){const i=document.createElement('span');i.className='spin';i.textContent='↻';el.appendChild(i);el.appendChild(document.createTextNode(' '))}
  el.appendChild(document.createTextNode(s==0&&!f?'':statText(s,n,r,f)));   // no 'wacht op zender' in the bubble: it flashed by for a moment (the spinner says enough; the details screen still shows it)
 }
@@ -918,13 +948,15 @@ function renderArch(){
  histGet(shownCh).forEach(o=>{archRows[o.t+'|'+o.x]=add({i:0,t:o.t,k:o.k,h:o.h,x:o.x,a:1})});
  bottom();   // the saved messages start at the bottom, so nothing jumps when the real ones arrive
 }
-function hmT(t){return t<1600000000?'':new Date(t*1000).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}
+function hmT(t){return t<1600000000?'':new Date(t*1000).toLocaleTimeString(LOCALE(),{hour:'2-digit',minute:'2-digit'})}
 function dayLabel(t){
  const d=new Date(t*1000),n=new Date(),y=new Date(n),k=x=>x.getFullYear()*400+x.getMonth()*32+x.getDate();
  y.setDate(n.getDate()-1);
- return k(d)===k(n)?'Vandaag':k(d)===k(y)?'Gisteren':d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+ return k(d)===k(n)?_d('Vandaag'):k(d)===k(y)?_d('Gisteren'):d.toLocaleDateString(LOCALE(),{weekday:'short',day:'numeric',month:'short'});
 }
 function hue(n){let h=0;for(const c of n)h=(h*31+c.codePointAt(0))%360;return h}
+function initial(n){return (Array.from(String(n).replace(/^[#@\s]+/,''))[0]||'?').toUpperCase()}   // the letter in a round avatar
+function avatar(n){const d=document.createElement('div');d.className='dmav';d.style.setProperty('--h',hue(n));d.textContent=initial(n);return d}
 const QRE=/^((?:@\[[^\]]+\]\s*)*)<(?:Re: ?)?([^<>\n]{1,24})>\s?/;   // optional @[name] mentions, then <Re: quote> (older messages: <quote>)
 const QRE2=/^<(?:Re: ?)?([^<>\n]{1,24})>\s?/;   // older order: <quote> first
 function qsplit(t){   // -> {m: leading @[names], q: quote, rest: the text after the quote} or null
@@ -936,7 +968,7 @@ let rbWho='';
 function rbSync(){
  const rb=document.getElementById('rb'),m=qsplit(txt.value);
  rb.classList.toggle('on',!!m&&!!rbWho);
- if(m&&rbWho)rb.querySelector('span').innerHTML='<b>Reactie op '+esc(rbWho)+'</b> · &lt;'+esc(m.q)+'&gt;';
+ if(m&&rbWho)rb.querySelector('span').innerHTML='<b>'+_d('Reactie op {0}',esc(rbWho))+'</b> · &lt;'+esc(m.q)+'&gt;';
 }
 function add(m){
  const g=gen;
@@ -966,7 +998,7 @@ function add(m){
  if(same){prevRow.classList.add('gn');row.classList.add('gp')}   // same sender in a row: one block
  prevWho=key;prevRow=row;row._key=key;row._raw=txtp;row._t=m.t;
  if(!first&&!m.a)row.classList.add('in');
- const hops=m.h==0?'direct':m.h+' hop'+(m.h>1?'s':'');
+ const hops=m.h==255?_d('via pad'):m.h==0?(m.a&&isDm()?'':_d('direct')):m.h+' hop'+(m.h>1?'s':'');   // 255: came over a known route, the node cannot see how many repeaters; older saved private messages have 0 for that, so they say nothing
  if(m.k==0){
   if(!same&&!isDm()){   // in a private conversation the name is in the top bar
    const hd=document.createElement('div');hd.className='head';
@@ -981,7 +1013,7 @@ function add(m){
  if(fill(body,txtp)&&m.k==0)d.classList.add('tome');
  d.appendChild(body);
  const meta=document.createElement('div');meta.className='mt';
- const tm=document.createElement('span');tm.className='tm';tm.textContent=hmT(m.t)+(m.k==0?(m.t>=1600000000?' · ':'')+hops:'');meta.appendChild(tm);
+ const tm=document.createElement('span');tm.className='tm';tm.textContent=hmT(m.t)+(m.k==0&&hops?(m.t>=1600000000?' · ':'')+hops:'');meta.appendChild(tm);
  if(m.k==1&&m.i){const sp=document.createElement('span');sp.dataset.x=rawTxt;sp.dataset.i=m.i;stat(sp,m.s,m.n,m.r,m.f);meta.appendChild(sp);els[m.i]=sp;row._sp=sp}
  d.appendChild(meta);
  row.appendChild(d);L.appendChild(row);
@@ -993,7 +1025,7 @@ function dupAdd(row,m,txtp){   // the same text from the same sender within 10 m
  if(row.dataset.t)row.dataset.t=m.t;   // reading counts the newest of them
  let b=row.querySelector('.dupn');
  if(!b){b=document.createElement('span');b.className='dupn';const tm=row.querySelector('.tm');tm.parentNode.insertBefore(b,tm.nextSibling)}
- b.textContent=' · '+row._n+'×';b.title='Dit bericht staat '+row._n+' keer onder elkaar';
+ b.textContent=' · '+row._n+'×';b.title=_d('Dit bericht staat {0} keer onder elkaar',row._n);
  if(m.k==1&&m.i&&row._sp){const sp=document.createElement('span');sp.dataset.x=txtp;sp.dataset.i=m.i;sp.head=row._sp;(row._sp.dups=row._sp.dups||[]).push(sp);stat(sp,m.s,m.n,m.r,m.f);els[m.i]=sp}
  return row;
 }
@@ -1043,7 +1075,7 @@ function nwUpdate(){
  const nr=newRow.getBoundingClientRect(),lr=L.getBoundingClientRect();
  if(nr.bottom>=lr.top+4&&nr.top<=lr.bottom)newSeen=true;   // the line has been in view: the pill has done its job and stays away
  if(!newSeen&&nr.bottom<lr.top+4){
-  b.textContent='↑ '+(newN===1?'1 nieuw bericht':newN+' nieuwe berichten');
+  b.textContent='↑ '+(newN===1?_d('1 nieuw bericht'):_d('{0} nieuwe berichten',newN));
   b.style.top=(document.querySelector('header').offsetHeight+14)+'px';b.classList.add('show');
  }else b.classList.remove('show');
 }
@@ -1065,7 +1097,7 @@ function markNew(){
  for(const r of L.children)if(r.dataset.k==='0'&&+r.dataset.t>mk){if(!fr)fr=r;newN++}
  if(!fr){newN=0;return}
  newRow=document.createElement('div');newRow.className='row newl';
- newRow.appendChild(document.createElement('span')).textContent='NIEUW';
+ newRow.appendChild(document.createElement('span')).textContent=_d('NIEUW');
  if(fr.classList.contains('gp')){   // same sender as the row above: after the line it needs its own name and time again
   const pr=fr.previousElementSibling;
   if(pr)pr.classList.remove('gn');
@@ -1132,29 +1164,38 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function vu(ld){
  const c=ld<50?'#34c759':ld<100?'#ffd60a':ld<150?'#ff9f0a':'#ff453a';
  const i=$('vui');i.style.width=Math.max(1,Math.min(100,ld/2))+'%';i.style.background=c;
- $('vu').title='Drukte laatste minuut: '+(ld/10).toFixed(1)+'% (airtime van al het ontvangen verkeer, alle groepen)';
+ $('vu').title=_d('Drukte laatste minuut: {0}% (airtime van al het ontvangen verkeer, alle groepen)',(ld/10).toFixed(1));
 }
 function dur(sec){
  const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60);
- return (d?d+'d ':'')+(d||h?h+'u ':'')+m+'m';
+ return (d?d+'d ':'')+(d||h?h+_t('u.h')+' ':'')+m+'m';
 }
 /* version, build time, uptime and memory use: bottom of the settings */
 function sysInfo(s){
- const b=s.gb?new Date(s.gb*1000):null;
- const bt=b?String(b.getDate()).padStart(2,'0')+'-'+String(b.getMonth()+1).padStart(2,'0')+'-'+b.getFullYear()+' '+String(b.getHours()).padStart(2,'0')+':'+String(b.getMinutes()).padStart(2,'0'):'onbekend';
+ const b=s.gb?new Date(s.gb*1000):null,z=n=>String(n).padStart(2,'0');
+ const bt=b?(lang==='en'?b.getFullYear()+'-'+z(b.getMonth()+1)+'-'+z(b.getDate()):lang==='de'?z(b.getDate())+'.'+z(b.getMonth()+1)+'.'+b.getFullYear():z(b.getDate())+'-'+z(b.getMonth()+1)+'-'+b.getFullYear())+' '+z(b.getHours())+':'+z(b.getMinutes()):_t('s.unknown');
  const used=s.ht?Math.round((s.ht-s.hf)*100/s.ht):0,peak=s.ht&&s.hm?Math.round((s.ht-s.hm)*100/s.ht):0;   // peak: the node keeps the lowest free memory since the start, so opening the page does not hide it
- $('bver').textContent=s.gv?'versie '+String(s.gv).replace(/^MC7580 v/,''):'';
- $('sys').innerHTML='Commit <b>'+esc(s.gc||'onbekend')+'</b> · gebouwd '+bt+'<br>Uptime '+dur(s.up)+(s.bv>2500?' · Accu '+(s.bv/1000).toFixed(2).replace('.',',')+' V'+(s.bv<3500?' · laag':''):'')+'<br>RAM geheugen '+used+'%'+(peak?' (piek '+Math.max(peak,used)+'%)':'')+'<br>Flash: firmware '+Math.round(s.fw/10)+'% · opslag '+(s.fs/10).toFixed(1).replace('.',',')+'% ('+s.fsk+' KB)<br>CPU '+Math.round(s.c1/10)+'% (1 min) · '+Math.round(s.c5/10)+'% (5 min) · '+Math.round(s.c15/10)+'% (15 min)<br>Per kern: '+Math.round(s.k0/10)+'% · '+Math.round(s.k1/10)+'%'+(s.tc>0?'<br>CPU '+Math.round(s.tc/10)+' °C':'')+'<br>IP-adres '+esc(s.ip||'');
+ const dc=x=>String(x).replace('.',_t('dec'));
+ $('bver').textContent=s.gv?_t('s.version')+' '+String(s.gv).replace(/^MC7580 v/,'')+(s.hw?' · '+s.hw:'')+(s.hwt===0?' · '+_t('s.untestedboard'):''):'';
+ $('sys').innerHTML=_t('s.commit')+' <b>'+esc(s.gc||_t('s.unknown'))+'</b> · '+_t('s.built')+' '+bt+'<br>'+_t('s.uptime')+' '+dur(s.up)+(s.bv>2500?' · '+_t('s.batt')+' '+dc((s.bv/1000).toFixed(2))+' V'+(s.bv<3500?' · '+_t('s.low'):''):'')+'<br>'+_t('s.ram')+' '+used+'%'+(peak?' ('+_t('s.peak')+' '+Math.max(peak,used)+'%)':'')+'<br>'+_t('s.flash',Math.round(s.fw/10),dc((s.fs/10).toFixed(1)),s.fsk)+'<br>CPU '+Math.round(s.c1/10)+'% (1 min) · '+Math.round(s.c5/10)+'% (5 min) · '+Math.round(s.c15/10)+'% (15 min)<br>'+_t('s.percore')+': '+Math.round(s.k0/10)+'% · '+Math.round(s.k1/10)+'%'+(s.tc>0?'<br>CPU '+Math.round(s.tc/10)+' °C':'')+'<br>'+_t('s.ip')+' '+esc(s.ip||'');
+}
+let tsAt=0;
+function timeSync(s){   // no internet time: the phone sets the node clock (not waiting for the first message), and the line shows the phone's time
+ if(s.ntp||!(s.t>=0))return;
+ const now=Math.floor(Date.now()/1000);
+ if(Math.abs(s.t-now)<=3||Date.now()-tsAt<60000)return;
+ tsAt=Date.now();
+ fetch('/api/time',{method:'POST',body:new URLSearchParams({t:now})}).catch(()=>{});
 }
 function stline(s){
  let h='';
- h+=s.ap?'eigen netwerk MC7580-Setup':'<span title="wifi '+s.wr+' dBm">'+wifiIcon(s.wr)+esc(s.ssid)+'</span>';
- const d=new Date(s.t*1000),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
- h+=' · '+(s.t>1700000000?hm:'--:--')+(s.ntp?' <span class="ok" title="tijd via NTP">✓</span>':' <span class="dim" title="tijd van je browser, nog niet via NTP">~</span>');
+ h+=s.ap?_d('eigen netwerk')+' MC7580-Setup':'<span title="wifi '+s.wr+' dBm">'+wifiIcon(s.wr)+esc(s.ssid)+'</span>';
+ const d=new Date((s.ntp?s.t:Math.floor(Date.now()/1000))*1000),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');   // without NTP: the phone's time (it is what the node gets)
+ h+=' · '+((s.ntp?s.t>1700000000:true)?hm:'--:--')+(s.ntp?' <span class="ok" title="'+_d('tijd via NTP')+'">✓</span>':' <span style="color:#e0352b;font-weight:700" title="'+_d('tijd van je browser, nog niet via NTP')+'">✗</span>');
  h+=' · '+s.freq+' MHz SF'+s.sf+' BW'+s.bw+' CR'+s.cr;
  if(s.lr!==undefined){const r=s.lr,n=r>-90?4:r>-105?3:r>-115?2:1;
-  h+=' · <span class="'+(s.la>300?'dim':'')+'" title="laatste LoRa-pakket '+s.la+' s geleden, SNR '+s.ls+' dB">'+bars(n)+r+'</span>';
- }else h+=' · <span class="dim">'+bars(0).replace(SIGC[0],'#8e8e93')+'geen ontvangst</span>';
+  h+=' · <span class="'+(s.la>300?'dim':'')+'" title="'+_d('laatste LoRa-pakket {0} s geleden, SNR {1} dB',s.la,s.ls)+'">'+bars(n)+r+'</span>';
+ }else h+=' · <span class="dim">'+bars(0).replace(SIGC[0],'#8e8e93')+_d('geen ontvangst')+'</span>';
  $('st').innerHTML=h;
  vu(s.ld||0);
  sysInfo(s);
@@ -1164,8 +1205,8 @@ async function state(){
  try{
   const s=await (await fetch('/api/state')).json();
   me=s.name;
-  stline(s);
-  if(s.lk)$('sys').innerHTML+='<br>🔒 Vergrendeld: berichten versturen en wisselen tussen bekende groepen';
+  stline(s);timeSync(s);
+  if(s.lk)$('sys').innerHTML+='<br>'+_t('s.locked');
   lkOn=!!s.lk;
   privCh=new Set(s.pk||[]);
   const hold=swHold&&Date.now()<swHold.until&&s.channel!==swHold.n;   // we already show the new channel; the node is still switching
@@ -1180,13 +1221,13 @@ async function state(){
   if(ovMode!=='cfg'&&ovMode!=='adv'&&ovMode!=='idn'){   // not while you are editing the settings (or looking at the adverts that came from them)
    $('f_ar').checked=s.ar;
    $('f_ph').value=s.ph||2;
-   if(s.tx!=null){$('f_tx').value=s.tx;$('f_cad').checked=!!s.cad;$('f_xs').checked=!!s.xs;lkS={lo:!!s.lo,lk:!!s.lk,li:!!s.li};if(liOn!==!!s.li){liOn=!!s.li;chips()}if($('lip').hidden)$('f_li').checked=!!s.li;lkDraw()}
-   $('f_name').value=s.name;$('f_scope').value=s.dscope||'';
+   if(s.tx!=null){$('f_tx').value=s.tx;$('f_cad').checked=!!s.cad;$('r_fe').hidden=s.fe==null;if(s.fe!=null)$('f_fe').checked=!!s.fe;$('f_xs').checked=!!s.xs;lkS={lo:!!s.lo,lk:!!s.lk,li:!!s.li};if(liOn!==!!s.li){liOn=!!s.li;chips()}if($('lip').hidden)$('f_li').checked=!!s.li;lkDraw()}
+   $('f_name').value=s.name;pnmSet();$('f_scope').value=s.dscope||'';
    $('f_freq').value=s.freq;$('f_bw').value=s.bw;$('f_sf').value=s.sf;$('f_cr').value=s.cr;$('f_ssid').value=s.ssid;$('f_host').value=s.host||'';
-   const sel=$('f_net');sel.innerHTML='<option value="">- kies -</option>';
+   const sel=$('f_net');sel.innerHTML='<option value="">'+_t('s.pick')+'</option>';
    [...new Set(s.nets)].forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;sel.appendChild(o)});
   }
-  $('pidt').textContent='Node-ID '+s.id;
+  $('pidt').textContent=_t('s.nodeid',s.id);
   nameBytes=new TextEncoder().encode(s.name).length;setLim();
   $('banner').style.display=(s.ap&&!s.ssid)?'block':'none';
  }catch(e){}
@@ -1194,7 +1235,7 @@ async function state(){
 
 /* full-screen sheet with a close cross; the phone's back gesture closes it too */
 let ovOpen=false,ovHome=null,ovNode=null,ovBack='';   // ovBack: the list that was open when you went to the settings
-$('pid').onclick=()=>openIdentity();
+document.querySelector('.prof').onclick=()=>openIdentity();   // the whole card opens the identity screen: name, node id and keys
 function openOv(title,node,mode,home){
  if(mode!=='ngrp'&&mode!=='dmnew'&&mode!=='cfg'&&mode!=='adv'&&mode!=='idn')closeDD();   // new group / new message / settings: the list stays open underneath, the cross goes straight back to it (no flash)
  $('ov').classList.toggle('cfgs',mode==='cfg'||mode==='idn'||mode==='dminfo'||mode==='msg');   // the identity screen looks like the settings
@@ -1220,7 +1261,7 @@ function hideOv(){
  const b=ovBack;ovBack='';if(b&&!wide()&&!ddType)setTimeout(()=>{if(!ddType&&!ovOpen)openDD(b)},60);   // settings (or the menus behind it) close: back to where you came from
 }
 $('ovi').onclick=()=>{const hs=$('ovc').querySelectorAll('.cfh'),show=hs.length&&hs[0].style.display==='none';hs.forEach(h=>h.style.display=show?'':'none');$('ovi').classList.toggle('on',!!show)};
-const cfgBack=()=>openOv('Instellingen',$('cfg'),'cfg',$('cfgbox'));   // the identity screen came from the settings: the cross goes back there
+const cfgBack=()=>openOv(_t('s.title'),$('cfg'),'cfg',$('cfgbox'));   // the identity screen came from the settings: the cross goes back there
 $('ovx').onclick=()=>{
   if(ovMode==='idn'){cfgBack();return}
   if(ovMode==='cfg'&&rpCur&&!$('rp').hidden){if($('rlC')){$('rlC').click();$('ovc').scrollTop=0;return}rpList();$('ovc').scrollTop=0;return}   // inside a repeater: the cross goes back to the list
@@ -1241,7 +1282,7 @@ function dragWin(h,w){
  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
 dragWin($('ovh'),$('ov'));dragWin($('conh'),$('con'));
 // laptop: the console window can be resized from its bottom-right corner (the top-left corner stays put)
-(()=>{const w=$('con'),g=document.createElement('div');g.id='conrz';g.title='Formaat aanpassen';w.appendChild(g);
+(()=>{const w=$('con'),g=document.createElement('div');g.id='conrz';g.title=_d('Formaat aanpassen');w.appendChild(g);
  g.addEventListener('pointerdown',e=>{
   if(!wide()||e.button)return;e.preventDefault();e.stopPropagation();
   const r=w.getBoundingClientRect(),x0=e.clientX,y0=e.clientY,ox=parseFloat(w.style.getPropertyValue('--ox'))||0,oy=parseFloat(w.style.getPropertyValue('--oy'))||0;
@@ -1254,7 +1295,7 @@ dragWin($('ovh'),$('ov'));dragWin($('conh'),$('con'));
   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)})})();
 
 
-$('cog').onclick=()=>{advCount();rpApply();if(!ovOpen)ovBack=ddType||'';openOv('Instellingen',$('cfg'),'cfg',$('cfgbox'))};
+$('cog').onclick=()=>{advCount();rpApply();if(!ovOpen)ovBack=ddType||'';openOv(_t('s.title'),$('cfg'),'cfg',$('cfgbox'))};
 
 /* expert: extra settings and tools, hidden until the switch is on. The switch is kept in this browser only. */
 const xpOn=()=>{try{return localStorage.getItem('dwst_xp')==='1'}catch(e){return false}};
@@ -1276,7 +1317,7 @@ csAll.forEach(c=>{
 document.querySelectorAll('#cfg .xbt [data-t]').forEach(b=>b.onclick=()=>conOpen(b.dataset.t));
 $('x_up').onclick=()=>{location.href='/update'};
 const xmsg=(t,er,sec)=>{const p=$(sec?'xHs':'xHr');p.textContent=t;p.style.color=er?'#ff453a':''},xmsgS=(t,er)=>xmsg(t,er,1);
-async function xcmd(c){try{const r=await fetch('/api/cmd',{method:'POST',body:new URLSearchParams({c})});return (await r.text()).trim()}catch(e){return 'Geen verbinding met de node'}}
+async function xcmd(c){try{const r=await fetch('/api/cmd',{method:'POST',body:new URLSearchParams({c})});return (await r.text()).trim()}catch(e){return _t('e.noconn2')}}
 $('f_tx').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
 $('f_xs').onchange=async()=>{const t=await xcmd('set crosssite '+($('f_xs').checked?'on':'off'));xmsgS(t,!/bewaard/.test(t))};
 /* lock: a switch; the panel under it shows what fits the state (off / locked / unlocked) */
@@ -1295,42 +1336,42 @@ function lkDraw(){
  const pwOk=v=>v.length>=3&&v.length<=32&&!/^(on|off|pw)$/i.test(v);
  const go=async(c)=>{const t=await xcmd(c);xmsgS(t,/onjuist|eerst|wachten|kies|moet|al /.test(t));await lkGet()};
  if(!lkS.lo){
-  txt('Kies een wachtwoord. Daarmee kun je de instellingen later weer ontgrendelen.');
-  const i=inp('Kies een wachtwoord (3 tot 32 tekens)');
-  btn('Vergrendeling aanzetten',()=>{if(!pwOk(i.value.trim()))return xmsgS('Wachtwoord: 3 tot 32 tekens, niet on, off of pw.',1);lkOpen=false;go('settings.lock on '+i.value.trim())})
+  txt(_t('s.l1'));
+  const i=inp(_t('s.l2'));
+  btn(_t('s.l3'),()=>{if(!pwOk(i.value.trim()))return xmsgS(_t('s.l4'),1);lkOpen=false;go('settings.lock on '+i.value.trim())})
  }else if(lkS.lk){
-  txt('Vergrendeld. Vul je wachtwoord in om de instellingen 10 minuten te ontgrendelen.');
-  const i=inp('Wachtwoord');btn('Ontgrendelen (10 minuten)',()=>{if(i.value.trim())go('unlock '+i.value.trim())})
+  txt(_t('s.l5'));
+  const i=inp(_t('s.l6'));btn(_t('s.l7'),()=>{if(i.value.trim())go('unlock '+i.value.trim())})
  }else{
-  txt('Ontgrendeld: je kunt de instellingen nu wijzigen. Zet de schuif uit om de vergrendeling te verwijderen.');
-  btn('Nu vergrendelen',()=>go('settings.lock on'));
-  const i=inp('Nieuw wachtwoord');btn('Wachtwoord wijzigen',()=>{if(!pwOk(i.value.trim()))return xmsgS('Wachtwoord: 3 tot 32 tekens, niet on, off of pw.',1);go('settings.lock pw '+i.value.trim())})
+  txt(_t('s.l8'));
+  btn(_t('s.l9'),()=>go('settings.lock on'));
+  const i=inp(_t('s.l10'));btn(_t('s.l11'),()=>{if(!pwOk(i.value.trim()))return xmsgS(_t('s.l4'),1);go('settings.lock pw '+i.value.trim())})
  }
 }
 $('f_lk').onchange=async()=>{
  const sw=$('f_lk');
  if(sw.checked){lkOpen=true;lkDraw();return}
  if(!lkS.lo){lkOpen=false;lkDraw();return}
- if(lkS.lk){sw.checked=true;xmsgS('Ontgrendel eerst met je wachtwoord om de vergrendeling uit te zetten.',1);return}
+ if(lkS.lk){sw.checked=true;xmsgS(_t('s.l12'),1);return}
  const t=await xcmd('settings.lock off');xmsgS(t,/onjuist|eerst|wachten|kies|moet|al /.test(t));await lkGet()
 };
 async function lkGet(){try{const s=await (await fetch('/api/state')).json();lkS={lo:!!s.lo,lk:!!s.lk,li:!!s.li};if(liOn!==!!s.li){liOn=!!s.li;chips()}}catch(e){}lkDraw()}
 function liPanel(){
  const p=$('lip');p.textContent='';
- const t=document.createElement('div');t.className='xlt';t.textContent='Kies een wachtwoord voor deze pagina. Elke nieuwe telefoon moet het één keer invullen.';p.appendChild(t);
+ const t=document.createElement('div');t.className='xlt';t.textContent=_t('s.l13');p.appendChild(t);
  const inp=ph=>{const i=document.createElement('input');i.type='password';i.placeholder=ph;i.autocomplete='new-password';i.maxLength=32;p.appendChild(i);return i};
- const a=inp('Kies een wachtwoord (3 tot 32 tekens)'),b=inp('Herhaal het wachtwoord');
+ const a=inp(_t('s.l2')),b=inp(_t('s.l14'));
  let busy=false;
  const go=async()=>{
   if(busy)return;
   const v=a.value.trim(),w=b.value.trim();
-  if(v.length<3||v.length>32)return xmsgS('Wachtwoord: 3 tot 32 tekens.',1);
-  if(v!==w)return xmsgS('De twee wachtwoorden zijn niet gelijk.',1);
+  if(v.length<3||v.length>32)return xmsgS(_t('s.l15'),1);
+  if(v!==w)return xmsgS(_t('s.l16'),1);
   busy=true;
-  try{const r=await fetch('/api/loginset',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'on=1&pw='+encodeURIComponent(v)+'&pw2='+encodeURIComponent(w)});xmsgS(await r.text(),!r.ok);if(r.ok){p.hidden=true;p.textContent='';await lkGet()}}catch(e){xmsgS('Geen verbinding met de node.',1)}
+  try{const r=await fetch('/api/loginset',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'on=1&pw='+encodeURIComponent(v)+'&pw2='+encodeURIComponent(w)});xmsgS(await r.text(),!r.ok);if(r.ok){p.hidden=true;p.textContent='';await lkGet()}}catch(e){xmsgS(_t('e.noconn'),1)}
   busy=false;
  };
- const bt=document.createElement('button');bt.type='button';bt.className='xb';bt.textContent='Inlogwachtwoord aanzetten';bt.onclick=go;p.appendChild(bt);
+ const bt=document.createElement('button');bt.type='button';bt.className='xb';bt.textContent=_t('s.l17');bt.onclick=go;p.appendChild(bt);
  a.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.focus()}};
  b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.blur()}};
  p.hidden=false;p.scrollIntoView({block:'nearest',behavior:'smooth'});   // no focus() here: on the iPhone the keyboard popping up by itself makes the page jump
@@ -1338,7 +1379,7 @@ function liPanel(){
 $('f_li').onchange=async()=>{
  if($('f_li').checked){liPanel();return}
  $('lip').hidden=true;$('lip').textContent='';
- if(lkS.li){try{const r=await fetch('/api/loginset',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'on=0'});xmsgS(await r.text(),!r.ok)}catch(e){xmsgS('Geen verbinding met de node.',1)}await lkGet()}
+ if(lkS.li){try{const r=await fetch('/api/loginset',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'on=0'});xmsgS(await r.text(),!r.ok)}catch(e){xmsgS(_t('e.noconn'),1)}await lkGet()}
 };
 lkDraw();
 /* donkere modus: alleen in deze browser bewaard */
@@ -1410,14 +1451,14 @@ async function stPoll(){
  const r=await fetch('/api/hops',{cache:'no-store'});
  if(!r.ok)return;
  const j=await r.json(),el=$('stl'),keep=el.scrollTop;j.h=stMerge(j.h);
- const nm=x=>x.n?x.n+(x.a?' (of andere)':''):'Onbekend ('+x.h+')';
+ const nm=x=>x.n?x.n+(x.a?' '+_d(' (of andere)'):''):_d('Onbekend ({0})',x.h);
  let E=0,R=j.d;j.h.forEach(x=>{E+=x.e;R+=x.r});
  el.innerHTML='';
- stSec(el,n=>n?n+' keer herhaald door':'Herhaald door',E,j.h.filter(x=>x.e).map(x=>({name:nm(x),n:x.e})),'#534AB7','Nog geen herhalingen gehoord. Stuur een bericht.');
- const rows=j.h.filter(x=>x.r).map(x=>({name:nm(x),n:x.r,sub:'SNR '+(x.s/4).toFixed(1).replace(/\.0$/,'')}));
- if(j.d)rows.push({name:'Direct (geen repeater)',n:j.d,col:'#878787'});
- stSec(el,n=>n?n+(n==1?' bericht':' berichten')+' gehoord via':'Gehoord via',R,rows,'#0F6E56','Nog niets gehoord.');
- const n=document.createElement('div');n.className='stn';n.textContent='Geteld sinds de laatste herstart. Een naam staat er alleen als je het advert van die repeater hoorde.';el.appendChild(n);
+ stSec(el,n=>n?_d('{0} keer herhaald door',n):_d('Herhaald door'),E,j.h.filter(x=>x.e).map(x=>({name:nm(x),n:x.e})),'#534AB7',_d('Nog geen herhalingen gehoord. Stuur een bericht.'));
+ const rows=j.h.filter(x=>x.r).map(x=>({name:nm(x),n:x.r,sub:'SNR '+(x.s/4).toFixed(1).replace(/\.0$/,'').replace('.',lang==='de'?',':'.')}));
+ if(j.d)rows.push({name:_d('Direct (geen repeater)'),n:j.d,col:'#878787'});
+ stSec(el,n=>n?(n==1?_d('{0} bericht gehoord via',n):_d('{0} berichten gehoord via',n)):_d('Gehoord via'),R,rows,'#0F6E56',_d('Nog niets gehoord.'));
+ const n=document.createElement('div');n.className='stn';n.textContent=_d('Geteld sinds de laatste herstart. Een naam staat er alleen als je het advert van die repeater hoorde.');el.appendChild(n);
  el.scrollTop=keep;
 }
 /* RX log tab: the packets the radio heard, with the details of the MeshCore app's Rx Log */
@@ -1428,13 +1469,13 @@ function hx(n){return n.toString(16).padStart(2,'0')}
 function rxCard(p){
  const hs=(p.l>>6)+1,cnt=p.l&63,hops=[];
  for(let i=0;i<cnt;i++)hops.push(p.p.substr(i*hs*2,hs*2));
- const tm=p.t?new Date(p.t*1000).toLocaleTimeString('nl-NL'):'';
+ const tm=p.t?new Date(p.t*1000).toLocaleTimeString(LOCALE()):'';
  const s=p.s/4,n=s>=8?4:s>=4?3:s>=0?2:s>=-5?1:0;
  const row=(l,v)=>'<div class="rxr"><span>'+l+'</span><span>'+v+'</span></div>';
- let d=row('Hash',p.h.toUpperCase())+row('Pad',cnt+(cnt==1?' hop':' hops')+(cnt?': '+hops.map(h=>'<span class="rh">'+h+'</span>').join(''):''))+row('Hash-grootte',hs+(hs>1?' bytes':' byte')+' per hop');
- if(p.r==0||p.r==3)d+=row('Transportcodes',hx(p.c[0]>>8)+hx(p.c[0]&255)+' , '+hx(p.c[1]>>8)+hx(p.c[1]&255));
- if(p.y==5||p.y==6)d+=row('Groepshash',hx(p.a));
- if(p.y==0||p.y==1||p.y==2||p.y==8)d+=row('Van → naar',hx(p.b)+' → '+hx(p.a));
+ let d=row('Hash',p.h.toUpperCase())+row(_d('Pad'),cnt+(cnt==1?' hop':' hops')+(cnt?': '+hops.map(h=>'<span class="rh">'+h+'</span>').join(''):''))+row(_d('Hash-grootte'),hs+(hs>1?' bytes':' byte')+' '+_d('per hop'));
+ if(p.r==0||p.r==3)d+=row(_d('Transportcodes'),hx(p.c[0]>>8)+hx(p.c[0]&255)+' , '+hx(p.c[1]>>8)+hx(p.c[1]&255));
+ if(p.y==5||p.y==6)d+=row(_d('Groepshash'),hx(p.a));
+ if(p.y==0||p.y==1||p.y==2||p.y==8)d+=row(_d('Van → naar'),hx(p.b)+' → '+hx(p.a));
  const c=document.createElement('div');c.className='rxc';
  c.innerHTML='<div class="rxb'+(p.r==0||p.r==3?' t':'')+'">'+(p.r==0||p.r==3?'T':p.r==1?'F':'D')+'</div><div class="rxt"><div class="rxh"><span><b>'+(RXY[p.y]||('TYPE_'+p.y))+'</b><i>'+(RXR[p.r]||p.r)+'</i></span><span class="rxs">'+bars(n)+(s%0.5===0?s.toFixed(1):s.toFixed(2))+' dB</span></div><div class="rxm">'+tm+' · '+p.n+' bytes</div>'+d+'</div>';
  return c;
@@ -1454,9 +1495,9 @@ async function rxPoll(){
    The node keeps the raw packets only while 'Ruw bewaren' is on; this page collects them while the screen is open (up to 500). */
 let rawOn=false,rawAfter=0;const rawStore=new Map();
 function rawUi(){
- $('rxon').textContent='Ruw bewaren: '+(rawOn?'aan':'uit');
- $('rxsv').disabled=!rawStore.size;$('rxsv').textContent='Opslaan als JSON'+(rawStore.size?' ('+rawStore.size+')':'');
- $('rxhint').textContent=rawOn?'De node bewaart de ruwe pakketten (ongeveer 16 kB geheugen) tot je dit uitzet of de node herstart. Laat dit scherm open voor een langere lijst.':'Uit: de node bewaart niets extra. Aan: de node bewaart de ruwe pakketten, zodat je ze kunt opslaan.';
+ $('rxon').textContent=_d('Ruw bewaren: {0}',(rawOn?_d('aan'):_d('uit')));
+ $('rxsv').disabled=!rawStore.size;$('rxsv').textContent=_d('Opslaan als JSON')+(rawStore.size?' ('+rawStore.size+')':'');
+ $('rxhint').textContent=rawOn?_d('De node bewaart de ruwe pakketten (ongeveer 16 kB geheugen) tot je dit uitzet of de node herstart. Laat dit scherm open voor een langere lijst.'):_d('Uit: de node bewaart niets extra. Aan: de node bewaart de ruwe pakketten, zodat je ze kunt opslaan.');
 }
 async function rawPoll(){
  try{
@@ -1477,7 +1518,7 @@ $('rxon').onclick=async()=>{
  if(!want)await rawPoll();   // what the node still has goes to this page before it is let go
  try{
   const r=await fetch('/api/rxraw',{method:'POST',body:new URLSearchParams({on:want?1:0})});
-  if(!r.ok){alert(r.status==507?'Er is nu te weinig geheugen vrij om dit aan te zetten.':await r.text());return}
+  if(!r.ok){alert(r.status==507?_d('Er is nu te weinig geheugen vrij om dit aan te zetten.'):await r.text());return}
   if(want){rawAfter=0;rawStore.clear()}
   rawOn=want;rawUi();if(want)rawPoll();
  }catch(e){}
@@ -1493,7 +1534,7 @@ $('rxsv').onclick=async()=>{
 };
 function conTabSet(t){
  conTab=t;
- $('con').className='k-'+t;$('cstt').textContent={cli:'CLI',log:'Log',rx:'RX-log',st:'Ontvangst statistieken'}[t]||'';
+ $('con').className='k-'+t;$('cstt').textContent={cli:'CLI',log:'Log',rx:'RX-log',st:_d('Ontvangst statistieken')}[t]||'';
  if(t==='rx'){rxPoll().catch(()=>{});rawPoll()}
  if(t==='st')stPoll().catch(()=>{});
 }
@@ -1505,7 +1546,7 @@ function conOpen(t){
   const o=$('ov'),c=$('con');
   if(o.style.display==='flex'){c.style.setProperty('--ox',o.style.getPropertyValue('--ox')||'0px');c.style.setProperty('--oy',o.style.getPropertyValue('--oy')||'0px');hideOv()}
  }
- $('con').style.display='flex';conOn=true;logPause=false;$('conp').textContent='Pauze';
+ $('con').style.display='flex';conOn=true;logPause=false;$('conp').textContent=_d('Pauze');
  logPoll();
 }
 function conClose(){
@@ -1515,14 +1556,14 @@ function conClose(){
 }
 $('conx').onclick=conClose;
 $('conc').onclick=()=>{if(conTab==='st'){fetch('/api/hops',{method:'POST'}).then(()=>stPoll()).catch(()=>{});return}if(conTab==='rx')$('rxl').innerHTML='';else if(conTab==='cli')$('ol').innerHTML='';else{logRaw='';logShow()}};
-$('conp').onclick=()=>{logPause=!logPause;$('conp').textContent=logPause?'Verder':'Pauze'};
+$('conp').onclick=()=>{logPause=!logPause;$('conp').textContent=logPause?_d('Verder'):_d('Pauze')};
 function cliAdd(k,t){
  const o=$('out'),l=$('ol'),d=document.createElement('div');
  d.className='cl '+k;d.textContent=t.replace(/\s+$/,'');l.appendChild(d);
  while(l.children.length>60)l.removeChild(l.firstChild);
  o.scrollTop=o.scrollHeight;
 }
-cliAdd('re','Typ help voor de opdrachten. Met update open je de firmware-update.');
+cliAdd('re',_d('Typ help voor de opdrachten. Met update open je de firmware-update.'));
 $('cmd').addEventListener('keydown',async e=>{
  if(e.key!=='Enter')return;
  e.preventDefault();
@@ -1534,64 +1575,95 @@ $('cmd').addEventListener('keydown',async e=>{
  try{
   const r=await fetch('/api/cmd',{method:'POST',body:new URLSearchParams({c})});
   cliAdd('re',await r.text());
- }catch(err){cliAdd('er','geen verbinding met de node')}
+ }catch(err){cliAdd('er',_d('geen verbinding met de node'))}
 });
 $('out').addEventListener('click',()=>{if(!getSelection().toString())$('cmd').focus()});
 
 /* identity: back up / restore the private key (same 128-hex format as the MeshCore apps' prv.key) */
+function pnmSet(){const n=$('f_name').value;$('pnm').textContent=n||_t('s.ph.name');$('pnm').classList.toggle('em',!n)}
+const PEN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',TICK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 function openIdentity(){
  const box=document.createElement('div');box.id='idb';
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const btn=(t,fn)=>{const b=mk('button','fl',t);b.type='button';b.onclick=fn;return b};
- box.appendChild(mk('p','idh','Je private sleutel is je identiteit. Wie hem heeft, kan onder jouw naam berichten sturen. Deel hem nooit en bewaar hem veilig.'));
- box.appendChild(mk('div','gl','Sleutel bewaren'));
+ const nm=$('f_name');
+ box.appendChild(mk('div','gl',_d('Naam')));
+ const gn=mk('div','grp'),nr=mk('div','idp');nr.style.cssText='display:flex;align-items:center;gap:12px;border-top:0;font-size:17px';
+ const nt=mk('span');nt.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+ const nin=document.createElement('input');nin.maxLength=20;nin.autocomplete='off';nin.setAttribute('aria-label',_d('Naam'));nin.style.cssText='display:none;flex:1;min-width:0;padding:0;border:0;background:none;color:var(--fg);font:inherit;outline:none';
+ const pen=mk('button');pen.type='button';pen.style.cssText='flex:none;background:none;border:0;color:var(--mut);padding:6px;margin:-6px;cursor:pointer';
+ const nhint=mk('p','idh');
+ let ed=false;
+ const nDraw=()=>{nt.textContent=nm.value||_t('s.ph.name');nt.style.color=nm.value?'var(--fg)':'var(--mut)';nt.style.display=ed?'none':'';nin.style.display=ed?'':'none';pen.innerHTML=ed?TICK:PEN;pen.setAttribute('aria-label',ed?_d('Naam bewaren'):_d('Naam wijzigen'))};
+ const nGo=()=>{
+  if(!ed){ed=true;nin.value=nm.value;nDraw();nin.focus();return}
+  const v=nin.value.trim();if(!v)return;
+  if(v!==nm.value){nm.value=v;pnmSet();nhint.textContent=_d('De naam wordt bewaard met Opslaan en herstarten.')}
+  ed=false;nDraw();
+ };
+ nin.onblur=()=>setTimeout(()=>{if(!ed)return;if(!nin.value.trim())nin.value=nm.value;ed&&nGo();if(ed){ed=false;nDraw()}},200);   // tapping elsewhere keeps the name too; an empty field goes back to the old name
+ pen.onclick=nGo;nin.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nGo()}};
+ nr.appendChild(nt);nr.appendChild(nin);nr.appendChild(pen);gn.appendChild(nr);
+ const ni=mk('div','idp',(typeof stS!=='undefined'&&stS&&stS.id)?_t('s.nodeid',stS.id):'');ni.style.cssText='color:var(--mut);font-size:14px';if(ni.textContent)gn.appendChild(ni);
+ nDraw();box.appendChild(gn);box.appendChild(nhint);
+ box.appendChild(mk('div','gl',_d('Publieke sleutel')));
+ const gp=mk('div','grp'),pk=mk('div','idp');pk.style.cssText='font:12px ui-monospace,Menlo,monospace;border-top:0;user-select:all;-webkit-user-select:all;color:var(--fg)';pk.textContent='…';
+ const pcp=btn(_d('Kopieer'));pcp.style.display='none';
+ const pmsg=mk('p','idh',_d('Je publieke sleutel is je adres in het mesh. Anderen mogen hem gerust kennen.'));
+ pcp.onclick=async()=>{cpFb(pcp,await copyTxt(pk.textContent),pmsg)};
+ gp.appendChild(pk);gp.appendChild(pcp);box.appendChild(gp);box.appendChild(pmsg);
+ fetch('/api/id/pub',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{pk.textContent=j.pub;pcp.style.display=''}).catch(()=>{pk.textContent=_d('Ophalen mislukt.')});
+ box.appendChild(mk('div','gl',_d('Private sleutel')));
+ const pnote=mk('p','idh',_d('Je private sleutel is je identiteit. Wie hem heeft, kan onder jouw naam berichten sturen. Deel hem nooit en bewaar hem veilig.'));pnote.style.marginBottom='10px';box.appendChild(pnote);
+ const warn=mk('p','idh',_d('Let op: dit is je private sleutel, het geheim van je identiteit. Wie hem ziet, kan zich voordoen als jou. Toon hem alleen om hem te bewaren, en zorg dat niemand meekijkt.'));warn.style.cssText='color:#e0352b;margin-bottom:8px;display:none';   // only after the first tap on the button: no red text on screen for nothing
+ box.appendChild(warn);
  const g1=mk('div','grp');
  const out=mk('textarea');out.readOnly=true;out.rows=4;out.style.display='none';
  const msg=mk('p','idh');
- const pubi=mk('div','idp');pubi.style.display='none';
- const show=btn('Toon private sleutel');
- const cp=btn('Kopieer');cp.style.display='none';
- const dl=btn('Bewaar als prv.key');dl.style.display='none';
+ const show=btn(_d('Toon private sleutel'));
+ const cp=btn(_d('Kopieer'));cp.style.display='none';
+ const dl=btn(_d('Bewaar als prv.key'));dl.style.display='none';
+ let shArm=0;
  show.onclick=async()=>{
+  if(Date.now()-shArm>8000){shArm=Date.now();warn.style.display='';show.textContent=_d('Ik begrijp het, toon sleutel');show.style.color='#e0352b';return}
   try{
    const r=await fetch('/api/id/export',{method:'POST'});if(!r.ok)throw 0;
    const j=await r.json();
    out.value=j.prv;out.style.display='block';cp.style.display=dl.style.display='';show.style.display='none';
-   pubi.textContent='Publieke sleutel: '+j.pub;pubi.style.display='block';
    out.focus();out.select();
-  }catch(e){msg.textContent='Ophalen mislukt.'}
+  }catch(e){msg.textContent=_d('Ophalen mislukt.')}
  };
  cp.onclick=async()=>{
-  try{await navigator.clipboard.writeText(out.value);msg.textContent='Gekopieerd.'}
-  catch(e){out.focus();out.select();msg.textContent='Selecteer de tekst en kopieer hem zelf.'}
+  const ok=await copyTxt(out.value);cpFb(cp,ok,msg);
+  if(!ok){out.focus();out.select()}
  };
  dl.onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));
   a.download='prv.key';document.body.appendChild(a);a.click();a.remove();
  };
- [show,out,cp,dl,pubi].forEach(e=>g1.appendChild(e));
+ [show,out,cp,dl].forEach(e=>g1.appendChild(e));
  box.appendChild(g1);box.appendChild(msg);
 
- box.appendChild(mk('div','gl','Sleutel terugzetten'));
+ box.appendChild(mk('div','gl',_d('Sleutel terugzetten')));
  const g2=mk('div','grp');
- const inp=mk('textarea');inp.rows=5;inp.placeholder='plak hier je private sleutel (128 tekens)';inp.autocapitalize='off';inp.spellcheck=false;
+ const inp=mk('textarea');inp.rows=5;inp.placeholder=_d('plak hier je private sleutel (128 tekens)');inp.autocapitalize='off';inp.spellcheck=false;
  g2.appendChild(inp);box.appendChild(g2);
- const imp=mk('button','pbtn','Terugzetten en herstarten');imp.type='button';
+ const imp=mk('button','pbtn',_d('Terugzetten en herstarten'));imp.type='button';
  const msg2=mk('p','idh');
  let armed=0;
  imp.onclick=async()=>{
   const k=inp.value.replace(/\s+/g,'');
-  if(!/^[0-9a-fA-F]{128}$/.test(k)){msg2.textContent='Dat is geen private sleutel: 128 hex-tekens (0-9, a-f) verwacht.';return}
-  if(Date.now()-armed>6000){armed=Date.now();imp.textContent='Zeker weten? Tik nogmaals';msg2.textContent='Je huidige identiteit wordt vervangen en gaat verloren als je hem niet hebt bewaard. De bewaarde berichten verdwijnen.';return}
+  if(!/^[0-9a-fA-F]{128}$/.test(k)){msg2.textContent=_d('Dat is geen private sleutel: 128 hex-tekens (0-9, a-f) verwacht.');return}
+  if(Date.now()-armed>6000){armed=Date.now();imp.textContent=_d('Zeker weten? Tik nogmaals');msg2.textContent=_d('Je huidige identiteit wordt vervangen en gaat verloren als je hem niet hebt bewaard. De bewaarde berichten verdwijnen.');return}
   imp.disabled=true;
   try{
    const r=await fetch('/api/id/import',{method:'POST',body:new URLSearchParams({k})});
-   if(!r.ok){msg2.textContent=await r.text();imp.disabled=false;imp.textContent='Terugzetten en herstarten';armed=0;return}
+   if(!r.ok){msg2.textContent=await r.text();imp.disabled=false;imp.textContent=_d('Terugzetten en herstarten');armed=0;return}
    rsScreen();
-  }catch(e){msg2.textContent='Mislukt, probeer opnieuw.';imp.disabled=false}
+  }catch(e){msg2.textContent=_d('Mislukt, probeer opnieuw.');imp.disabled=false}
  };
  box.appendChild(imp);box.appendChild(msg2);
- openOv('Identiteit',box,'idn');
+ openOv(_d('Identiteit'),box,'idn');
 }
 
 /* message details: receive path through the repeaters */
@@ -1601,15 +1673,15 @@ function kv(box,k,v){
  const b=document.createElement('b');b.textContent=k;d.appendChild(b);const w=document.createElement('span');w.textContent=v;d.appendChild(w);g.appendChild(d);
 }
 function head(box,t){const h=document.createElement('h4');h.textContent=t;box.appendChild(h)}
-function rname(p){return p.n?p.n+(p.a?' (mogelijk)':'')+' · '+p.h:p.h+' · onbekende repeater'}
+function rname(p){return p.n?p.n+(p.a?' '+_d('(mogelijk)'):'')+' · '+p.h:p.h+' · '+_d('onbekende repeater')}
 function pathBox(parts){
  const o=document.createElement('div');o.className='path';
  parts.forEach((t,i)=>{
   if(i){const a=document.createElement('div');a.className='arr';a.textContent='↓';o.appendChild(a)}
   const r=document.createElement('div');r.className='hop'+(i==0||i==parts.length-1?' end':'');
   const k=t.lastIndexOf(' · '),nb=document.createElement('span'),nm=document.createElement('span');
-  const unk=k>0&&t.slice(k+3)==='onbekende repeater';     // unknown repeaters: id only
-  nb.className='nb';nb.textContent=i+1;nm.className='nm';nm.textContent=unk?'Onbekende repeater':k>0?t.slice(0,k):t;
+  const unk=k>0&&t.slice(k+3)===_d('onbekende repeater');     // unknown repeaters: id only
+  nb.className='nb';nb.textContent=i+1;nm.className='nm';nm.textContent=unk?_d('Onbekende repeater'):k>0?t.slice(0,k):t;
   r.appendChild(nb);r.appendChild(nm);
   if(k>0){const d=document.createElement('span');d.className='id';d.textContent=unk?t.slice(0,k):t.slice(k+3);r.appendChild(d)}
   o.appendChild(r);
@@ -1617,13 +1689,13 @@ function pathBox(parts){
  return o;
 }
 function hvList(box,E,mk){   // 'Gehoord via': every repeater a copy came through, nearest first; a tap opens the path (mk gives its steps)
- head(box,'Gehoord via ('+E.length+')');
+ head(box,_d('Gehoord via ({0})',E.length));
  const hs=E.map(e=>({e,hp:e.p.length,l:e.p[e.p.length-1]})).sort((x,y)=>x.hp-y.hp||y.e.snr-x.e.snr),g=document.createElement('div');g.className='hvg';
  hs.forEach(x=>{
   const r=document.createElement('div');r.className='hvr';r.tabIndex=0;r.setAttribute('role','button');
   const t=document.createElement('div');t.className='hvt';
-  const nm=document.createElement('span');nm.className='nm';nm.textContent=x.l?(x.l.n?x.l.n+(x.l.a?' (mogelijk)':''):'Onbekende repeater '+x.l.h):'Direct (geen repeater)';
-  const sp=document.createElement('span');sp.className='hvs';sp.textContent=(x.hp==0?'direct':x.hp==1?'1 sprong':x.hp+' sprongen')+' · SNR '+String(x.e.snr).replace('.',',');
+  const nm=document.createElement('span');nm.className='nm';nm.textContent=x.l?(x.l.n?x.l.n+(x.l.a?' '+_d('(mogelijk)'):''):_d('Onbekende repeater {0}',x.l.h)):_d('Direct (geen repeater)');
+  const sp=document.createElement('span');sp.className='hvs';sp.textContent=(x.hp==0?_d('direct'):x.hp==1?_d('1 sprong'):_d('{0} sprongen',x.hp))+' · SNR '+String(x.e.snr).replace('.',_t('dec'));
   t.appendChild(nm);t.appendChild(sp);r.appendChild(t);
   const bar=document.createElement('div');bar.className='hvb';const f=document.createElement('div');
   f.style.width=Math.max(6,Math.min(100,(x.e.snr+10)*4))+'%';f.style.background=x.e.snr>=5?'#0F6E56':x.e.snr>=0?'#BA7517':'#E24B4A';bar.appendChild(f);r.appendChild(bar);
@@ -1632,50 +1704,50 @@ function hvList(box,E,mk){   // 'Gehoord via': every repeater a copy came throug
   g.appendChild(r);
  });
  box.appendChild(g);
- const hn=document.createElement('p');hn.className='hvh cfh';hn.textContent='Tik op een repeater voor het volledige pad.';box.appendChild(hn);
+ const hn=document.createElement('p');hn.className='hvh cfh';hn.textContent=_d('Tik op een repeater voor het volledige pad.');box.appendChild(hn);
 }
 function lost(box,t){const p=document.createElement('p');p.className='hvh cfh';p.textContent=t;box.appendChild(p)}
 async function showMsg(id){
- const box=document.createElement('div');box.className='msgd';box.textContent='laden...';
- openOv('Bericht',box,'msg');
+ const box=document.createElement('div');box.className='msgd';box.textContent=_d('laden...');
+ openOv(_d('Bericht'),box,'msg');
  try{
   const r=await fetch('/api/msg?i='+id);if(!r.ok)throw 0;
   const j=await r.json();box.innerHTML='';
   const q=document.createElement('div');q.className='quote';q.textContent=j.x;box.appendChild(q);
-  kv(box,'Tijd',fmtFull(j.t));
-  kv(box,'Regio',(j.g===''?'geen (zonder scope)':j.g==='?'?'onbekende regio':j.g)+(j.c?' ('+j.c.toString(16).padStart(4,'0')+')':''));
-  const self=(me||'MC7580')+' (deze node)';
+  kv(box,_d('Tijd'),fmtFull(j.t));
+  kv(box,_d('Regio'),(j.g===''?_d('geen (zonder scope)'):j.g==='?'?_d('onbekende regio'):j.g)+(j.c?' ('+j.c.toString(16).padStart(4,'0')+')':''));
+  const self=(me||'MC7580')+' '+_d('(deze node)');
   if(j.k==0){
-   kv(box,'Hops',j.h==0?'direct ontvangen, geen repeater ertussen':String(j.h));
-   kv(box,'Signaal laatste schakel','SNR '+j.snr+' dB');
+   kv(box,'Hops',j.h==255?_d('via een bekend pad, aantal hops niet te zien'):j.h==0?_d('direct ontvangen, geen repeater ertussen'):String(j.h));
+   kv(box,_d('Signaal laatste schakel'),'SNR '+j.snr+' dB');
    const i=j.x.indexOf(': ');
-   const snd=i>0?j.x.slice(0,i):'afzender';
+   const snd=i>0?j.x.slice(0,i):_d('afzender');
    const old=!j.e.length;   // the other copies are only kept for the last few messages; an older message has just the one path stored with it
-   hvList(box,old?[{p:j.p,snr:j.snr}]:j.e,e=>[snd,...e.p.map(rname),self]);
-   if(old)lost(box,'De andere kopieën van dit bericht zijn niet meer beschikbaar: alleen de eerste is bewaard.');
+   if(j.h!=255)hvList(box,old?[{p:j.p,snr:j.snr}]:j.e,e=>[snd,...e.p.map(rname),self]);   // over a known route there is no path to show
+   if(old&&j.h!=255)lost(box,_d('De andere kopieën van dit bericht zijn niet meer beschikbaar: alleen de eerste is bewaard.'));
   }else{
-   kv(box,'Status',statText(j.s,j.n,j.r,j.f));
+   kv(box,_d('Status'),statText(j.s,j.n,j.r,j.f));
    if(j.e.length){
-    hvList(box,j.e,e=>[self,...e.p.map(rname),'terug bij deze node']);
-    if(j.n>j.e.length)kv(box,'Let op','nog '+(j.n-j.e.length)+' kopie(ën) niet getoond');
-   }else if(j.n>0)kv(box,'Herhaling',j.n+' keer gehoord, details niet meer beschikbaar');
-   else kv(box,'Herhaling','nog niet gehoord');
+    hvList(box,j.e,e=>[self,...e.p.map(rname),_d('terug bij deze node')]);
+    if(j.n>j.e.length)kv(box,_d('Let op'),_d('nog {0} kopie(ën) niet getoond',(j.n-j.e.length)));
+   }else if(j.n>0)kv(box,_d('Herhaling'),_d('{0} keer gehoord, details niet meer beschikbaar',j.n));
+   else kv(box,_d('Herhaling'),_d('nog niet gehoord'));
   }
-  const n=document.createElement('p');n.className='cfh';n.innerHTML='<small>Repeaternamen komen uit adverts die deze node heeft opgevangen; onbekende repeaters tonen alleen hun id.</small>';box.appendChild(n);
+  const n=document.createElement('p');n.className='cfh';n.innerHTML='<small>'+_d('Repeaternamen komen uit adverts die deze node heeft opgevangen; onbekende repeaters tonen alleen hun id.')+'</small>';box.appendChild(n);
   ovHints();   // the details came in after the screen opened: hide the explanations behind the i
- }catch(e){box.textContent='Details niet (meer) beschikbaar: het bericht staat niet meer in het geheugen.'}
+ }catch(e){box.textContent=_d('Details niet (meer) beschikbaar: het bericht staat niet meer in het geheugen.')}
 }
 
 async function save(fd){
  const r=await fetch('/api/settings',{method:'POST',body:new URLSearchParams(fd)});
  if(r.ok){try{localStorage.setItem("dwst_theme",$("f_dark").checked?"dark":"light")}catch(e){}rsScreen()}
- else alert('Opslaan mislukt: '+await r.text());
+ else alert(_t('s.savefail')+': '+await r.text());
 }
 let saving=false;
 $('cfg').onsubmit=async e=>{e.preventDefault();if(!$('rp').hidden)return;   // Enter inside the repeater screens must never save the node settings (that restarts the node)
  if(!lastUp||!stS||saving)return;
  const s=stS,tx=$('f_tx').value.trim();
- if($('f_tx').offsetParent!==null||tx!==String(s.tx)){if(!/^-?\d+$/.test(tx)||+tx<-9||+tx>22){alert('Zendvermogen: een heel getal van -9 tot 22 dBm.');return}}
+ if($('f_tx').offsetParent!==null||tx!==String(s.tx)){if(!/^-?\d+$/.test(tx)||+tx<-9||+tx>22){alert(_t('s.txbad'));return}}
  saving=true;
  try{
   const post=(u,o)=>fetch(u,{method:'POST',body:new URLSearchParams(o)}).then(r=>{if(!r.ok)throw 0});
@@ -1685,10 +1757,11 @@ $('cfg').onsubmit=async e=>{e.preventDefault();if(!$('rp').hidden)return;   // E
   if(s.tx!=null){
    if(tx!==String(s.tx))await cmd('set tx '+tx);
    if($('f_cad').checked!==!!s.cad)await cmd('set cad '+($('f_cad').checked?'on':'off'));
+   if(s.fe!=null&&$('f_fe').checked!==!!s.fe)await cmd('set radio.fem.rxgain '+($('f_fe').checked?'on':'off'));
   }
   if(pushReady)await pgSave();
   if($('pushH').dataset.err==='1')throw 'push';
- }catch(x){saving=false;alert('Opslaan mislukt'+(typeof x==='string'&&x!=='push'?': '+x:'. Controleer de instellingen en probeer het opnieuw.'));return}
+ }catch(x){saving=false;alert(_t('s.savefail')+(typeof x==='string'&&x!=='push'?': '+x:_t('s.savefail2')));return}
  saving=false;save(new FormData($('cfg')))};   // lastUp is only set once the node's status has arrived: never save an empty form
 
 /* channel / region menu: favourites, what has been heard on the radio, and names you chose to listen for.
@@ -1786,13 +1859,13 @@ function fresh(n){
  return n===shownCh&&!isDm()?Math.max(c,unseenHere()):c;
 }
 function chBadge(el,text,n,on){
- el.textContent=text;el.classList.toggle('on',!!on);
+ el.textContent='';const t=document.createElement('span');t.className='cn';t.textContent=text;el.appendChild(t);el.classList.toggle('on',!!on);   // a long name is cut off, never the count behind it
  if(n>0){const b=document.createElement('span');b.className='cb';b.textContent=n>99?'99+':n;el.appendChild(b)}
 }
 const dmFind=id=>dm.c.find(x=>x.id===id&&x.p===0);
 let alias={};try{alias=JSON.parse(localStorage.getItem('dwst_alias')||'{}')||{}}catch(e){alias={}}   // names you gave people: only on this phone
 const dmShow=c=>alias[c.id]||c.n;
-const dmName=id=>{const c=dmFind(id);return c?dmShow(c):'gesprek'};
+const dmName=id=>{const c=dmFind(id);return c?dmShow(c):_d('gesprek')};
 function dmUn(c){return c.ci===undefined||dmr[c.id]===undefined?0:Math.max(0,c.ci-dmr[c.id])}
 function dmUnreadTotal(){return dm.c.reduce((a,c)=>a+(c.p===0?dmUn(c):0),0)}
 function unreadElsewhere(){
@@ -1810,21 +1883,21 @@ function chips(){
  $('seg').classList.toggle('sw',dt==='ch'||dt==='dm');
  $('seg').classList.toggle('sg',!dt);   // in a group: the name and its region share one capsule
  if(dt==='ch'||dt==='dm'){   // list open: two chips, the chosen one in colour, with what is new in each
-  chBadge($('chCh'),'Groepen',groupsUnread(),dt==='ch');
-  chBadge($('chDm'),'Berichten',dmUnreadTotal(),dt==='dm');
+  chBadge($('chCh'),_d('Groepen'),groupsUnread(),dt==='ch');
+  chBadge($('chDm'),_d('Berichten'),dmUnreadTotal(),dt==='dm');
   $('chDm').hidden=false;
  }else{
   $('chDm').hidden=true;
-  const nm=dt=='rg'?'Regio':dmView&&!dt?dmName(dmView):(favs.ch.includes(cur.ch)?'★ ':'')+(cur.ch||'groep');   // the channel or person you are in; "Regio" while that list is open
+  const nm=dt=='rg'?_d('Regio'):dmView&&!dt?dmName(dmView):(favs.ch.includes(cur.ch)?'★ ':'')+(cur.ch||_d('groep'));   // the channel or person you are in; "Regio" while that list is open
   chBadge($('chCh'),nm,0,false);
  }
  {   // the arrow button says how much is waiting elsewhere (all groups and conversations except the one you are in), like Messages
   const n=ddType?0:unreadElsewhere(),bb=$('bk'),old=bb.querySelector('.cb');
   if(n>0){const b=old||bb.appendChild(Object.assign(document.createElement('span'),{className:'cb'}));b.textContent=n>99?'99+':n}else if(old)old.remove();
-  bb.classList.toggle('hn',n>0);bb.setAttribute('aria-label',n>0?'Terug, '+n+' ongelezen':'Groepenlijst');
+  bb.classList.toggle('hn',n>0);bb.setAttribute('aria-label',n>0?_d('Terug, {0} ongelezen',n):_d('Groepenlijst'));
  }
- $('chRg').textContent=((dmView?cur.ds:cur.rg)||'geen scope')+' ▾';
- txt.placeholder='Naar '+(dmView?dmName(dmView):(cur.ch||'de groep'))+'...';   // where your message goes
+ $('chRg').textContent=((dmView?cur.ds:cur.rg)||_d('geen scope'))+' ▾';
+ txt.placeholder=_d('Naar {0}...',(dmView?dmName(dmView):(cur.ch||_d('de groep'))));   // where your message goes
 }
 function setLim(){LIM=dmView?150:Math.max(20,150-nameBytes);chk()}   // a private message has no sender name in front
 function dmMark(){   // what you can see counts as read: the number of messages received at that moment
@@ -1882,7 +1955,7 @@ function locLink(n){
  let o=null;
  try{const q=String(n).trim().toLowerCase();for(const k in adv){const x=adv[k];if(x.y===1&&x.la!=null&&String(x.n).trim().toLowerCase()===q&&(!o||(x.t||0)>(o.t||0)))o=x}}catch(e){return null}
  if(!o)return null;
- const a=document.createElement('a');a.className='loc';a.target='_blank';a.rel='noopener noreferrer';a.title='Locatie op de kaart';a.setAttribute('aria-label','Locatie van '+n+' op de kaart');
+ const a=document.createElement('a');a.className='loc';a.target='_blank';a.rel='noopener noreferrer';a.title=_d('Locatie op de kaart');a.setAttribute('aria-label',_d('Locatie van {0} op de kaart',n));
  a.href='https://www.openstreetmap.org/?mlat='+o.la+'&mlon='+o.lo+'#map=14/'+o.la+'/'+o.lo;
  a.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
  return a;
@@ -1900,13 +1973,12 @@ const AVT={1:'',2:'repeater',3:'room',4:'sensor'};
 async function openAdv(){
  const root=document.createElement('div');root.id='av';
  const chips=document.createElement('div');chips.className='advch';
- const q=document.createElement('input');q.type='search';q.className='nbq';q.placeholder='Filter op naam…';q.autocomplete='off';q.autocapitalize='off';q.setAttribute('aria-label','Filter op naam');
+ const q=document.createElement('input');q.type='search';q.className='nbq';q.placeholder=_d('Filter op naam…');q.autocomplete='off';q.autocapitalize='off';q.setAttribute('aria-label',_d('Filter op naam'));
  const body=document.createElement('div');
  root.appendChild(chips);root.appendChild(q);root.appendChild(body);
- openOv('Adverts',root,'adv');
+ openOv(_d('Adverts'),root,'adv');
  let tab='p',open=null,armed=0;
  const kind=o=>o.y===1?'p':o.y===2?'r':'o';
- const av=n=>{const d=document.createElement('div');d.className='dmav';d.style.setProperty('--h',hue(n));d.textContent=(Array.from(String(n).replace(/^[#@\s]+/,''))[0]||'?').toUpperCase();return d};
  const closeRow=()=>{if(open){open.style.transform='';open=null}};
  const delOne=k=>{advx[k]=Math.floor(Date.now()/1000);delete adv[k];advSave();advxSave();advCount();draw()};
  const swipe=(c,btn)=>{   // a row to the left shows a red Wis button
@@ -1930,7 +2002,7 @@ async function openAdv(){
   open=null;body.innerHTML='';chips.innerHTML='';
   const all=Object.keys(adv);
   const n={p:0,r:0,a:all.length};all.forEach(k=>{const t=kind(adv[k]);if(t==='p')n.p++;else if(t==='r')n.r++});
-  [['p','Mensen',n.p],['r','Repeaters',n.r],['a','Alle',n.a]].forEach(([t,l,c])=>{
+  [['p',_d('Mensen'),n.p],['r','Repeaters',n.r],['a',_d('Alle'),n.a]].forEach(([t,l,c])=>{
    const b=document.createElement('button');b.type='button';b.className='avf'+(tab===t?' on':'');b.textContent=l+' '+c;
    b.onclick=()=>{tab=t;draw()};chips.appendChild(b);
   });
@@ -1941,30 +2013,30 @@ async function openAdv(){
    ks.forEach(k=>{
     const o=adv[k];
     const r=document.createElement('div');r.className='avr';
-    const d=document.createElement('button');d.type='button';d.className='avd';d.textContent='Wis';d.onclick=()=>delOne(k);r.appendChild(d);
+    const d=document.createElement('button');d.type='button';d.className='avd';d.textContent=_d('Wis');d.onclick=()=>delOne(k);r.appendChild(d);
     const c=document.createElement('div');c.className='avc';
-    c.appendChild(av(o.n));
+    c.appendChild(avatar(o.n));
     const b=document.createElement('div');b.className='nbb';
     const a=document.createElement('div');a.className='nbn1';a.textContent=o.n;
     const st=document.createElement('div');st.className='nbs';st.textContent=(o.h===0?'direct':o.h+' hop'+(o.h>1?'s':''))+' · '+(ago(now-(o.t||0))||'zojuist');
     b.appendChild(a);b.appendChild(st);c.appendChild(b);
     if(o.y===1){
-     const bt=document.createElement('button');bt.type='button';bt.className='nbk sc';bt.textContent='Chat';
+     const bt=document.createElement('button');bt.type='button';bt.className='nbk sc';bt.textContent=_d('Chat');
      bt.onclick=async()=>{bt.disabled=true;await dmStart(o.n,k);bt.disabled=false};c.appendChild(bt);
     }else{const tg=document.createElement('span');tg.className='avt';tg.textContent=AVT[o.y]||'overig';c.appendChild(tg)}
     r.appendChild(c);g.appendChild(r);swipe(c,d);
    });
   }else{
    const e=document.createElement('div');e.className='nbt';
-   e.textContent=all.length?'Niets gevonden met dit filter.':'Nog geen adverts. Zodra je node er een hoort, staat die hier.';body.appendChild(e);
+   e.textContent=all.length?_d('Niets gevonden met dit filter.'):_d('Nog geen adverts. Zodra je node er een hoort, staat die hier.');body.appendChild(e);
   }
   const t=document.createElement('div');t.className='nbt';
-  t.textContent='Deze adverts bewaart je telefoon (maximaal 200), ook als de node herstart. Veeg een regel naar links om hem te verwijderen. De node zelf onthoudt alleen de laatste adverts in het werkgeheugen.';
+  t.textContent=_d('Deze adverts bewaart je telefoon (maximaal 200), ook als de node herstart. Veeg een regel naar links om hem te verwijderen. De node zelf onthoudt alleen de laatste adverts in het werkgeheugen.');
   body.appendChild(t);
   const w=document.createElement('button');w.type='button';w.className='avw';
-  w.innerHTML='<b>Alle adverts wissen</b><small>alleen op deze telefoon</small>';
+  w.innerHTML='<b>'+_d('Alle adverts wissen')+'</b><small>'+_d('alleen op deze telefoon')+'</small>';
   w.onclick=()=>{
-   if(Date.now()-armed>4000){armed=Date.now();w.classList.add('arm');w.querySelector('b').textContent='Tik nogmaals om alles te wissen';return}
+   if(Date.now()-armed>4000){armed=Date.now();w.classList.add('arm');w.querySelector('b').textContent=_d('Tik nogmaals om alles te wissen');return}
    advz=Math.floor(Date.now()/1000);adv={};advSave();advxSave();advCount();draw();
   };
   body.appendChild(w);
@@ -1991,45 +2063,49 @@ async function cardFetch(){   // our own advert as text: the node makes it in it
 }
 function showCard(hex){   // the phone refused to copy by itself: show the link, a long press selects it
  const root=document.createElement('div');root.className='ngf';root.style.cssText='display:block';
- const t=document.createElement('div');t.className='nbt';t.textContent='Houd je vinger in het veld, kies Selecteer alles en dan Kopieer. Plak de link in de MeshCore-app, of bij Nieuw bericht hier.';
+ const t=document.createElement('div');t.className='nbt';t.textContent=_d('Houd je vinger in het veld, kies Selecteer alles en dan Kopieer. Plak de link in de MeshCore-app, of bij Nieuw bericht hier.');
  const a=document.createElement('textarea');a.readOnly=true;a.value='meshcore://'+hex;a.rows=8;a.style.cssText='width:100%;font:13px/1.35 ui-monospace,Menlo,monospace;margin-top:10px';a.onfocus=()=>a.select();
- root.appendChild(t);root.appendChild(a);openOv('Mijn contactlink',root,'adv');setTimeout(()=>{a.focus();a.select()},80);
+ root.appendChild(t);root.appendChild(a);openOv(_d('Mijn contactlink'),root,'adv');setTimeout(()=>{a.focus();a.select()},80);
 }
 let advAuto=0;
 function advAutoSend(){if(Date.now()-advAuto<60000)return;advAuto=Date.now();sendAdv()}   // a new conversation: send ours along, so the other side can answer (at most once a minute: it costs airtime)
 function openNewGrp(){   // a new group: type the name, the # comes by itself
  const root=document.createElement('div');root.id='ng';
  const f=document.createElement('form');f.className='ngf';
- const i=document.createElement('input');i.className='nbq';i.placeholder='Naam, bv. test';i.autocapitalize='off';i.autocomplete='off';i.setAttribute('aria-label','Naam van de groep');
- const g=document.createElement('button');g.type='submit';g.className='nbk';g.textContent='Ga';
+ const i=document.createElement('input');i.className='nbq';i.placeholder=_d('Naam, bv. test');i.autocapitalize='off';i.autocomplete='off';i.setAttribute('aria-label',_d('Naam van de groep'));
+ const g=document.createElement('button');g.type='submit';g.className='nbk';g.textContent=_d('Ga');
  f.appendChild(i);f.appendChild(g);root.appendChild(f);
  const t=document.createElement('div');t.className='nbt';root.appendChild(t);
- const hint=()=>{const n=normN('ch',i.value);t.textContent=n?'De groep wordt: '+n:'Een groep is een naam waar je met je radio op meeluistert en in schrijft. Het # komt er vanzelf voor. Een geheime sleutel stel je daarna in via het pijltje achter de groep.'};
+ const hint=()=>{const n=normN('ch',i.value);t.textContent=n?_d('De groep wordt: {0}',n):_d('Een groep is een naam waar je met je radio op meeluistert en in schrijft. Het # komt er vanzelf voor. Een geheime sleutel stel je daarna in via het pijltje achter de groep.')};
  i.oninput=hint;hint();
  f.onsubmit=e=>{e.preventDefault();const n=normN('ch',i.value);if(!n)return;closeOv();closeDD();doSwitch('ch',n,true)};
- openOv('Nieuwe groep',root,'ngrp');
+ openOv(_d('Nieuwe groep'),root,'ngrp');
  setTimeout(()=>i.focus(),50);
 }
 function pathText(c){   // the route to this person that the node has learned (hash bytes of the repeaters, in order)
- if(c.pl===undefined)return 'Onbekend (deze node geeft de route nog niet door)';
- if(c.pl===255)return 'Nog geen route bekend. Het eerste bericht gaat als flood; zodra de ander antwoordt, leert je node de route.';
+ if(c.pl===undefined)return _d('Onbekend (deze node geeft de route nog niet door)');
+ if(c.pl===255)return _d('Nog geen route bekend. Het eerste bericht gaat als flood; zodra de ander antwoordt, leert je node de route.');
  const hops=c.pl&63,hs=(c.pl>>6)+1;
- if(!hops)return 'Direct, zonder repeaters';
- return hops+(hops===1?' repeater':' repeaters')+' tussen deze node en de ander.';
+ if(!hops)return _d('Direct, zonder repeaters');
+ return (hops===1?_d('{0} repeater tussen deze node en de ander.',hops):_d('{0} repeaters tussen deze node en de ander.',hops));
 }
 function pathSteps(c){   // the learned route as the steps of the details screen: this node, every repeater (name · id), the contact; null = no route to draw
  if(c.pl===undefined||c.pl===255)return null;
  const hops=c.pl&63,hs=(c.pl>>6)+1;
  if(!hops)return null;
- const hx=String(c.pp||'').toLowerCase(),parts=[(me||'MC7580')+' (deze node)'];
+ const hx=String(c.pp||'').toLowerCase(),parts=[(me||'MC7580')+' '+_d('(deze node)')];
  for(let i=0;i<hops;i++){
   const h=hx.substr(i*hs*2,hs*2),m=Object.keys(adv).filter(k=>k.toLowerCase().startsWith(h)),rp=m.filter(k=>adv[k].y===2);
   const k=rp.length===1?rp[0]:m.length===1?m[0]:'';
-  parts.push(k?adv[k].n+' · '+h:h+' · onbekende repeater');
+  parts.push(k?adv[k].n+' · '+h:h+' · '+_d('onbekende repeater'));
  }
  parts.push(dmShow(c));
  return parts;
 }
+function cpFb(b,ok,m){   // feedback on the button itself: green "Gekopieerd ✓" for 2 s; only a failure gets a line of text
+ const t0=b.dataset.t0||b.textContent;b.dataset.t0=t0;clearTimeout(b._ft);
+ if(ok){b.textContent=_d('Gekopieerd ✓');b.style.color='#2e9e5b'}else if(m)m.textContent=_d('Selecteer de tekst en kopieer hem zelf.');
+ b._ft=setTimeout(()=>{b.textContent=t0;b.style.color=''},2000)}
 async function copyTxt(t){   // true = copied. navigator.clipboard only works on https; this node is plain http, so the fallback is the normal way
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
@@ -2043,47 +2119,47 @@ async function openDmInfo(id){   // tap the name in a conversation: who is this,
  const hd=document.createElement('div');hd.className='dih';
  const av=document.createElement('div');av.className='dmav';av.style.setProperty('--h',hue(c.n));
  const h2=document.createElement('h2');
- const paint=()=>{h2.textContent=dmShow(c);av.textContent=(Array.from(dmShow(c).replace(/^[#@\s]+/,''))[0]||'?').toUpperCase();sub.textContent=alias[c.id]?'Naam in het mesh: '+c.n:''};
+ const paint=()=>{h2.textContent=dmShow(c);av.textContent=initial(dmShow(c));sub.textContent=alias[c.id]?(_d('Naam in het mesh: {0}',c.n)):''};
  const sub=document.createElement('div');sub.className='dis';
  hd.appendChild(av);hd.appendChild(h2);hd.appendChild(sub);root.appendChild(hd);paint();
  const lab=t=>{const d=document.createElement('div');d.className='gl2';d.textContent=t;root.appendChild(d)};
- lab('Naam voor jezelf');
+ lab(_d('Naam voor jezelf'));
  const row=document.createElement('div');row.className='dirow';
- const inp=document.createElement('input');inp.value=alias[c.id]||'';inp.placeholder=c.n;inp.maxLength=32;inp.autocomplete='off';inp.setAttribute('aria-label','Naam voor jezelf');
- const sv=document.createElement('button');sv.type='button';sv.className='nbk';sv.textContent='Bewaar';
+ const inp=document.createElement('input');inp.value=alias[c.id]||'';inp.placeholder=c.n;inp.maxLength=32;inp.autocomplete='off';inp.setAttribute('aria-label',_d('Naam voor jezelf'));
+ const sv=document.createElement('button');sv.type='button';sv.className='nbk';sv.textContent=_d('Bewaar');
  sv.onclick=()=>{
   const v=inp.value.trim();
   if(v)alias[c.id]=v.slice(0,32);else delete alias[c.id];
   try{localStorage.setItem('dwst_alias',JSON.stringify(alias))}catch(e){}
-  paint();chips();if(ddType)buildDD();sv.textContent='Bewaard ✓';setTimeout(()=>{sv.textContent='Bewaar'},1800);
+  paint();chips();if(ddType)buildDD();sv.textContent=_d('Bewaard ✓');setTimeout(()=>{sv.textContent=_d('Bewaar')},1800);
  };
  row.appendChild(inp);row.appendChild(sv);root.appendChild(row);
- const nt=document.createElement('div');nt.className='nbt cfh';nt.textContent='Alleen op deze telefoon; de ander ziet niets. Leeg laten zet de oorspronkelijke naam terug.';root.appendChild(nt);
- lab('Publieke sleutel');
+ const nt=document.createElement('div');nt.className='nbt cfh';nt.textContent=_d('Alleen op deze telefoon; de ander ziet niets. Leeg laten zet de oorspronkelijke naam terug.');root.appendChild(nt);
+ lab(_d('Publieke sleutel'));
  const kc=document.createElement('div');kc.className='dic';
  const kt=document.createElement('div');kt.className='dik';kt.textContent=c.k||'';kc.appendChild(kt);root.appendChild(kc);
- const cp=document.createElement('button');cp.type='button';cp.className='dibtn';cp.textContent='Kopieer sleutel';
- cp.onclick=async()=>{cp.textContent=(await copyTxt(c.k||''))?'Gekopieerd ✓':'Kopiëren lukt niet; houd de tekst ingedrukt';setTimeout(()=>{cp.textContent='Kopieer sleutel'},2200)};
+ const cp=document.createElement('button');cp.type='button';cp.className='dibtn';cp.textContent=_d('Kopieer sleutel');
+ cp.onclick=async()=>{cp.textContent=(await copyTxt(c.k||''))?_d('Gekopieerd ✓'):_d('Kopiëren lukt niet; houd de tekst ingedrukt');setTimeout(()=>{cp.textContent=_d('Kopieer sleutel')},2200)};
  root.appendChild(cp);
  lab('Route');
  const ps=pathSteps(c);
  if(ps){const w=document.createElement('div');w.className='msgd';const g=document.createElement('div');g.className='hvg';g.appendChild(pathBox(ps));w.appendChild(g);root.appendChild(w)}
  const rc=document.createElement('div');rc.className=ps?'nbt':'dic';rc.textContent=pathText(c);root.appendChild(rc);
- lab('Gesprek');
- const gc=document.createElement('div');gc.className='dic';gc.textContent=(c.c||0)+((c.c||0)===1?' bericht':' berichten')+' in het geheugen van je node.';root.appendChild(gc);
- const gh=document.createElement('div');gh.className='nbt cfh';gh.textContent='Op deze telefoon blijven ze bewaard.';root.appendChild(gh);
- const dl=document.createElement('button');dl.type='button';dl.className='dibtn red';dl.textContent='Gesprek verwijderen';
+ lab(_d('Gesprek'));
+ const gc=document.createElement('div');gc.className='dic';gc.textContent=((c.c||0)===1?_d('{0} bericht in het geheugen van je node.',(c.c||0)):_d('{0} berichten in het geheugen van je node.',(c.c||0)));root.appendChild(gc);
+ const gh=document.createElement('div');gh.className='nbt cfh';gh.textContent=_d('Op deze telefoon blijven ze bewaard.');root.appendChild(gh);
+ const dl=document.createElement('button');dl.type='button';dl.className='dibtn red';dl.textContent=_d('Gesprek verwijderen');
  let armed=false;
- dl.onclick=()=>{if(!armed){armed=true;dl.textContent='Tik nogmaals om te verwijderen';setTimeout(()=>{armed=false;dl.textContent='Gesprek verwijderen'},3000);return}closeOv();dmDel(c)};
+ dl.onclick=()=>{if(!armed){armed=true;dl.textContent=_d('Tik nogmaals om te verwijderen');setTimeout(()=>{armed=false;dl.textContent=_d('Gesprek verwijderen')},3000);return}closeOv();dmDel(c)};
  root.appendChild(dl);
- openOv('Contact',root,'dminfo');
+ openOv(_d('Contact'),root,'dminfo');
 }
 async function dmStart(name,key){   // a person whose key we have: make the conversation and open it
  let id='';
  try{
   const r=await fetch('/api/conv',{method:'POST',body:new URLSearchParams({op:'add',n:name,k:key})});
   const t=await r.text();if(!r.ok){alert(t);return}id=t.trim();advAutoSend();
- }catch(e){alert('Geen verbinding met de node');return}
+ }catch(e){alert(_t('e.noconn2'));return}
  for(let i=0;i<10;i++){await dmLoad();if(dmFind(id))break;await new Promise(r=>setTimeout(r,350))}   // the node takes it up in its next round
  closeOv();
  if(dmFind(id)){closeDD();openDm(id)}else if(ddType!=='dm')openDD('dm');
@@ -2093,24 +2169,23 @@ async function dmCatch(name){   // no key yet: the node waits for an advert with
   const r=await fetch('/api/conv',{method:'POST',body:new URLSearchParams({op:'add',n:name})});
   if(!r.ok){alert(await r.text());return}
   advAutoSend();
- }catch(e){alert('Geen verbinding met de node');return}
+ }catch(e){alert(_t('e.noconn2'));return}
  closeOv();if(ddType!=='dm')openDD('dm');setTimeout(dmLoad,600);setTimeout(dmLoad,1800);
 }
 async function openNew(){
  const root=document.createElement('div');root.id='nb';
- const q=document.createElement('input');q.type='search';q.className='nbq';q.placeholder='Zoek een naam…';q.autocomplete='off';q.autocapitalize='off';q.setAttribute('aria-label','Zoek een naam');
+ const q=document.createElement('input');q.type='search';q.className='nbq';q.placeholder=_d('Zoek een naam…');q.autocomplete='off';q.autocapitalize='off';q.setAttribute('aria-label',_d('Zoek een naam'));
  const body=document.createElement('div');
  root.appendChild(q);root.appendChild(body);
- openOv('Nieuw bericht',root,'dmnew');
- const av=n=>{const d=document.createElement('div');d.className='dmav';d.style.setProperty('--h',hue(n));d.textContent=(Array.from(n.replace(/^[#@\s]+/,''))[0]||'?').toUpperCase();return d};
+ openOv(_d('Nieuw bericht'),root,'dmnew');
  const rowOf=(g,n,key,sub)=>{
   const r=document.createElement('div');r.className='nbr';
-  r.appendChild(av(n));
+  r.appendChild(avatar(n));
   const b=document.createElement('div');b.className='nbb';
   const a=document.createElement('div');a.className='nbn1';a.textContent=n;
-  const st=document.createElement('div');st.className='nbs '+(key?'ok':'no');st.textContent=(key?'● ':'○ ')+(sub||(key?'advert bekend':'nog geen advert'));
+  const st=document.createElement('div');st.className='nbs '+(key?'ok':'no');st.textContent=(key?'● ':'○ ')+(sub||(key?_d('advert bekend'):_d('nog geen advert')));
   b.appendChild(a);b.appendChild(st);r.appendChild(b);
-  const k=document.createElement('button');k.type='button';k.className='nbk'+(key?'':' sc');k.textContent='Chat';
+  const k=document.createElement('button');k.type='button';k.className='nbk'+(key?'':' sc');k.textContent=_d('Chat');
   k.onclick=async()=>{k.disabled=true;if(key)await dmStart(n,key);else await dmCatch(n);k.disabled=false};
   r.appendChild(k);g.appendChild(r);
  };
@@ -2121,12 +2196,12 @@ async function openNew(){
   list.forEach(f=>f(g));
  };
  const man=document.createElement('div');man.className='nbman';   // name + public key by hand: for when an advert never arrives (filters, or it only travels a few hops)
- const mh=document.createElement('button');mh.type='button';mh.innerHTML='<span><b>Naam en sleutel invoeren</b><small>als een advert niet aankomt</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+ const mh=document.createElement('button');mh.type='button';mh.innerHTML='<span><b>'+_d('Naam en sleutel invoeren')+'</b><small>'+_d('als een advert niet aankomt')+'</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
  const mb=document.createElement('div');mb.className='mb';mb.hidden=true;
- const mn=document.createElement('input');mn.type='text';mn.placeholder='Naam';mn.maxLength=31;mn.autocomplete='off';mn.autocapitalize='off';mn.setAttribute('aria-label','Naam');
- const mk=document.createElement('textarea');mk.placeholder='Publieke sleutel (64 tekens), of plak een meshcore://-link';mk.autocomplete='off';mk.autocapitalize='off';mk.spellcheck=false;mk.setAttribute('aria-label','Publieke sleutel');
+ const mn=document.createElement('input');mn.type='text';mn.placeholder=_d('Naam');mn.maxLength=31;mn.autocomplete='off';mn.autocapitalize='off';mn.setAttribute('aria-label',_d('Naam'));
+ const mk=document.createElement('textarea');mk.placeholder=_d('Publieke sleutel (64 tekens), of plak een meshcore://-link');mk.autocomplete='off';mk.autocapitalize='off';mk.spellcheck=false;mk.setAttribute('aria-label',_d('Publieke sleutel'));
  const mi=document.createElement('div');mi.className='nbt';
- const mg=document.createElement('button');mg.type='button';mg.className='nbk';mg.textContent='Chat';
+ const mg=document.createElement('button');mg.type='button';mg.className='nbk';mg.textContent=_d('Chat');
  mb.appendChild(mn);mb.appendChild(mk);mb.appendChild(mi);mb.appendChild(mg);man.appendChild(mh);man.appendChild(mb);
  const mkv=()=>mk.value.replace(/\s+/g,'').toLowerCase();
  const mcLink=v=>{   // a MeshCore contact link: meshcore://contact/add?name=..&public_key=.. , or meshcore://<hex> (the advert of that contact)
@@ -2148,7 +2223,7 @@ async function openNew(){
  };
  const mup=()=>{
   const k=mkv(),n=mn.value.trim(),bad=k&&!/^[0-9a-f]*$/.test(k);
-  mi.textContent=bad?'De sleutel mag alleen 0-9 en a-f bevatten.':k.length+' van 64 tekens. Plak de meshcore://-link van de ander (Delen in de MeshCore-app), of de losse sleutel: die staat bij hem onder Instellingen, bij het sleutel-icoon naast de naam.';
+  mi.textContent=bad?_d('De sleutel mag alleen 0-9 en a-f bevatten.'):_d('{0} van 64 tekens. Plak de meshcore://-link van de ander (Delen in de MeshCore-app), of de losse sleutel: die staat bij hem onder Instellingen, bij het sleutel-icoon naast de naam.',k.length);
   mg.disabled=!(n&&new TextEncoder().encode(n).length<=31&&/^[0-9a-f]{64}$/.test(k));
  };
  mn.oninput=mup;
@@ -2163,24 +2238,24 @@ async function openNew(){
   const seenN=new Set(),have=[],none=[];
   names.filter(n=>n&&n!==me&&!hasConv(n)&&(!f||n.toLowerCase().includes(f))).forEach(n=>{
    seenN.add(n.toLowerCase());const a=advByName(n);
-   if(a)have.push(g=>rowOf(g,n,a.k,'advert bekend · '+ago(now-a.t)));else none.push(g=>rowOf(g,n,'',''));
+   if(a)have.push(g=>rowOf(g,n,a.k,_d('advert bekend · {0}',ago(now-a.t))));else none.push(g=>rowOf(g,n,'',''));
   });
   const ads=Object.keys(adv).filter(k=>{const o=adv[k];return o.y===1&&o.n!==me&&!seenN.has(String(o.n).toLowerCase())&&!hasConv(o.n)&&(!f||String(o.n).toLowerCase().includes(f))}).sort((a,b)=>(adv[b].t||0)-(adv[a].t||0));
   const dedup=[],dn=new Set();ads.forEach(k=>{const n=String(adv[k].n).toLowerCase();if(!dn.has(n)){dn.add(n);dedup.push(k)}});
-  dedup.slice(0,20).forEach(k=>have.push(g=>rowOf(g,adv[k].n,k,'advert bekend · '+ago(now-adv[k].t))));
-  sec('Advert ontvangen',have);
-  sec('Nog geen advert',none);
+  dedup.slice(0,20).forEach(k=>have.push(g=>rowOf(g,adv[k].n,k,_d('advert bekend · {0}',ago(now-adv[k].t)))));
+  sec(_d('Advert ontvangen'),have);
+  sec(_d('Nog geen advert'),none);
   const typed=q.value.trim();
   if(typed&&typed.length<=31&&!have.length&&!none.length&&!hasConv(typed)){
-   const h=document.createElement('div');h.className='nbh';h.textContent='Niet gevonden';body.appendChild(h);
+   const h=document.createElement('div');h.className='nbh';h.textContent=_d('Niet gevonden');body.appendChild(h);
    const g=document.createElement('div');g.className='nbg';body.appendChild(g);
    rowOf(g,typed,'','');
   }
   if(!have.length&&!none.length&&!typed){
-   const e=document.createElement('div');e.className='nbt';e.textContent='Er zijn nog geen namen om uit te kiezen. Zodra je node iemand in een groep of via een advert hoort, staat die hier. Je kunt ook hierboven een naam typen.';body.appendChild(e);
+   const e=document.createElement('div');e.className='nbt';e.textContent=_d('Er zijn nog geen namen om uit te kiezen. Zodra je node iemand in een groep of via een advert hoort, staat die hier. Je kunt ook hierboven een naam typen.');body.appendChild(e);
   }
   const t=document.createElement('div');t.className='nbt';
-  t.innerHTML='<b>Zo werkt het:</b> je kunt pas schrijven als jullie allebei elkaars advert hebben. Staat er nog geen advert bij, dan kun je toch op Chat tikken: je node wacht dan tot die persoon een advert stuurt. Jouw advert sturen we automatisch mee. Komt een advert niet aan, bijvoorbeeld door filters of omdat hij maar een paar hops ver komt, voer dan hierboven naam en sleutel zelf in.';
+  t.innerHTML='<b>'+_d('Zo werkt het:')+'</b> '+_d('je kunt pas schrijven als jullie allebei elkaars advert hebben. Staat er nog geen advert bij, dan kun je toch op Chat tikken: je node wacht dan tot die persoon een advert stuurt. Jouw advert sturen we automatisch mee. Komt een advert niet aan, bijvoorbeeld door filters of omdat hij maar een paar hops ver komt, voer dan hierboven naam en sleutel zelf in.');
   body.appendChild(t);
  };
  q.oninput=draw;
@@ -2193,8 +2268,8 @@ function dmWhen(t){
  const d=new Date(t*1000),n=new Date(),y=new Date(n),k=x=>x.getFullYear()*400+x.getMonth()*32+x.getDate();
  y.setDate(n.getDate()-1);
  if(k(d)===k(n))return hmT(t);
- if(k(d)===k(y))return 'gisteren';
- return n-d<6*864e5?d.toLocaleDateString('nl-NL',{weekday:'short'}):d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+ if(k(d)===k(y))return _d('gisteren');
+ return n-d<6*864e5?d.toLocaleDateString(LOCALE(),{weekday:'short'}):d.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'});
 }
 function setDmView(id){
  dmView=id;document.body.classList.toggle('dmv',!!id);setLim();chips();
@@ -2209,7 +2284,7 @@ function leaveDm(){
 }
 async function dmDel(c){
  try{const r=await fetch('/api/conv',{method:'POST',body:new URLSearchParams(c.id?{op:'del',id:c.id}:{op:'del',n:c.n})});if(!r.ok)throw new Error(await r.text())}
- catch(e){alert(e.message||'Verwijderen mislukt');return}
+ catch(e){alert(e.message||_d('Verwijderen mislukt'));return}
  dm.c=dm.c.filter(x=>x!==c);delete dmr[c.id];if(alias[c.id]){delete alias[c.id];try{localStorage.setItem('dwst_alias',JSON.stringify(alias))}catch(e){}}delete rm['@'+c.id];delete hist['@'+c.id];
  try{localStorage.removeItem('dwst.h.@'+c.id)}catch(e){}   // the copy on this phone goes too
  try{localStorage.setItem('dwst_dmr',JSON.stringify(dmr))}catch(e){}
@@ -2229,8 +2304,8 @@ const dmMode=()=>wide()?wideDm:ddType==='dm';
 function dmTabs(dd){   // laptop: the two lists share the left column, so the choice sits at the top of it
  const bar=document.createElement('div');bar.className='dmtabs';
  const mk=(txt,n,on,f)=>{const b=document.createElement('button');b.type='button';b.className='dmtab'+(on?' on':'');chBadge(b,txt,n,false);b.classList.toggle('on',on);b.onclick=f;return b};
- bar.appendChild(mk('Groepen',groupsUnread(),!wideDm,()=>{if(wideDm){wideDm=false;infoOpen=null;dmInfo='';buildDD()}}));
- bar.appendChild(mk('Berichten',dmUnreadTotal(),wideDm,()=>{if(!wideDm){wideDm=true;infoOpen=null;dmInfo='';buildDD();refreshSeen()}}));
+ bar.appendChild(mk(_d('Groepen'),groupsUnread(),!wideDm,()=>{if(wideDm){wideDm=false;infoOpen=null;dmInfo='';buildDD()}}));
+ bar.appendChild(mk(_d('Berichten'),dmUnreadTotal(),wideDm,()=>{if(!wideDm){wideDm=true;infoOpen=null;dmInfo='';buildDD();refreshSeen()}}));
  const w=document.createElement('div');w.className='dmtw';w.appendChild(bar);dd.insertBefore(w,dd.firstChild);   // the tabs stay put, only the list under them scrolls
 }
 function switchDD(t){   // phone: from the group list to the message list and back, without closing the sheet
@@ -2240,7 +2315,7 @@ function switchDD(t){   // phone: from the group list to the message list and ba
  ddTouched=false;chips();buildDD();$('dd').scrollTop=0;refreshSeen();
 }
 function advRows(dd){   // adverts live under the conversations: send yours, look at the ones this phone has heard
- const h=document.createElement('div');h.className='ddh glh';h.appendChild(document.createElement('span')).textContent='Adverts';dd.appendChild(h);
+ const h=document.createElement('div');h.className='ddh glh';h.appendChild(document.createElement('span')).textContent=_d('Adverts');dd.appendChild(h);
  const g=document.createElement('div');g.className='ddg';dd.appendChild(g);
  const row=(label,fn,cnt)=>{
   const r=document.createElement('div');r.className='ddr';
@@ -2250,103 +2325,109 @@ function advRows(dd){   // adverts live under the conversations: send yours, loo
   if(cnt){const c=document.createElement('span');c.innerHTML=CHEV_IC;c.style.cssText='color:var(--mut);display:flex;transform:rotate(-90deg)';b.appendChild(c)}
   b.onclick=()=>fn(b,s);r.appendChild(b);g.appendChild(r);
  };
- row('Mijn advert versturen',async(b,s)=>{b.disabled=true;s.textContent=(await sendAdv())?'Verstuurd ✓':'Mislukt';setTimeout(()=>{s.textContent='';b.disabled=false},3000)},false);
- row('Mijn contactlink kopiëren',async(b,s)=>{
+ row(_d('Mijn advert versturen'),async(b,s)=>{b.disabled=true;s.textContent=(await sendAdv())?_d('Verstuurd ✓'):_d('Mislukt');setTimeout(()=>{s.textContent='';b.disabled=false},3000)},false);
+ row(_d('Mijn contactlink kopiëren'),async(b,s)=>{
   b.disabled=true;
   let hex=cardHex&&Date.now()-cardT<600000?cardHex:'',ok=false;
   if(hex)ok=await copyTxt('meshcore://'+hex);   // ready already: copied inside the tap, which iOS insists on
   else{s.textContent='…';await cardFetch();hex=cardHex;if(hex)ok=await copyTxt('meshcore://'+hex)}
   if(hex&&!ok)showCard(hex);
-  s.textContent=ok?'Gekopieerd ✓':hex?'':'Mislukt';setTimeout(()=>{s.textContent='';b.disabled=false},3000);
+  s.textContent=ok?_d('Gekopieerd ✓'):hex?'':_d('Mislukt');setTimeout(()=>{s.textContent='';b.disabled=false},3000);
  },false);
- row('Adverts bekijken',()=>{if(!ovOpen)ovBack=ddType||'';openAdv()},true);
+ row(_d('Adverts bekijken'),()=>{if(!ovOpen)ovBack=ddType||'';openAdv()},true);
  advCount();
  if((!cardHex||Date.now()-cardT>300000)&&Date.now()-cardTry>60000)cardFetch();   // have it ready before the tap
- const n=document.createElement('div');n.className='ddf';n.textContent='Met een advert kunnen anderen jouw naam en sleutel vinden, en alleen dan kunnen ze je een privébericht sturen. Bij een nieuw gesprek sturen we hem automatisch mee.';dd.appendChild(n);n.style.display='none';return n;   // shown with the (i) at the top of the list
+ const n=document.createElement('div');n.className='ddf';n.textContent=_d('Met een advert kunnen anderen jouw naam en sleutel vinden, en alleen dan kunnen ze je een privébericht sturen. Bij een nieuw gesprek sturen we hem automatisch mee.');dd.appendChild(n);n.style.display='none';return n;   // shown with the (i) at the top of the list
 }
 function buildDm(dd){
  const keep=dd.scrollTop;
  dd.innerHTML='';
- const h=document.createElement('div');h.className='ddh glh';h.appendChild(document.createElement('span')).textContent='Gesprekken';
- const nb=document.createElement('button');nb.type='button';nb.className='dmnew';nb.textContent='+ Nieuw bericht';nb.onclick=openNew;const hr=document.createElement('span');hr.className='hr';hr.appendChild(nb);h.appendChild(hr);dd.appendChild(h);
- const cs=dm.c.filter(c=>c.p===0).sort((a,b)=>(b.t||0)-(a.t||0));
+ const h=document.createElement('div');h.className='ddh glh';h.appendChild(document.createElement('span')).textContent=_d('Gesprekken');
+ const nb=document.createElement('button');nb.type='button';nb.className='dmnew';nb.textContent=_d('+ Nieuw bericht');nb.onclick=openNew;const hr=document.createElement('span');hr.className='hr';hr.appendChild(nb);h.appendChild(hr);dd.appendChild(h);
+ const chev=key=>{   // the chevron of a row: opens and closes its menu (key = the conversation, or w:name while waiting)
+  const x=document.createElement('button');x.type='button';x.className='dds chev'+(dmInfo===key?' open':'');x.setAttribute('aria-label',_d('Instellingen van dit gesprek'));x.innerHTML=CHEV_IC;x.style.color='var(--mut)';
+  x.onclick=()=>{dmInfo=dmInfo===key?'':key;dmArm=0;buildDD()};
+  return x;
+ };
+ const panel=(c,label,armLabel,text,withPush)=>{   // the menu under a row: (push switch), a delete button that needs two taps, a note
+  const ex=document.createElement('div');ex.className='ddx';const ei=document.createElement('div');ei.className='ddxi';ex.appendChild(ei);
+  const d=document.createElement('button');d.type='button';d.className='dmdel';d.textContent=label;
+  d.onclick=()=>{
+   if(Date.now()-dmArm>4000){dmArm=Date.now();d.classList.add('arm');d.textContent=armLabel;return}
+   dmDel(c);
+  };
+  if(withPush){   // same place and look as the group menu: notifications in this browser, and push for this conversation, each on or off
+   const pg=document.createElement('div');pg.className='grp';
+   const nr=document.createElement('div');nr.className='shr';
+   nr.appendChild(document.createElement('span')).textContent=_d('Meldingen');
+   const nl=document.createElement('label');nl.className='sw';const ni=document.createElement('input');ni.type='checkbox';ni.checked=!ntMuted('@'+c.id);nl.appendChild(ni);nl.appendChild(document.createElement('span')).className='sl';
+   nr.appendChild(nl);pg.appendChild(nr);
+   ni.onchange=()=>{ntMute('@'+c.id,!ni.checked);ntInit=false;ntCheck()};
+   ei.appendChild(pg);
+  }
+  if(withPush&&push.on){
+   const pg=document.createElement('div');pg.className='grp';const pr=document.createElement('div');pr.className='shr';
+   pr.appendChild(document.createElement('span')).textContent='Push';
+   const pl=document.createElement('label');pl.className='sw';const pi=document.createElement('input');pi.type='checkbox';pi.checked=('@'+c.id in push.g?push.g['@'+c.id]:1)!==0;pl.appendChild(pi);pl.appendChild(document.createElement('span')).className='sl';
+   pr.appendChild(pl);pg.appendChild(pr);ei.appendChild(pg);
+   pi.onchange=async()=>{const v=pi.checked?1:0;try{const r=await fetch('/api/pushmode',{method:'POST',body:new URLSearchParams({k:'@'+c.id,m:String(v)})});if(!r.ok)throw 0;push.g['@'+c.id]=v}catch(e){pi.checked=!v}};
+  }
+  ei.appendChild(d);
+  const nt=document.createElement('div');nt.className='dmnote';nt.textContent=text;ei.appendChild(nt);
+  return ex;
+ };
+ const hl=c=>{const a=histGet('@'+c.id);return a.length?a[a.length-1]:null};   // the node forgets messages at a restart; this phone keeps a copy, so the list can still show the last one
+ const ht=c=>c.t||(hl(c)||{}).t||0;
+ const cs=dm.c.filter(c=>c.p===0).sort((a,b)=>ht(b)-ht(a));
  if(cs.length){
   const g=document.createElement('div');g.className='ddg';dd.appendChild(g);
   cs.forEach(c=>{
    const r=document.createElement('div');r.className='ddr dmrow'+(c.id===dmView?' cur':'');r.style.setProperty('--h',hue(c.n));
    const b=document.createElement('button');b.type='button';b.className='ddp dmp';
-   const av=document.createElement('div');av.className='dmav';av.textContent=(Array.from(dmShow(c).replace(/^[#@\s]+/,''))[0]||'?').toUpperCase();
+   const av=document.createElement('div');av.className='dmav';av.textContent=initial(dmShow(c));
    const bd=document.createElement('div');bd.className='dmb';
    const nm=document.createElement('div');nm.className='dmn';nm.textContent=dmShow(c);
    const px=document.createElement('div');px.className='dmx';
-   px.textContent=c.lx!==undefined&&(c.lx||c.l)?(c.lk===1?(c.lf?'Mislukt: ':c.ls>=2?'✓✓ ':'✓ '):'')+c.lx:(c.c?'':'Nog geen berichten');if(c.lk===1&&c.lf&&c.lx!==undefined&&(c.lx||c.l))px.classList.add('bad');
+   const noName=x=>{const i=x.indexOf(': ');return i>0&&i<40?x.slice(i+2):x};   // the phone keeps "name: text"; the preview is the text alone, like the node sends it
+   const last=c.lx!==undefined&&(c.lx||c.l);   // the last message is known
+   const hh=last?null:hl(c);
+   px.textContent=last?(c.lk===1?(c.lf?_d('Mislukt: '):c.ls>=2?'✓✓ ':'✓ '):'')+c.lx:hh?(hh.k===1?_d('Jij: '):'')+noName(hh.x):(c.c?'':_d('Nog geen berichten'));if(c.lk===1&&c.lf&&last)px.classList.add('bad');
    bd.appendChild(nm);bd.appendChild(px);
    const mt=document.createElement('div');mt.className='dmt';
-   mt.appendChild(document.createElement('span')).textContent=dmWhen(c.t);
+   mt.appendChild(document.createElement('span')).textContent=dmWhen(ht(c));
    const u=dmUn(c);
    if(u>0){const bb=document.createElement('span');bb.className='cb';bb.textContent=u>99?'99+':u;mt.appendChild(bb)}
    b.appendChild(av);b.appendChild(bd);b.appendChild(mt);
    b.onclick=()=>openDm(c.id);
    r.appendChild(b);
-   const x=document.createElement('button');x.type='button';x.className='dds chev'+(dmInfo===c.id?' open':'');x.setAttribute('aria-label','Instellingen van dit gesprek');x.innerHTML=CHEV_IC;x.style.color='var(--mut)';
-   x.onclick=()=>{dmInfo=dmInfo===c.id?'':c.id;dmArm=0;buildDD()};
-   r.appendChild(x);
+   r.appendChild(chev(c.id));
    g.appendChild(r);
-   if(dmInfo===c.id){
-    const ex=document.createElement('div');ex.className='ddx';const ei=document.createElement('div');ei.className='ddxi';ex.appendChild(ei);
-    const d=document.createElement('button');d.type='button';d.className='dmdel';d.textContent='Gesprek verwijderen';
-    d.onclick=()=>{
-     if(Date.now()-dmArm>4000){dmArm=Date.now();d.classList.add('arm');d.textContent='Tik nogmaals om te verwijderen';return}
-     dmDel(c);
-    };
-    if(push.on){   // same place and look as the group menu: push for this conversation on or off
-     const pg=document.createElement('div');pg.className='grp';const pr=document.createElement('div');pr.className='shr';
-     pr.appendChild(document.createElement('span')).textContent='Push';
-     const pl=document.createElement('label');pl.className='sw';const pi=document.createElement('input');pi.type='checkbox';pi.checked=!!push.g['@'+c.id];pl.appendChild(pi);pl.appendChild(document.createElement('span')).className='sl';
-     pr.appendChild(pl);pg.appendChild(pr);ei.appendChild(pg);
-     pi.onchange=async()=>{const v=pi.checked?1:0;try{const r=await fetch('/api/pushmode',{method:'POST',body:new URLSearchParams({k:'@'+c.id,m:String(v)})});if(!r.ok)throw 0;if(v)push.g['@'+c.id]=1;else delete push.g['@'+c.id]}catch(e){pi.checked=!v}};
-    }
-    ei.appendChild(d);
-    const nt=document.createElement('div');nt.className='dmnote';nt.textContent='De berichten van dit gesprek verdwijnen uit de node en van deze telefoon. Je kunt later opnieuw een gesprek met deze persoon beginnen.';ei.appendChild(nt);
-    g.appendChild(ex);
-   }
+   if(dmInfo===c.id)g.appendChild(panel(c,_d('Gesprek verwijderen'),_d('Tik nogmaals om te verwijderen'),_d('De berichten van dit gesprek verdwijnen uit de node en van deze telefoon. Je kunt later opnieuw een gesprek met deze persoon beginnen.'),true));
   });
  }else if(!dm.c.some(c=>c.p===1)){
-  const e=document.createElement('div');e.className='ddf';e.textContent='Nog geen gesprekken. Tik op + Nieuw bericht om er een te beginnen.';dd.appendChild(e);
+  const e=document.createElement('div');e.className='ddf';e.textContent=_d('Nog geen gesprekken. Tik op + Nieuw bericht om er een te beginnen.');dd.appendChild(e);
  }
  dm.c.filter(c=>c.p===1).forEach(c=>{   // waiting for the advert of this person
   const w=document.createElement('div');w.className='dmwait';
   const r=document.createElement('div');r.className='ddr dmrow';r.style.setProperty('--h',hue(c.n));
   const b=document.createElement('div');b.className='ddp dmp';
-  const av=document.createElement('div');av.className='dmav gr';av.textContent=(Array.from(c.n.replace(/^[#@\s]+/,''))[0]||'?').toUpperCase();
+  const av=document.createElement('div');av.className='dmav gr';av.textContent=initial(c.n);
   const bd=document.createElement('div');bd.className='dmb';
   const nm=document.createElement('div');nm.className='dmn';nm.textContent=c.n;
-  const px=document.createElement('div');px.className='dmx wt';px.textContent='Wacht op advert van '+c.n+'…';
+  const px=document.createElement('div');px.className='dmx wt';px.textContent=_d('Wacht op advert van {0}…',c.n);
   bd.appendChild(nm);bd.appendChild(px);b.appendChild(av);b.appendChild(bd);r.appendChild(b);
   const key='w:'+c.n;
-  const x=document.createElement('button');x.type='button';x.className='dds chev'+(dmInfo===key?' open':'');x.setAttribute('aria-label','Instellingen van dit gesprek');x.innerHTML=CHEV_IC;x.style.color='var(--mut)';
-  x.onclick=()=>{dmInfo=dmInfo===key?'':key;dmArm=0;buildDD()};
-  r.appendChild(x);w.appendChild(r);
-  if(dmInfo===key){
-   const ex=document.createElement('div');ex.className='ddx';const ei=document.createElement('div');ei.className='ddxi';ex.appendChild(ei);
-   const d=document.createElement('button');d.type='button';d.className='dmdel';d.textContent='Niet meer wachten';
-   d.onclick=()=>{
-    if(Date.now()-dmArm>4000){dmArm=Date.now();d.classList.add('arm');d.textContent='Tik nogmaals om te stoppen';return}
-    dmDel(c);
-   };
-   ei.appendChild(d);
-   const nt=document.createElement('div');nt.className='dmnote';nt.textContent='De node luistert naar een advert van '+c.n+'. Zodra die binnenkomt wordt dit een gewoon gesprek.';ei.appendChild(nt);
-   w.appendChild(ex);
-  }
+  r.appendChild(chev(key));w.appendChild(r);
+  if(dmInfo===key)w.appendChild(panel(c,_d('Niet meer wachten'),_d('Tik nogmaals om te stoppen'),_d('De node luistert naar een advert van {0}. Zodra die binnenkomt wordt dit een gewoon gesprek.',c.n),false));
   dd.appendChild(w);
  });
  const advNote=advRows(dd);
  const note=document.createElement('div');note.className='ddf';
- note.textContent='De node houdt berichten alleen in het werkgeheugen (weg na een herstart); deze telefoon bewaart een kopie van je gesprekken. De gesprekken zelf (naam en sleutel) blijven op de node bewaard. Maximaal '+(dm.max||6)+' gesprekken.';
+ note.textContent=_d('De node houdt berichten alleen in het werkgeheugen (weg na een herstart); deze telefoon bewaart een kopie van je gesprekken. De gesprekken zelf (naam en sleutel) blijven op de node bewaard. Maximaal {0} gesprekken.',(dm.max||6));
 note.style.display='none';h.after(note);hr.appendChild(hbtn(note,advNote));
  dd.scrollTop=keep;
 }
-function ago(a){return a<0?'':a<60?'zojuist':a<3600?Math.floor(a/60)+' min geleden':Math.floor(a/3600)+' u geleden'}
+function ago(a){return a<0?'':a<60?_d('zojuist'):a<3600?_d('{0} min geleden',Math.floor(a/60)):_d('{0} u geleden',Math.floor(a/3600))}
 function toggleFav(t,n){
  const f=favs[t],i=f.indexOf(n);
  if(i>=0)f.splice(i,1);else f.unshift(n);
@@ -2354,7 +2435,9 @@ function toggleFav(t,n){
  saveFavs();chips();
 }
 let swHold=null;
-async function swPost(b){   // the node takes one switch at a time: when it is busy (429) try once more
+let swP=Promise.resolve();   // the switch that is under way (never rejects); sending waits for it
+function swPost(b){const p=swPost1(b);swP=p.catch(()=>{});return p}
+async function swPost1(b){   // the node takes one switch at a time: when it is busy (429) try once more
  let r=await fetch('/api/switch',{method:'POST',body:new URLSearchParams(b)});
  if(r.status===429){await new Promise(z=>setTimeout(z,400));r=await fetch('/api/switch',{method:'POST',body:new URLSearchParams(b)})}
  return r
@@ -2366,7 +2449,7 @@ async function doSwitch(t,n,typed){
   if(dmView)setDmView('');
   cur.ch=n;cur.rg=rgOf(n);swHold={n,until:Date.now()+6000};chips();closeDD();showChannel(n);
   let r=null,msg='';
-  try{r=await swPost({channel:n});if(!r.ok)msg=await r.text()}catch(e){msg='Geen verbinding met de node'}
+  try{r=await swPost({channel:n});if(!r.ok)msg=await r.text()}catch(e){msg=_t('e.noconn2')}
   if(msg){swHold=null;if(cur.ch===n){cur.ch=prev;cur.rg=rgOf(prev);chips();showChannel(prev)}alert(msg);return}
   addWatch(t,n);
   fast=Date.now()+8000;setTimeout(poll,300);setTimeout(state,900);refreshSeen();
@@ -2401,15 +2484,13 @@ const INFO_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 const LOCK_IC='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:6px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const CHEV_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 function hbtn(target,...more){   // small (i) that shows or hides a help text
- const b=document.createElement('button');b.type='button';b.className='hib';b.innerHTML=INFO_IC;b.setAttribute('aria-label','Uitleg');
+ const b=document.createElement('button');b.type='button';b.className='hib';b.innerHTML=INFO_IC;b.setAttribute('aria-label',_d('Uitleg'));
  b.onclick=()=>{const show=target.style.display==='none';[target,...more].forEach(x=>{x.style.display=show?'':'none'});b.style.color=show?'var(--acc)':'';};
  return b;
 }
 const IC=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const COPY_IC=IC('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>');
 const TRASH_IC=IC('<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L18 7M9 7V4.6c0-.3.3-.6.6-.6h4.8c.3 0 .6.3.6.6V7"/>');
-const PASTE_IC=IC('<rect x="5.5" y="5" width="13" height="16" rx="2.5"/><path d="M9 5v-.6A1.4 1.4 0 0 1 10.4 3h3.2A1.4 1.4 0 0 1 15 4.4V5M9 12h6M9 16h4"/>');
-const REF_IC=IC('<path d="M20 11a8 8 0 0 0-14.6-3M4.5 4.5V8H8"/><path d="M4 13a8 8 0 0 0 14.6 3M19.5 19.5V16H16"/>');
 const CHECK_HAND='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;margin-left:8px;color:var(--acc)"><path d="M4.2 13.2c1.7 1.3 3.2 3 4.4 5 2-4.8 6-10.2 11.6-14.4"/></svg>';
 const CHECK_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:8px"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 let privCh=new Set(),infoOpen=null,ddxAnim=false;
@@ -2443,21 +2524,21 @@ async function mountInfo(t,n,body){
   const pushRow=g=>{   // groups: push only when someone mentions you (@name), also while this group is open
    if(!push.on)return;
    const lb=mk('label','sw'),c=document.createElement('input');c.type='checkbox';c.checked=(n in push.g?push.g[n]:2)!==0;lb.appendChild(c);lb.appendChild(mk('span','sl'));
-   row(g,'Push bij @naam',lb);
+   row(g,_d('Push bij @naam'),lb);
    c.onchange=async()=>{const v=c.checked?2:0;try{const r=await fetch('/api/pushmode',{method:'POST',body:new URLSearchParams({k:n,m:String(v)})});if(!r.ok)throw 0;push.g[n]=v}catch(e){c.checked=!c.checked}};
   };
-  const ntRow=g=>{const lb=mk('label','sw'),c=document.createElement('input');c.type='checkbox';c.checked=!ntMuted(n);lb.appendChild(c);lb.appendChild(mk('span','sl'));row(g,'Meldingen',lb);c.onchange=()=>{ntMute(n,!c.checked);ntInit=false;ntCheck()}};   // only for groups; regions have no messages of their own
+  const ntRow=g=>{const lb=mk('label','sw'),c=document.createElement('input');c.type='checkbox';c.checked=!ntMuted(n);lb.appendChild(c);lb.appendChild(mk('span','sl'));row(g,_d('Meldingen'),lb);c.onchange=()=>{ntMute(n,!c.checked);ntInit=false;ntCheck()}};   // only for groups; regions have no messages of their own
   if(t==='ch'&&n==='public'){   // fixed key: nothing to set, only on or off
    const g1=grp(),here=cur.ch==='public';
    const lb=mk('label','sw'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!favs.off.includes('public')||here;cb.disabled=here;lb.appendChild(cb);lb.appendChild(mk('span','sl'));
-   row(g1,'Ingeschakeld',lb);
+   row(g1,_d('Ingeschakeld'),lb);
    ntRow(g1);pushRow(g1);
    cb.onchange=()=>{
     favs.off=favs.off.filter(x=>x!=='public');
     if(!cb.checked)favs.off.push('public');
     saveFavs();buildDD();
    };
-   body.appendChild(mk('p','shf',here?'Je zit nu in deze groep. Kies eerst een andere groep om het uit te schakelen.':'Uitgeschakeld: berichten van public worden niet meer bewaard of geteld. De groep blijft in de lijst staan om het weer aan te zetten.'));
+   body.appendChild(mk('p','shf',here?_d('Je zit nu in deze groep. Kies eerst een andere groep om het uit te schakelen.'):_d('Uitgeschakeld: berichten van public worden niet meer bewaard of geteld. De groep blijft in de lijst staan om het weer aan te zetten.')));
   }else if(t==='ch'){
    const g1=grp();
    const lb=mk('label','sw'),cb=document.createElement('input');cb.type='checkbox';cb.checked=priv;lb.appendChild(cb);lb.appendChild(mk('span','sl'));
@@ -2469,62 +2550,48 @@ async function mountInfo(t,n,body){
     draw();
    };
    if(!priv&&note)body.appendChild(mk('p','shf',note));
-   if(priv){   // key, copy and wipe only show while the switch is on
-   const glk=mk('div','gl glh');glk.appendChild(mk('span',null,'Sleutel'));
-   const help=mk('p','shf hlp',priv?'Wie deze sleutel heeft, kan meelezen en schrijven in deze groep. Tik op de sleutel om een andere in te voeren. Met de prullenbak wis je hem; daarna kun je een sleutel plakken of een nieuwe maken.':'Plak een sleutel van iemand anders, of maak met de cirkelpijlen zelf een sleutel.');
-   help.style.display='none';glk.appendChild(hbtn(help));body.appendChild(glk);body.appendChild(help);
-   const g2=grp();
-   const fmt=k=>k.length===32?k.slice(0,8)+' '+k.slice(8,16)+'\n'+k.slice(16,24)+' '+k.slice(24):k;
-   const kr=mk('div','shkr');g2.appendChild(kr);
-   const ta=document.createElement('textarea');ta.className='kin'+(priv?'':' kemp');ta.rows=priv?2:1;ta.wrap=priv?'off':'soft';
-   ta.setAttribute('autocapitalize','off');ta.setAttribute('autocorrect','off');ta.autocomplete='off';ta.spellcheck=false;
-   ta.placeholder='Sleutel plakken…';
-   ta.value=priv?fmt(key):'';
-   kr.appendChild(ta);
-   const foot=mk('p','shf',note);foot.style.display=note?'':'none';
-   body.appendChild(foot);
-   const commit=async()=>{
-    const v=ta.value.replace(/\s/g,'').toLowerCase();
-    if(v===''||v===key){ta.value=priv?fmt(key):'';return}
-    if(!/^[0-9a-f]{32}$/.test(v)){foot.textContent='Een sleutel heeft 32 tekens: cijfers 0-9 en letters a-f.';foot.style.display='';foot.classList.add('err');return}
-    try{await keyCall(n,v);privCh.add(n);if(keyChanged(n))return;note='Sleutel opgeslagen.'}catch(e){note=e.message}
-    draw();
-   };
-   ta.onchange=commit;
-   ta.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ta.blur()}};
-   const ic=mk('div','kic');kr.appendChild(ic);
-   const kbtn=(svg,label,fn)=>{const b=mk('button','kb');b.type='button';b.innerHTML=svg;b.setAttribute('aria-label',label);b.onclick=fn;ic.appendChild(b);return b};
-   const say=(m,err)=>{foot.classList.toggle('err',!!err);foot.textContent=m;foot.style.display=m?'':'none'};
-   if(priv){
-    // a key is filled in: copy it, or wipe it (tap twice; afterwards the field is empty and paste / new key show up)
-    const cpy=kbtn(COPY_IC,'Kopieer sleutel',()=>{copyTxt(key);cpy.innerHTML=CHECK_IC;cpy.firstChild.style.margin='0';setTimeout(()=>{cpy.innerHTML=COPY_IC},1500)});
-    const del=kbtn(TRASH_IC,'Sleutel wissen',async()=>{
-     if(Date.now()-armKey>4000){armKey=Date.now();del.classList.add('arm');say('Tik nogmaals om de sleutel te wissen. Zonder sleutel kun je deze groep niet meer lezen, tenzij je de sleutel opnieuw invoert.');setTimeout(()=>del.classList.remove('arm'),4000);return}
+   if(priv){   // key, copy and wipe only show while the switch is on (switch it on and the node makes the key)
+    const glk=mk('div','gl glh');glk.appendChild(mk('span',null,_d('Sleutel')));
+    const help=mk('p','shf hlp',_d('Wie deze sleutel heeft, kan meelezen en schrijven in deze groep. Tik op de sleutel om een andere in te voeren. Met de prullenbak wis je hem; daarna is de groep niet meer privé.'));
+    help.style.display='none';glk.appendChild(hbtn(help));body.appendChild(glk);body.appendChild(help);
+    const g2=grp();
+    const fmt=k=>k.length===32?k.slice(0,8)+' '+k.slice(8,16)+'\n'+k.slice(16,24)+' '+k.slice(24):k;
+    const kr=mk('div','shkr');g2.appendChild(kr);
+    const ta=document.createElement('textarea');ta.className='kin';ta.rows=2;ta.wrap='off';
+    ta.setAttribute('autocapitalize','off');ta.setAttribute('autocorrect','off');ta.autocomplete='off';ta.spellcheck=false;
+    ta.placeholder=_d('Sleutel plakken…');
+    ta.value=fmt(key);
+    kr.appendChild(ta);
+    const foot=mk('p','shf',note);foot.style.display=note?'':'none';
+    body.appendChild(foot);
+    const commit=async()=>{
+     const v=ta.value.replace(/\s/g,'').toLowerCase();
+     if(v===''||v===key){ta.value=fmt(key);return}
+     if(!/^[0-9a-f]{32}$/.test(v)){foot.textContent=_d('Een sleutel heeft 32 tekens: cijfers 0-9 en letters a-f.');foot.style.display='';foot.classList.add('err');return}
+     try{await keyCall(n,v);privCh.add(n);if(keyChanged(n))return;note=_d('Sleutel opgeslagen.')}catch(e){note=e.message}
+     draw();
+    };
+    ta.onchange=commit;
+    ta.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ta.blur()}};
+    const ic=mk('div','kic');kr.appendChild(ic);
+    const kbtn=(svg,label,fn)=>{const b=mk('button','kb');b.type='button';b.innerHTML=svg;b.setAttribute('aria-label',label);b.onclick=fn;ic.appendChild(b);return b};
+    const say=(m,err)=>{foot.classList.toggle('err',!!err);foot.textContent=m;foot.style.display=m?'':'none'};
+    // copy it, or wipe it (tap twice; afterwards the group is no longer private)
+    const cpy=kbtn(COPY_IC,_d('Kopieer sleutel'),()=>{copyTxt(key);cpy.innerHTML=CHECK_IC;cpy.firstChild.style.margin='0';setTimeout(()=>{cpy.innerHTML=COPY_IC},1500)});
+    const del=kbtn(TRASH_IC,_d('Sleutel wissen'),async()=>{
+     if(Date.now()-armKey>4000){armKey=Date.now();del.classList.add('arm');say(_d('Tik nogmaals om de sleutel te wissen. Zonder sleutel kun je deze groep niet meer lezen, tenzij je de sleutel opnieuw invoert.'));setTimeout(()=>del.classList.remove('arm'),4000);return}
      try{await keyCall(n,'');privCh.delete(n);if(keyChanged(n))return;note=''}catch(e){note=e.message}
      draw();
     });
-   }else{
-    // empty field: paste a key from someone else, or let the node make a new one
-    kbtn(PASTE_IC,'Sleutel plakken',async()=>{
-     let v='';
-     try{if(navigator.clipboard&&window.isSecureContext)v=await navigator.clipboard.readText()}catch(e){}
-     if(v){ta.value=v;commit();return}
-     ta.focus();say('Houd je vinger in het veld en kies Plak.')   // plain http: iOS gives no direct clipboard access
-    });
-    kbtn(REF_IC,'Nieuwe sleutel maken',async()=>{
-     try{await keyCall(n,'new');privCh.add(n);if(keyChanged(n))return;note='Nieuwe sleutel gemaakt.'}catch(e){note=e.message}
-     draw();
-    });
-   }
    }
   }
   if(!(t==='ch'&&n==='public')){
    body.appendChild(mk('div','gl',''));
    {
     const g3=grp();
-    const d=row(g3,t==='ch'?'Groep verwijderen':'Regio verwijderen',null,'shd');
+    const d=row(g3,t==='ch'?_d('Groep verwijderen'):_d('Regio verwijderen'),null,'shd');
     d.onclick=async()=>{
-     if(Date.now()-armDel>4000){armDel=Date.now();d.firstChild.textContent='Tik nogmaals om te wissen';return}
+     if(Date.now()-armDel>4000){armDel=Date.now();d.firstChild.textContent=_d('Tik nogmaals om te wissen');return}
      const here=n===cur[t];   // you are in it: step out first (a group goes to another group you have, or public if there is none; a region to no scope), afterwards the list opens so you can pick another
      if(here){
       closeInfo();
@@ -2574,33 +2641,34 @@ function buildInto(t,dd){
  const offP=t=='ch'&&isOff('public');
  if(offP)[fav,heard,before,wl].forEach(a=>{const i=a.indexOf('public');if(i>=0)a.splice(i,1)});   // switched off: greyed out at the end of the list
  const shown=new Set([...fav,...heard,...before,...wl]);
+ const hide=b=>{b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"></svg>';b.style.visibility='hidden';b.disabled=true;return b};   // an invisible button keeps the columns of the rows in line
  const row=n=>{
   const off=t=='ch'&&isOff(n);
   const r=document.createElement('div');r.className='ddr'+(n===cur[t]?' cur':'');
   const b=document.createElement('button');b.type='button';b.className='ddp';
-  b.appendChild(document.createTextNode(n||'geen scope'));
+  b.appendChild(document.createTextNode(n||_d('geen scope')));
   if(t==='rg'&&n===(dmView?cur.ds:cur.rg)){const ck=document.createElement('span');ck.innerHTML=CHECK_HAND;b.appendChild(ck)}   // regions: the tick shows which one is active
   if(t==='ch'&&privCh.has(n)){const lk=document.createElement('span');lk.innerHTML=LOCK_IC;lk.style.color='var(--mut)';b.appendChild(lk)}
-  const nw=t=='ch'?fresh(n):cnt[n];
-  if(n&&nw>0&&t=='ch'){   // regions only limit how far a message goes: nothing to count there. Groups: the count as a purple badge, like on the Groepen | Berichten chips; underneath only when it was heard
+  const nw=t=='ch'&&n?fresh(n):0;
+  if(nw>0){   // regions only limit how far a message goes: nothing to count there. Groups: the count as a purple badge, like on the Groepen | Berichten chips; underneath only when it was heard
    const bd=document.createElement('span');bd.className='cb';bd.textContent=nw>99?'99+':nw;
-   bd.setAttribute('aria-label',nw+(t=='ch'?(nw==1?' bericht':' berichten'):(nw==1?' pakket':' pakketten'))+' gehoord');
+   bd.setAttribute('aria-label',nw==1?_d('{0} bericht gehoord',nw):_d('{0} berichten gehoord',nw));
    b.appendChild(bd);
    const ag=ago(age[n]);if(ag){const m=document.createElement('small');m.textContent=ag;b.appendChild(m)}
   }
   const okSw=!lkOn||(t=='ch'?(n==='public'||n===cur.ch||favs.ch.includes(n)):(n===''||n===cur.rg||favs.rg.includes(n)||favs.wl.rg.includes(n)||favs.hd.rg.includes(n)));
   b.onclick=()=>doSwitch(t,n);if(off){b.disabled=true;b.style.opacity='.4'}else if(!okSw){b.disabled=true;b.style.opacity='.4'}r.appendChild(b);
-  if(n&&t!='rg'&&!lkOn&&!off){const s=document.createElement('button');s.type='button';s.className='dds';const on=favs[t].includes(n);s.innerHTML=on?STAR_ON:STAR_OFF;s.setAttribute('aria-label',on?'Geen favoriet meer':'Favoriet');s.style.color=on?'var(--fg)':'var(--mut)';s.onclick=()=>{toggleFav(t,n);buildDD()};r.appendChild(s)}
+  if(n&&t!='rg'&&!lkOn&&!off){const s=document.createElement('button');s.type='button';s.className='dds';const on=favs[t].includes(n);s.innerHTML=on?STAR_ON:STAR_OFF;s.setAttribute('aria-label',on?_d('Geen favoriet meer'):_d('Favoriet'));s.style.color=on?'var(--fg)':'var(--mut)';s.onclick=()=>{toggleFav(t,n);buildDD()};r.appendChild(s)}
   if(n&&t==='rg'){   // a region of your own list: a cross takes it out of the list; the one in use but not in the list has no cross
    const x=document.createElement('button');x.type='button';x.className='dds';x.style.color='var(--mut)';
-   if(!lkOn&&favs.rg.includes(n)){x.setAttribute('aria-label','Uit de lijst halen');x.innerHTML=X_IC;x.onclick=()=>{favs.rg=favs.rg.filter(y=>y!==n);favs.wl.rg=favs.wl.rg.filter(y=>y!==n);favs.hd.rg=favs.hd.rg.filter(y=>y!==n);saveFavs();buildDD()}}
-   else{x.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"></svg>';x.style.visibility='hidden';x.disabled=true}
+   if(!lkOn&&favs.rg.includes(n)){x.setAttribute('aria-label',_d('Uit de lijst halen'));x.innerHTML=X_IC;x.onclick=()=>{favs.rg=favs.rg.filter(y=>y!==n);favs.wl.rg=favs.wl.rg.filter(y=>y!==n);favs.hd.rg=favs.hd.rg.filter(y=>y!==n);saveFavs();buildDD()}}
+   else hide(x)
    r.appendChild(x);
   }
   else if(n&&!lkOn){   // info sheet: private key, delete (public: on / off)
-   const x=document.createElement('button');x.type='button';x.className='dds';x.setAttribute('aria-label','Instellingen');x.innerHTML=CHEV_IC;x.classList.add('chev');if(infoOpen&&infoOpen.t===t&&infoOpen.n===n)x.classList.add('open');x.style.color='var(--mut)';x.onclick=()=>openInfo(t,n);r.appendChild(x);
+   const x=document.createElement('button');x.type='button';x.className='dds';x.setAttribute('aria-label',_d('Instellingen'));x.innerHTML=CHEV_IC;x.classList.add('chev');if(infoOpen&&infoOpen.t===t&&infoOpen.n===n)x.classList.add('open');x.style.color='var(--mut)';x.onclick=()=>openInfo(t,n);r.appendChild(x);
   }
-  else if(n){const ph=document.createElement('button');ph.type='button';ph.className='dds';ph.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"></svg>';ph.style.visibility='hidden';ph.disabled=true;r.appendChild(ph)}
+  else if(n){const ph=document.createElement('button');ph.type='button';ph.className='dds';r.appendChild(hide(ph))}
   return r;
  };
  let firstH=null;
@@ -2612,47 +2680,46 @@ function buildInto(t,dd){
   list.forEach(n=>{const r=row(n);gg.appendChild(r);if(infoOpen&&infoOpen.t===t&&infoOpen.n===n)addInfo(gg,r,t,n)});
  };
  if(t=='ch'){   // one card: favourites first, then the other channels, the newest on top
-  sec('Groepen',[...(cur[t]&&!shown.has(cur[t])&&!offP?[cur[t]]:[]),...fav,...heard,...before,...wl,...(offP?['public']:[])]);
+  sec(_d('Groepen'),[...(cur[t]&&!shown.has(cur[t])&&!offP?[cur[t]]:[]),...fav,...heard,...before,...wl,...(offP?['public']:[])]);
  }else{
   const cn=dmView?cur.ds:cur.rg;
-  sec('Regio\'s',['',...favs.rg]);   // the same list in every group: "geen scope" and what you added yourself
-  if(cn&&!favs.rg.includes(cn)){const cl=document.createElement('div');cl.className='ddf';cl.textContent=(dmView?'Standaard regio':'Deze groep')+' gebruikt '+cn+', dat niet in je lijst staat.';dd.appendChild(cl)}   // outside the list, so the list itself stays identical
+  sec(_d('Regio\'s'),['',...favs.rg]);   // the same list in every group: "geen scope" and what you added yourself
+  if(cn&&!favs.rg.includes(cn)){const cl=document.createElement('div');cl.className='ddf';cl.textContent=_d('{0} gebruikt {1}, dat niet in je lijst staat.',(dmView?_d('Standaard regio'):_d('Deze groep')),cn);dd.appendChild(cl)}   // outside the list, so the list itself stays identical
  }
  if(t=='ch'&&!fav.length&&!heard.length&&!before.length&&!wl.length){
-  const e=document.createElement('div');e.className='ddf';e.textContent='Nog niets gehoord. Zodra er pakketten van een '+(t=='ch'?'groep':'regio')+' binnenkomen, verschijnt die hier vanzelf.';dd.appendChild(e);
+  const e=document.createElement('div');e.className='ddf';e.textContent=_d('Nog niets gehoord. Zodra er pakketten van een groep binnenkomen, verschijnt die hier vanzelf.');dd.appendChild(e);
  }
  const f=document.createElement('form');f.className='ddn';
- const i=document.createElement('input');i.placeholder=t=='ch'?'naam, bv. test':'regio toevoegen, bv. nl-ut';i.autocapitalize='off';
- const g=document.createElement('button');g.type='submit';g.textContent=t=='rg'?'Voeg toe':'Ga';
+ const i=document.createElement('input');i.placeholder=_d('regio toevoegen, bv. nl-ut');i.autocapitalize='off';
+ const g=document.createElement('button');g.type='submit';g.textContent=_d('Voeg toe');
  f.appendChild(i);f.appendChild(g);
  f.onsubmit=e=>{e.preventDefault();const n=normN(t,i.value);if(!n)return;
-  if(t!=='rg'){doSwitch(t,n,true);return}
-  if(!favs.rg.includes(n)){if(favs.rg.length>=20){alert('De lijst is vol (20 regio\'s). Haal er eerst een weg.');return}favs.rg.push(n);saveFavs()}   // only added to the list: choosing one is a tap on its row
+  if(!favs.rg.includes(n)){if(favs.rg.length>=20){alert(_d('De lijst is vol (20 regio\'s). Haal er eerst een weg.'));return}favs.rg.push(n);saveFavs()}   // only added to the list: choosing one is a tap on its row
   i.value='';buildDD()};
  if(!lkOn&&t!=='ch')dd.appendChild(f);   // groups: the + Nieuwe groep button in the heading; regions keep the field
  if(t=='rg'){   // the default region at the bottom: private messages, adverts and groups without a region of their own
-  const dh=document.createElement('div');dh.className='ddh';dh.textContent='Standaard regio';dd.appendChild(dh);
-  const dg=document.createElement('div');dg.className='ddg';const sl=document.createElement('select');sl.setAttribute('aria-label','Standaard regio');
+  const dh=document.createElement('div');dh.className='ddh';dh.textContent=_d('Standaard regio');dd.appendChild(dh);
+  const dg=document.createElement('div');dg.className='ddg';const sl=document.createElement('select');sl.setAttribute('aria-label',_d('Standaard regio'));
   sl.style.cssText='width:100%;background:transparent;border:0;border-radius:0;color:inherit;font:inherit;padding:14px 16px;appearance:none;-webkit-appearance:none';
-  [...new Set(['',cur.ds,...favs.rg])].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n||'geen scope';sl.appendChild(o)});
+  [...new Set(['',cur.ds,...favs.rg])].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n||_d('geen scope');sl.appendChild(o)});
   sl.value=cur.ds||'';
-  sl.onchange=async()=>{const v=sl.value;try{const r=await swPost({scope:v,defset:1});if(!r.ok){alert(await r.text());sl.value=cur.ds||'';return}}catch(e){alert('Geen verbinding met de node');sl.value=cur.ds||'';return}cur.ds=v;chips();buildDD();fast=Date.now()+8000;setTimeout(state,900)};
+  sl.onchange=async()=>{const v=sl.value;try{const r=await swPost({scope:v,defset:1});if(!r.ok){alert(await r.text());sl.value=cur.ds||'';return}}catch(e){alert(_d('Geen verbinding met de node'));sl.value=cur.ds||'';return}cur.ds=v;chips();buildDD();fast=Date.now()+8000;setTimeout(state,900)};
   dg.style.position='relative';const ar=document.createElement('span');ar.innerHTML=CHEV_IC;ar.style.cssText='position:absolute;right:14px;top:0;bottom:0;display:flex;align-items:center;color:var(--mut);pointer-events:none';
   dg.appendChild(sl);dg.appendChild(ar);dd.appendChild(dg);
-  const dn=document.createElement('div');dn.className='ddf';dn.textContent='Voor privéberichten, adverts en groepen zonder eigen regio.';dd.appendChild(dn);
+  const dn=document.createElement('div');dn.className='ddf';dn.textContent=_d('Voor privéberichten, adverts en groepen zonder eigen regio.');dd.appendChild(dn);
  }
- const nbg=document.createElement('button');nbg.type='button';nbg.className='dmnew';nbg.textContent='+ Nieuwe groep';nbg.onclick=openNewGrp;
+ const nbg=document.createElement('button');nbg.type='button';nbg.className='dmnew';nbg.textContent=_d('+ Nieuwe groep');nbg.onclick=openNewGrp;
  const note=document.createElement('div');note.className='ddf';
- note.textContent=t=='ch'?'Je groepen blijven ook op de achtergrond bewaard (max. 8, samen 200 berichten). Is het vol, dan gaan eerst de oudste berichten van gewone groepen weg, dan van favorieten. Onbekend verkeer: '+seen.oc+'.'
-  :'Je eigen lijst met regio\'s, voor alle groepen dezelfde. Tik op een regio om hem voor deze groep te kiezen; het kruisje haalt hem uit de lijst. Zonder scope: '+seen.ur+' · andere scope: '+seen.sr+'.';
- if(lkOn)note.textContent='🔒 Vergrendeld: je kunt wisselen tussen de bekende '+(t=='ch'?'favoriete groepen':'regio\'s')+'. Nieuwe toevoegen kan pas na unlock.';
+ note.textContent=t=='ch'?_d('Je groepen blijven ook op de achtergrond bewaard (max. 8, samen 200 berichten). Is het vol, dan gaan eerst de oudste berichten van gewone groepen weg, dan van favorieten. Onbekend verkeer: {0}.',seen.oc)
+  :_d('Je eigen lijst met regio\'s, voor alle groepen dezelfde. Tik op een regio om hem voor deze groep te kiezen; het kruisje haalt hem uit de lijst. Zonder scope: {0} · andere scope: {1}.',seen.ur,seen.sr);
+ if(lkOn)note.textContent=_d('🔒 Vergrendeld: je kunt wisselen tussen de bekende {0}. Nieuwe toevoegen kan pas na unlock.',(t=='ch'?_d('favoriete groepen'):_d('regio\'s')));
  if(firstH&&!lkOn){   // the explanation sits behind a small (i) in the first heading
   firstH.className+=' glh';firstH.textContent='';firstH.appendChild(document.createElement('span')).textContent=firstH.dataset.t||'';
   note.style.display='none';firstH.after(note);
   if(t==='ch'){const rt=document.createElement('span');rt.className='hr';rt.appendChild(nbg);rt.appendChild(hbtn(note));firstH.appendChild(rt)}
   else firstH.appendChild(hbtn(note));
  }else{
-  if(t==='ch'&&!lkOn){const w=document.createElement('div');w.className='ddh glh';w.appendChild(document.createElement('span')).textContent='Groepen';w.appendChild(nbg);dd.insertBefore(w,dd.firstChild)}
+  if(t==='ch'&&!lkOn){const w=document.createElement('div');w.className='ddh glh';w.appendChild(document.createElement('span')).textContent=_d('Groepen');w.appendChild(nbg);dd.insertBefore(w,dd.firstChild)}
   dd.appendChild(note);
  }
  dd.scrollTop=keep;
@@ -2704,12 +2771,24 @@ $('chDm').onclick=()=>{if(ddType==='ch')switchDD('dm');else if(ddType==='dm')clo
 $('ddb').onclick=closeDD;
 
 /* sending */
+let sending=false;   // one message at a time: a second tap on a slow connection must not send it twice
 $('go').onpointerdown=e=>e.preventDefault();   // keep the keyboard open
 $('snd').onsubmit=async e=>{
- e.preventDefault();const t=txt.value.trim();if(!t||$('go').disabled)return;
+ e.preventDefault();const t=txt.value.trim();if(!t||sending||$('go').disabled)return;
  const g=$('go');g.classList.remove('fly');void g.offsetWidth;g.classList.add('fly');setTimeout(()=>g.classList.remove('fly'),520);   // the arrow flies off and a new one comes in
- const r=await fetch(dmView?'/api/dm':'/api/send',{method:'POST',body:new URLSearchParams(dmView?{id:dmView,text:t,t:Math.floor(Date.now()/1000)}:{text:t,t:Math.floor(Date.now()/1000)})});
- if(r.ok){readAll();txt.value='';grow();ac.hidden=true;stick=true;fast=Date.now()+30000;txt.focus();poll();setTimeout(poll,150);setTimeout(poll,400);setTimeout(poll,900)}
+ sending=true;
+ const raw=txt.value,u=dmView?'/api/dm':'/api/send',o=dmView?{id:dmView,text:t}:{text:t,ch:cur.ch};   // ch: the node refuses the message when it is on another group (another phone switched it)
+ let r;
+ try{
+  if(!dmView)await swP;   // a group switch that is still under way goes first, else the message lands in the group you just left
+  for(let i=0;i<4;i++){
+   o.t=Math.floor(Date.now()/1000);r=await fetch(u,{method:'POST',body:new URLSearchParams(o)});
+   if(r.status!==429)break;
+   await new Promise(z=>setTimeout(z,400));   // the node is still busy with the switch or the message before this one
+  }
+ }catch(e){alert(_d('Geen verbinding met de node'));return}finally{sending=false}
+ if(r.status===409)state();
+ if(r.ok){readAll();txt.value=txt.value.startsWith(raw)?txt.value.slice(raw.length).trimStart():txt.value;grow();ac.hidden=true;stick=true;fast=Date.now()+30000;txt.focus();poll();setTimeout(poll,150);setTimeout(poll,400);setTimeout(poll,900)}
  else alert(await r.text());
 };
 
@@ -2878,7 +2957,7 @@ addEventListener('scroll',()=>window.scrollTo(0,0));
 // after "Opslaan en herstarten": a calm screen; the page reloads by itself as soon as the node answers again
 function rsScreen(){
  document.body.style.cssText='height:100%;top:0';
- document.body.innerHTML='<div class="rs"><div class="rsc"><div class="rsp"></div><h2>Opgeslagen</h2><p>De node herstart. Deze pagina laadt vanzelf opnieuw zodra hij weer klaar is.</p><small>Bij nieuw wifi: zoek het nieuwe adres of ga naar mc7580.local</small></div></div>';
+ document.body.innerHTML='<div class="rs"><div class="rsc"><div class="rsp"></div><h2>'+_d('Opgeslagen')+'</h2><p>'+_d('De node herstart. Deze pagina laadt vanzelf opnieuw zodra hij weer klaar is.')+'</p><small>'+_d('Bij nieuw wifi: zoek het nieuwe adres of ga naar mc7580.local')+'</small></div></div>';
  const go=async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),2000);const r=await fetch('/api/state',{cache:'no-store',signal:c.signal});if(r.ok){location.reload();return}}catch(e){}setTimeout(go,1500)};
  setTimeout(go,5000);
 }
@@ -2916,7 +2995,7 @@ function ntMute(n,m){const a=ntM().filter(x=>x!==n);if(m)a.push(n);try{localStor
 function ntCnt(){
  const away=ntAway();
  const g=(seen.ch||[]).reduce((a,x)=>a+(ntMuted(x.n)||(!away&&!dmView&&x.n===cur.ch)?0:fresh(x.n)),0);
- const d=dm.c.reduce((a,c)=>a+(c.p===0&&(away||c.id!==dmView)?dmUn(c):0),0);
+ const d=dm.c.reduce((a,c)=>a+(c.p===0&&!ntMuted('@'+c.id)&&(away||c.id!==dmView)?dmUn(c):0),0);
  return g+d;
 }
 function ntCheck(){
@@ -2925,15 +3004,15 @@ function ntCheck(){
  document.title=(n>0?'('+(n>99?'99+':n)+') ':'')+NT0;
  if(ntInit&&n>ntLast){
   ntBeep();
-  if(ntPop()&&Notification.permission==='granted'){try{const x=new Notification('MC7580',{body:n===1?'1 nieuw bericht':n+' nieuwe berichten',tag:'mc7580'});x.onclick=()=>{window.focus();x.close()}}catch(e){}}
+  if(ntPop()&&Notification.permission==='granted'){try{const x=new Notification('MC7580',{body:n===1?_d('1 nieuw bericht'):_d('{0} nieuwe berichten',n),tag:'mc7580'});x.onclick=()=>{window.focus();x.close()}}catch(e){}}
  }
  ntInit=true;ntLast=n;
 }
 function ntHint(){
- let t='Toont het aantal ongelezen berichten in de tabtitel en speelt een korte toon bij nieuwe berichten die je nog niet zag. Werkt alleen zolang deze pagina open staat. ';
- if(!ntPop())t+='Een pop-up kan op dit adres niet: de browser staat dat alleen toe op een beveiligd adres (https). Op een laptop met Chrome kun je dit adres toestaan via chrome://flags/#unsafely-treat-insecure-origin-as-secure. Op iPhone zijn pop-ups voor deze pagina niet mogelijk.';
- else t+=Notification.permission==='granted'?'Pop-ups staan aan.':Notification.permission==='denied'?'Pop-ups zijn in de browser geblokkeerd.':'Bij het aanzetten vraagt de browser toestemming voor pop-ups.';
- t+=' Een bericht waarin iemand jou met @naam noemt, geeft altijd de toon, ook als je die groep open hebt. Per groep kun je meldingen uitzetten: klap de groep open in de groepenlijst.';
+ let t=_t('s.n1');
+ if(!ntPop())t+=_t('s.n2');
+ else t+=_t(Notification.permission==='granted'?'s.n3':Notification.permission==='denied'?'s.n4':'s.n5');
+ t+=_t('s.n6');
  $('ntfH').textContent=t;
 }
 $('f_ntf').checked=ntOn();ntHint();
@@ -2950,36 +3029,36 @@ function pushUi(){
  if(!pushInit){pushInit=true;sw.checked=!!push.on;$('f_ps').value=push.s||'';$('f_pt').value=push.t||''}   // what you type is never overwritten by an answer from the node
  else if(push.on)sw.checked=true;
  $('cfg').classList.toggle('pon',sw.checked);
- let t='Stuurt een melding naar de ntfy-app op je telefoon, ook als deze pagina dicht is. Er gaat alleen een korte tekst weg zoals "Je bent genoemd in #naam" of "Nieuw privébericht": nooit de tekst van het bericht of de naam van de afzender. Zonder server en topic doet de node niets met internet. ';
- t+='Vul de server in (bijvoorbeeld ntfy.sh, of je eigen server) en kies een eigen topic: iedereen die het topic kent kan de meldingen lezen, dus maak het lang en moeilijk te raden. Installeer de ntfy-app en abonneer je op hetzelfde topic. De verbinding is versleuteld, maar de node controleert het certificaat van de server niet. ';
- t+=push.on?'Bij een groep krijg je alleen een melding als iemand jou met @naam noemt, ook als je die groep open hebt; uitzetten kan in het uitklapmenu van de groep. Een privégesprek zet je aan in het uitklapmenu van het gesprek.':'Als het aan staat, verschijnt er per groep en per gesprek een schakelaar voor push.';
+ let t=_t('s.p1');
+ t+=_t('s.p2');
+ t+=_t(push.on?'s.p3':'s.p4');
  $('pushH').textContent=t;
 }
 async function pgSave(){
  $('pushH').dataset.err='';
- if(!pushReady){$('pushH').textContent='De node antwoordt nog niet; probeer het zo opnieuw.';$('pushH').dataset.err='1';loadPush();return}   // never send "off and empty" before the node has told what it has
+ if(!pushReady){$('pushH').textContent=_t('s.notready');$('pushH').dataset.err='1';loadPush();return}   // never send "off and empty" before the node has told what it has
  const on=$('f_push').checked&&$('f_ps').value.trim()&&$('f_pt').value.trim();
  if((on?1:0)===(push.on?1:0)&&$('f_ps').value.trim()===(push.s||'')&&$('f_pt').value.trim()===(push.t||''))return;   // nothing changed
  try{
   const r=await fetch('/api/push',{method:'POST',body:new URLSearchParams({on:on?'1':'0',s:$('f_ps').value.trim(),t:$('f_pt').value.trim()})});
   if(!r.ok){$('pushH').textContent=await r.text();$('pushH').dataset.err='1';return}
- }catch(e){$('pushH').textContent='Geen verbinding met de node.';$('pushH').dataset.err='1';return}
+ }catch(e){$('pushH').textContent=_t('e.noconn');$('pushH').dataset.err='1';return}
  await loadPush();
 }
 $('f_push').onchange=()=>{$('cfg').classList.toggle('pon',$('f_push').checked)};   // saved with the rest, see $('cfg').onsubmit
 $('pushTb').onclick=async()=>{
- const b=$('pushTb');b.disabled=true;b.textContent='Bezig…';
- const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Stuur testmelding';b.disabled=false},3500)};
+ const b=$('pushTb');b.disabled=true;b.textContent=_t('s.busy');
+ const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent=_t('s.pushtest');b.disabled=false},3500)};
  try{
   const r=await fetch('/api/pushtest',{method:'POST'});
   if(!r.ok){done(await r.text());return}
   for(let i=0;i<28;i++){
    await new Promise(f=>setTimeout(f,1000));
    const g=await fetch('/api/push',{cache:'no-store'});if(!g.ok)continue;push=await g.json();
-   if(push.r){done(push.r==='ok'?'Verstuurd ✓':push.r==='geen verbinding'?'Geen verbinding met de server':'Server zegt: '+push.r);return}
+   if(push.r){done(push.r==='ok'?_t('s.sent'):push.r==='geen verbinding'?_t('s.nosrv'):_t('s.srvsays')+push.r);return}
   }
-  done('Duurt te lang; kijk in de Log');
- }catch(e){done('Geen verbinding met de node')}
+  done(_t('s.toolong'));
+ }catch(e){done(_t('e.noconn2'))}
 };
 ['focus','blur'].forEach(ev=>addEventListener(ev,()=>setTimeout(ntCheck,50)));
 document.addEventListener('visibilitychange',()=>setTimeout(ntCheck,50));
@@ -2996,9 +3075,9 @@ setInterval(()=>{if(ntOn()&&document.hidden&&Date.now()-seenT>9000)refreshSeen()
   const r=e.target.closest&&e.target.closest('#list .row');
   if(!r||e.target.closest('a,input,textarea')||String(getSelection()))return;
   const it=[],tx=r.querySelector('.txt');
-  if(r.dataset.who)it.push(['Reageren',()=>window.ctxReply&&ctxReply(r.dataset.who,r.dataset.q)]);
-  if(r.dataset.mid)it.push(['Bericht details',()=>showMsg(+r.dataset.mid)]);
-  if(tx)it.push(['Kopieer tekst',()=>copy(tx.innerText)]);
+  if(r.dataset.who)it.push([_d('Reageren'),()=>window.ctxReply&&ctxReply(r.dataset.who,r.dataset.q)]);
+  if(r.dataset.mid)it.push([_d('Bericht details'),()=>showMsg(+r.dataset.mid)]);
+  if(tx)it.push([_d('Kopieer tekst'),()=>copy(tx.innerText)]);
   if(!it.length)return;
   e.preventDefault();
   cm=document.createElement('div');cm.id='cm';
@@ -3030,15 +3109,22 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&wrg)closeRg()});
 setTimeout(()=>document.body.classList.remove('boot'),2500);   // slow node: show the page anyway
 
 // ---- repeaters: talks to the node (/api/rpt). One request at a time; the node never waits, we ask again until it has the answer ----
-const rpNbC={},rpStC={},rpPC={};   // last neighbour answer per repeater, kept while the page is open
+// state of the repeater screens (nothing here survives a reload; your repeaters, routes and the saved-password list follow further down)
+const rpNbC={},rpStC={},rpPC={};   // last neighbour answer, status answer and ping result per repeater (key: 8 hex), kept while the page is open
+const rpOpen={},rpStP={};   // which cards are open and the previous status answer (for the up/down arrows)
+const rpPrevT={},rpCurT={};   // the tab you came from: the back button in the terminal goes one step back to it
+const rpLost={},rpOff={},rpSyT={};   // rpLost: our session at that repeater is gone (it restarted or only a guest login worked); rpOff: we logged out on purpose, so no automatic login until the next one; rpSyT: when we last compared with the node
+const rpCli={},rpVer={};   // rpCli: what was typed and answered per repeater; rpVer[k]={t:text,at:time}
+let rpCur=null,rpTabN=0,rpTok=0,rpBusy=false;   // open repeater, tab, token of the screen that may still draw, a request is running
+let rpErr='';   // why the last request failed (empty: it did not)
+let rpF={q:'',m:'all'};   // filter of the list: name search and all / direct / last hour
 function rpX(){   // top left: a cross, but inside one repeater (or its login / route screen) a back arrow
  const x=$('ovx'),inRp=ovMode==='cfg'&&rpCur&&!$('rp').hidden;
  $('rptabs').style.display=inRp?'none':'';   // inside one repeater the Node | Repeaters switch is not needed: more room
  if(x.dataset.b===(inRp?'1':'0'))return;x.dataset.b=inRp?'1':'0';
- x.setAttribute('aria-label',inRp?'Terug':'Sluiten');
+ x.setAttribute('aria-label',inRp?_d('Terug'):_d('Sluiten'));
  x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(inRp?'M15 5l-7 7 7 7':'M6 6l12 12M18 6L6 18')+'"/></svg>';
 }
-let rpCur=null,rpTabN=0,rpTok=0,rpBusy=false;
 const rpOn=()=>{try{return localStorage.getItem('dwst_rpt')==='1'}catch(e){return false}};   // Repeaterbeheer has its own switch in the Expert group, it works with Expert off too
 let rpo={};try{rpo=JSON.parse(localStorage.getItem('dwst_rpo')||'{}')}catch(e){}   // your own repeaters: key (8 hex) -> {n} ; the password is never kept
 let rpv={};try{rpv=JSON.parse(localStorage.getItem('dwst_rpv')||'{}')}catch(e){}   // route per repeater: key (8 hex) -> hash byte (2 hex) of the repeater in between
@@ -3047,16 +3133,15 @@ const rpoSave=()=>{try{localStorage.setItem('dwst_rpo',JSON.stringify(rpo))}catc
 let rpSv={};   // repeaters whose admin password the node keeps (first 8 characters of the key); the password itself never comes back to the page
 async function rpSvLoad(){try{const r=await fetch('/api/rptpw',{cache:'no-store'});if(r.ok){const l=await r.json();rpSv={};l.forEach(x=>{rpSv[x]=1})}}catch(e){}}
 async function rpPwSave(kf,pw){try{await fetch('/api/rptpw',{method:'POST',body:new URLSearchParams({k:kf,pw:pw})})}catch(e){}await rpSvLoad()}
-const rpN=n=>Number(n).toLocaleString('nl-NL');
-const rpD=(x,d)=>Number(x).toFixed(d).replace('.',',');
-function rpDur(s){const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+' d '+h+' u '+m+' m':h?h+' u '+m+' m':m?m+' m':Math.floor(s)+' s'}
+const rpN=n=>Number(n).toLocaleString(LOCALE());
+const rpD=(x,d)=>Number(x).toFixed(d).replace('.',_t('dec'));
+function rpDur(s){const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+' d '+h+' '+_t('u.h')+' '+m+' m':h?h+' '+_t('u.h')+' '+m+' m':m?m+' m':Math.floor(s)+' s'}
 function rpApply(){const on=rpOn();let st=false;try{st=localStorage.getItem('dwst_rpt')==='1'}catch(e){}$('f_rpt').checked=st;$('rptabs').hidden=!on;rpTab(0)}
 function rpTab(n){rpTok++;$('cfg').classList.remove('tmode');$('cfg').classList.toggle('rpm',!!n);$('rp').hidden=!n;const b=$('rptabs').children;b[0].classList.toggle('on',!n);b[1].classList.toggle('on',!!n);if(n){rpCur=null;rpList()}rpX()}
 const RPCH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mut);flex:none"><path d="m9 6 6 6-6 6"/></svg>';
 function rpRow(l,name,sub,tag,key){return '<div class="rr" data-k="'+esc(key)+'"><div class="rb"><b><span class="nm">'+esc(name)+'</span>'+tag+'</b><small>'+esc(sub)+'</small></div>'+RPCH+'</div>'}
 // ask the node and wait for the answer; null = could not ask (message in rpErr)
-let rpErr='';
-const rpNoAns=j=>'Geen antwoord van de repeater. Hij kan te ver weg zijn'+(j&&j.ntp===false?', of de klok van de node staat nog niet goed (de repeater weigert dan het inloggen)':'')+'. Probeer het opnieuw.';
+const rpNoAns=j=>_d('Geen antwoord van de repeater.')+' '+_d('Hij kan te ver weg zijn')+(j&&j.ntp===false?_d(', of de klok van de node staat nog niet goed (de repeater weigert dan het inloggen)'):'')+_d('. Probeer het opnieuw.');
 function rpPop(t,m,cb){   // a message the person has to tap away: used when a failed attempt logged us out
  const o=document.createElement('div');o.className='rpop';o.innerHTML='<div class="rpb"><b></b><p></p><button type="button">OK</button></div>';
  o.querySelector('b').textContent=t;o.querySelector('p').textContent=m;
@@ -3068,17 +3153,24 @@ function rpBhSet(k8,busy){
  const kf=Object.keys(adv).find(x=>x.startsWith(k8))||k8,nm=(rpo[k8]&&rpo[k8].n)||'?',a=!!rpo[k8]&&!rpo[k8].g&&!rpLost[k8];
  w.innerHTML=rpBeh(a,rpIsLost(k8),busy);rpHelp();const b=$('rpBh');if(b&&!busy)b.onclick=()=>rpLogin(k8,nm,kf,a);
 }
+// log in again with the password the node keeps; the Beheerder row shows "bezig met inloggen" meanwhile
+async function rpSavedLogin(k8,kf){
+ rpBhSet(k8,1);const l=await rpReq0('login',kf,'',true);
+ if(l&&l.st===2&&l.role>=2)delete rpLost[k8];   // before the row is drawn again, so it turns green
+ rpBhSet(k8,0);
+ return l;
+}
 async function rpReq(op,kf,a,sv){
  const k8=kf.slice(0,8);
  // logged out earlier (a request stayed unanswered) and the node keeps the password: log in again first, by itself
- if(op!=='login'&&op!=='ping'&&rpLost[k8]&&rpSv[k8]){rpBhSet(k8,1);const l=await rpReq0('login',kf,'',true);if(l&&l.st===2&&l.role>=2)delete rpLost[k8];rpBhSet(k8,0);if(!l||l.st!==2)return l}
+ if(op!=='login'&&op!=='ping'&&rpLost[k8]&&rpSv[k8]&&!rpOff[k8]){const l=await rpSavedLogin(k8,kf);if(!l||l.st!==2)return l}
  let j=await rpReq0(op,kf,a,sv);
  let m=j?(j.st===3?(j.err||''):''):rpErr;
  // the repeater forgot us (it restarted) and the node keeps the password: log in again by itself and ask once more
- if(op!=='login'&&/inloggen/i.test(m)&&rpSv[k8]){rpBhSet(k8,1);const l=await rpReq0('login',kf,'',true);rpBhSet(k8,0);if(l&&l.st===2&&l.role>=2){delete rpLost[k8];j=await rpReq0(op,kf,a);m=j?(j.st===3?(j.err||''):''):rpErr}}
+ if(op!=='login'&&/inloggen/i.test(m)&&rpSv[k8]){const l=await rpSavedLogin(k8,kf);if(l&&l.st===2&&l.role>=2){j=await rpReq0(op,kf,a);m=j?(j.st===3?(j.err||''):''):rpErr}}
  // two requests stayed unanswered: the node forgot the login. Say so, and show Beheer again when the message is tapped away
  if(op!=='login'&&j&&j.st===3&&j.lo&&rpo[k8]&&!rpo[k8].g){rpLost[k8]=true;delete rpStC[k8];
-  rpPop('Uitgelogd','De repeater antwoordde twee keer niet, daarom ben je uitgelogd. '+(rpSv[k8]?'Het wachtwoord blijft bewaard: bij de volgende keer verversen logt je node zelf weer in.':'Log opnieuw in via Beheer.'),()=>{if(rpCur===k8)rpDet(k8,0)})}
+  rpPop(_d('Uitgelogd'),_d('De repeater antwoordde twee keer niet, daarom ben je uitgelogd. ')+(rpSv[k8]?_d('Het wachtwoord blijft bewaard: bij de volgende keer verversen logt je node zelf weer in.'):_d('Log opnieuw in via Beheer.')),()=>{if(rpCur===k8)rpDet(k8,0)})}
  // the node forgot our login (it restarted): drop the "ingelogd" state and show Beheer again
  if(op!=='login'&&/inloggen/i.test(m)&&rpo[k8]&&!rpo[k8].g&&!rpLost[k8]){rpLost[k8]=true;delete rpStC[k8];if(rpCur===k8)setTimeout(()=>{if(rpCur===k8)rpDet(k8,0)},1800)}
  return j;
@@ -3087,8 +3179,8 @@ async function rpReq0(op,kf,a,sv){
  const k8=kf.slice(0,8);
  rpErr='';
  let r;
- try{r=await fetch('/api/rpt',{method:'POST',body:new URLSearchParams({op:op,k:kf,a:a||'',v:rpv[k8]||'',s:sv?'1':''})})}catch(e){rpErr='Geen verbinding met de node';return null}
- if(!r.ok){let m='Het lukte niet';try{m=(await r.json()).err||m}catch(e){}rpErr=m.trim();return null}
+ try{r=await fetch('/api/rpt',{method:'POST',body:new URLSearchParams({op:op,k:kf,a:a||'',v:rpv[k8]||'',s:sv?'1':''})})}catch(e){rpErr=_d('Geen verbinding met de node');return null}
+ if(!r.ok){let m=_d('Het lukte niet');try{m=(await r.json()).err||m}catch(e){}rpErr=m.trim();return null}
  const t0=Date.now();
  let w=350;   // first look quickly, then every half second (the node only reads a flag, this costs it nothing)
  while(Date.now()-t0<180000){   // as long as the node may wait: up to about 40 s per try, a second try over flood, and a login first
@@ -3097,11 +3189,10 @@ async function rpReq0(op,kf,a,sv){
    if(j.st===2||j.st===3){if(j.k!==k8)continue;return j}
   }catch(e){}
  }
- rpErr='De node gaf geen antwoord';return null;
+ rpErr=_d('De node gaf geen antwoord');return null;
 }
-let rpF={q:'',m:'all'};   // filter of the list: name search and all / direct / last hour
 const RPOLD=8*86400;   // flood adverts go at most every 168 h (7 days): older than 8 days = gone
-const rpH=o=>o.h==null?9:o.h,rpHs=h=>h==null?'':h===0?' · direct':' · '+h+(h===1?' hop':' hops');
+const rpH=o=>o.h==null?9:o.h,rpHs=h=>h==null?'':h===0?' · '+_d('direct'):' · '+(h===1?_d('{0} hop',h):_d('{0} hops',h));
 function rpNear(){
  const now=Math.floor(Date.now()/1000),q=rpF.q.trim().toLowerCase();
  return Object.keys(adv).filter(k=>adv[k].y===2&&!rpo[k.slice(0,8)]&&now-(adv[k].t||0)<RPOLD).map(k=>Object.assign({k:k},adv[k])).filter(o=>
@@ -3110,9 +3201,9 @@ function rpNear(){
 function rpFill(){
  const now=Math.floor(Date.now()/1000),l=rpNear(),all=Object.keys(adv).filter(k=>adv[k].y===2&&!rpo[k.slice(0,8)]&&rpH(adv[k])<=3&&now-(adv[k].t||0)<RPOLD).length;
  let h='';
- if(l.length){h='<div class="grp" style="padding:0">';l.slice(0,40).forEach(o=>{h+=rpRow(String(o.n||'?')[0],o.n||'?','advert '+ago(now-(o.t||0))+rpHs(o.h),'',o.k.slice(0,8))});h+='</div>';if(l.length>40)h+='<p class="cfh">De eerste 40 van '+l.length+'. Zoek op naam om verder te kijken.</p>'}
- else h=all?'<p class="cfh">Geen repeaters gevonden. Pas de zoekopdracht of het filter aan.</p>':'<p class="cfh">Nog geen repeaters gehoord. Wacht tot een repeater een advert stuurt.</p>';
- $('rpL').innerHTML=h;$('rpN').textContent=all?(l.length===all?all:l.length+' van '+all):'';
+ if(l.length){h='<div class="grp" style="padding:0">';l.slice(0,40).forEach(o=>{h+=rpRow(String(o.n||'?')[0],o.n||'?',_d('advert {0}',ago(now-(o.t||0)))+rpHs(o.h),'',o.k.slice(0,8))});h+='</div>';if(l.length>40)h+='<p class="cfh">'+_d('De eerste 40 van {0}. Zoek op naam om verder te kijken.',l.length)+'</p>'}
+ else h=all?'<p class="cfh">'+_d('Geen repeaters gevonden. Pas de zoekopdracht of het filter aan.')+'</p>':'<p class="cfh">'+_d('Nog geen repeaters gehoord. Wacht tot een repeater een advert stuurt.')+'</p>';
+ $('rpL').innerHTML=h;$('rpN').textContent=all?(l.length===all?all:_d('{0} van {1}',l.length,all)):'';
 }
 function rpList(){
  rpSvLoad();
@@ -3121,75 +3212,73 @@ function rpList(){
  Object.keys(adv).filter(k=>adv[k].y===2).forEach(k=>{heard[k.slice(0,8)]=Object.assign({k:k},adv[k])});
  const own=Object.keys(rpo).sort((a,b)=>(rpo[a].g?1:0)-(rpo[b].g?1:0));
  let h='';
- if(own.length){h+='<div class="gl">Jouw repeaters</div><div class="grp" style="padding:0">';own.forEach(k=>{const o=heard[k];h+=rpRow(String(rpo[k].n||'?')[0],rpo[k].n||'?',o?'gehoord '+ago(now-(o.t||0))+rpHs(o.h):'nu niet gehoord',rpo[k].g?'<span class="tag">Gast</span>':'<span class="tag ad">Beheer</span>',k)});h+='</div>'}
- h+='<div class="gl">Gehoord in de buurt <span id="rpN"></span></div><div class="rpf"><input type="search" id="rpQ" placeholder="Zoek op naam" aria-label="Zoek repeater" autocomplete="off" autocapitalize="off" value="'+esc(rpF.q)+'"><div class="rpfc">'
-  +[['all','Alle'],['dir','Direct'],['hr','Laatste uur']].map(x=>'<button type="button" data-m="'+x[0]+'" class="'+(rpF.m===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div><div id="rpL"></div>'
-  +'<p class="cfh">Tik op een repeater om de status te zien. Dat werkt voor elke repeater. Beheren kan alleen met het beheerderswachtwoord. De lijst begint met de repeaters die je direct hoort, daarna 1, 2 en 3 hops verder. Verder weg dan 3 hops staat er niet in, en repeaters die langer dan 8 dagen niets lieten horen ook niet.</p>';
+ if(own.length){h+='<div class="gl">'+_d('Jouw repeaters')+'</div><div class="grp" style="padding:0">';own.forEach(k=>{const o=heard[k];h+=rpRow(String(rpo[k].n||'?')[0],rpo[k].n||'?',o?_d('gehoord {0}',ago(now-(o.t||0)))+rpHs(o.h):_d('nu niet gehoord'),rpo[k].g?'<span class="tag">'+_d('Gast')+'</span>':'<span class="tag ad">'+_d('Beheer')+'</span>',k)});h+='</div>'}
+ h+='<div class="gl">'+_d('Gehoord in de buurt ')+'<span id="rpN"></span></div><div class="rpf"><input type="search" id="rpQ" placeholder="'+_d('Zoek op naam')+'" aria-label="'+_d('Zoek repeater')+'" autocomplete="off" autocapitalize="off" value="'+esc(rpF.q)+'"><div class="rpfc">'
+  +[['all',_d('Alle')],['dir','Direct'],['hr',_d('Laatste uur')]].map(x=>'<button type="button" data-m="'+x[0]+'" class="'+(rpF.m===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div><div id="rpL"></div>'
+  +'<p class="cfh">'+_d('Tik op een repeater om de status te zien. Dat werkt voor elke repeater. Beheren kan alleen met het beheerderswachtwoord. De lijst begint met de repeaters die je direct hoort, daarna 1, 2 en 3 hops verder. Verder weg dan 3 hops staat er niet in, en repeaters die langer dan 8 dagen niets lieten horen ook niet.')+'</p>';
  $('rp').innerHTML=h;
  $('rpQ').oninput=()=>{rpF.q=$('rpQ').value;rpFill()};
  $('rp').querySelectorAll('.rpfc button').forEach(b=>b.onclick=()=>{rpF.m=b.dataset.m;$('rp').querySelectorAll('.rpfc button').forEach(x=>x.classList.toggle('on',x===b));rpFill()});
  rpFill();
 }
-const rpEv=v=>[[1,'Geheugen vol'],[2,'Zond in drukte'],[4,'Radio even doof'],[256,'Interne melding']].filter(x=>v&x[0]).map(x=>x[1]).join(', ')||'Onbekend ('+v+')';
+const rpEv=v=>[[1,_d('Geheugen vol')],[2,_d('Zond in drukte')],[4,_d('Radio even doof')],[256,_d('Interne melding')]].filter(x=>v&x[0]).map(x=>x[1]).join(', ')||_d('Onbekend ({0})',v);
 function rpStRows(j,p){
  const s=j.s,q=p&&p.s,up=s.up||1,tx=s.txa/up*100,rx=s.rxa/up*100;
  const dl=(a,b,u,d,hi)=>{if(b==null||a===b)return '';const x=a-b;return '<small style="color:'+((hi?x>0:x<0)?'#34c759':'#ff9f0a')+'">'+(x>0?'↑ ':'↓ ')+rpD(Math.abs(x),d)+' '+u+'</small>'};
  const air=(l,x,t)=>'<div class="kv" style="min-height:58px"><span>'+l+'</span><span class="ab2"><span>'+rpD(x,2)+'% · '+rpDur(t)+'</span><span class="abr"><i style="width:'+Math.min(100,x*10).toFixed(1)+'%"></i></span></span></div>';
  const kv=(a,b,c)=>'<div class="kv" style="min-height:'+(c?58:46)+'px"><span>'+a+'</span><span>'+b+(c||'')+'</span></div>',sm=t=>'<small>'+t+'</small>';
  const cl=(t,c)=>'<span style="color:'+c+';font-weight:600">'+t+'</span>',lv=(x,a,b,c,d)=>x>=a?'#34c759':x>=b?'#a3d65c':x>=c?'#ffcc00':x>=d?'#ff9500':'#ff453a';   // green ... red
- return kv('Voeding',s.mv?cl(rpD(s.mv/1000,2)+' V',lv(s.mv/1000,4.0,3.8,3.6,3.4)):'onbekend',s.mv&&q&&q.mv?dl(s.mv/1000,q.mv/1000,'V',3,true):'')+kv('Bedrijfstijd',rpDur(s.up))
-  +air('Zendtijd',tx,s.txa)+air('Ontvangtijd',rx,s.rxa)
-  +kv('Laatste RSSI',cl(s.rssi+' dBm',lv(s.rssi,-85,-100,-110,-118)),q?dl(s.rssi,q.rssi,'dBm',0,true):'')+kv('Laatste SNR',cl(rpD(s.snr,1)+' dB',lv(s.snr,5,0,-5,-7)),q?dl(s.snr,q.snr,'dB',1,true):'')+kv('Ruisvloer',cl(s.nf+' dBm',lv(-s.nf,105,100,95,85)),q?dl(s.nf,q.nf,'dBm',0,false):'')
-  +kv('Verzonden',rpN(s.tx),sm('direct '+rpN(s.sd)+' · flood '+rpN(s.sf)))+kv('Ontvangen',rpN(s.rx),sm('direct '+rpN(s.rd)+' · flood '+rpN(s.rf)))+kv('Dubbel ontvangen',rpN(s.dd+s.df),sm('direct '+rpN(s.dd)+' · flood '+rpN(s.df)))+kv('Fouten',rpN(s.er))+(s.ev==null?'':s.ev?kv('Meldingen',cl(rpEv(s.ev),'#ff9f0a'),sm('Blijven staan tot de repeater herstart')):kv('Meldingen',cl('Geen','#34c759')))+kv('Uitgaande wachtrij',s.q)
-  +'<div class="rcn" style="border:0;border-top:1px solid var(--ln)">Bijgewerkt '+rpHm(j.at)+'. De pijltjes tonen het verschil met de vorige meting.</div>';
+ return kv(_d('Voeding'),s.mv?cl(rpD(s.mv/1000,2)+' V',lv(s.mv/1000,4.0,3.8,3.6,3.4)):_d('onbekend'),s.mv&&q&&q.mv?dl(s.mv/1000,q.mv/1000,'V',3,true):'')+kv(_d('Bedrijfstijd'),rpDur(s.up))
+  +air(_d('Zendtijd'),tx,s.txa)+air(_d('Ontvangtijd'),rx,s.rxa)
+  +kv(_d('Laatste RSSI'),cl(s.rssi+' dBm',lv(s.rssi,-85,-100,-110,-118)),q?dl(s.rssi,q.rssi,'dBm',0,true):'')+kv(_d('Laatste SNR'),cl(rpD(s.snr,1)+' dB',lv(s.snr,5,0,-5,-7)),q?dl(s.snr,q.snr,'dB',1,true):'')+kv(_d('Ruisvloer'),cl(s.nf+' dBm',lv(-s.nf,105,100,95,85)),q?dl(s.nf,q.nf,'dBm',0,false):'')
+  +kv(_d('Verzonden'),rpN(s.tx),sm(_d('direct')+' '+rpN(s.sd)+' · flood '+rpN(s.sf)))+kv(_d('Ontvangen'),rpN(s.rx),sm(_d('direct')+' '+rpN(s.rd)+' · flood '+rpN(s.rf)))+kv(_d('Dubbel ontvangen'),rpN(s.dd+s.df),sm(_d('direct')+' '+rpN(s.dd)+' · flood '+rpN(s.df)))+kv(_d('Fouten'),rpN(s.er))+(s.ev==null?'':s.ev?kv(_d('Meldingen'),cl(rpEv(s.ev),'#ff9f0a'),sm(_d('Blijven staan tot de repeater herstart'))):kv(_d('Meldingen'),cl(_d('Geen'),'#34c759')))+kv(_d('Uitgaande wachtrij'),s.q)
+  +'<div class="rcn" style="border:0;border-top:1px solid var(--ln)">'+_d('Bijgewerkt {0}. De pijltjes tonen het verschil met de vorige meting.',rpHm(j.at))+'</div>';
 }
-const rpMap=o=>o&&o.la!=null?'<a class="rpm" href="https://www.openstreetmap.org/?mlat='+o.la+'&mlon='+o.lo+'#map=14/'+o.la+'/'+o.lo+'" target="_blank" rel="noopener noreferrer">Kaart ↗</a>':'';   // opens OpenStreetMap only when you tap it
+const rpMap=o=>o&&o.la!=null?'<a class="rpm" href="https://www.openstreetmap.org/?mlat='+o.la+'&mlon='+o.lo+'#map=14/'+o.la+'/'+o.lo+'" target="_blank" rel="noopener noreferrer">'+_d('Kaart ↗')+'</a>':'';   // opens OpenStreetMap only when you tap it
 const rpCol=x=>x>=5?'#34c759':x>=0?'#a3d65c':x>=-5?'#ffcc00':x>=-8?'#ff9500':'#ff453a';
-const rpHm=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const rpHm=t=>new Date(t).toLocaleTimeString(LOCALE(),{hour:'2-digit',minute:'2-digit'});
 const rpHelp=()=>{const on=$('ovi').classList.contains('on');$('rp').querySelectorAll('.cfh').forEach(h=>{if(h.id!=='rpLm'&&!h.closest('.rcb'))h.style.display=on?'':'none'})};
-const rpVia=k=>{const v=rpv[k];if(!v)return rpPadAuto(k);const kk=Object.keys(adv).find(a=>a.startsWith(v)&&adv[a].y===2);return 'Via '+(kk?adv[kk].n:v.toUpperCase())+' ('+v+')'};
-const rpPadAuto=k=>{const kk=Object.keys(adv).find(x=>x.startsWith(k)),o=kk?adv[kk]:null;return !o||o.h==null?'Onbekend':o.h===0?'Direct':o.h+(o.h===1?' hop':' hops')};
-const rpPrevT={},rpCurT={};   // the tab you came from: the back button in the terminal goes one step back to it
-const rpLost={},rpCli={},rpVer={},rpSyT={},rpIsLost=k=>!!rpo[k]&&!rpo[k].g&&!!rpLost[k];   // rpVer[k]={t:text,at:time}   // rpLost: our session at that repeater is gone (it restarted or only a guest login worked); rpCli: what was typed and answered per repeater
-const rpOpen={},rpStP={};   // which cards are open and the previous status answer (for the up/down arrows), kept while the page is open
+const rpVia=k=>{const v=rpv[k];if(!v)return rpPadAuto(k);const kk=Object.keys(adv).find(a=>a.startsWith(v)&&adv[a].y===2);return _d('Via {0}',(kk?adv[kk].n:v.toUpperCase())+' ('+v+')')};
+const rpPadAuto=k=>{const kk=Object.keys(adv).find(x=>x.startsWith(k)),o=kk?adv[kk]:null;return !o||o.h==null?_d('Onbekend'):o.h===0?_d('Direct'):(o.h===1?_d('{0} hop',o.h):_d('{0} hops',o.h))};
 const rpSvg=(d,s,w)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" style="flex:none">'+d+'</svg>';
 const RPRF=rpSvg('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/>',20,1.8),RPKEY=rpSvg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',22,1.8);
 function rpCard(id,title,o){
- return '<div class="grp rcd" id="rc_'+id+'" style="padding:0"><div class="rch" data-c="'+id+'"><b>'+title+'</b><span class="rcr">'+(o.right||'')+'</span>'+(o.rf?'<button type="button" class="rcf" data-f="'+id+'" aria-label="Ophalen">'+RPRF+'</button>':'')
+ return '<div class="grp rcd" id="rc_'+id+'" style="padding:0"><div class="rch" data-c="'+id+'"><b>'+title+'</b><span class="rcr">'+(o.right||'')+'</span>'+(o.rf?'<button type="button" class="rcf" data-f="'+id+'" aria-label="'+_d('Ophalen')+'">'+RPRF+'</button>':'')
   +'<svg class="rcv'+(o.open?' up':'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="rcb"'+(o.open?'':' hidden')+'>'+(o.body||'')+'</div></div>'+(o.sub?'<p class="cfh rcs">'+o.sub+'</p>':'');
 }
-const rpBeh=(adm,lost,busy)=>busy?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#ff9f0a;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#ff9f0a">bezig met inloggen…</span></div></div><p class="cfh rcs">De node logt zelf in met het bewaarde wachtwoord.</p>'
- :adm?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#34c759;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#34c759">ingelogd</span>'+RPCH+'</div></div><p class="cfh rcs">Tik op Beheerder om het wachtwoord te wijzigen.</p>'
- :lost?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#ff453a;display:flex">'+RPKEY+'</span><b>Beheerder</b><span class="rcr" style="color:#ff453a">uitgelogd</span>'+RPCH+'</div></div><p class="cfh rcs">De node is niet (meer) ingelogd bij deze repeater. Tik op Beheerder om opnieuw in te loggen.</p>'
- :'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:var(--acc);display:flex">'+RPKEY+'</span><b>Beheer</b>'+RPCH+'</div></div><p class="cfh rcs">Log één keer in als beheerder om te kunnen instellen. Staat de schakelaar Bewaar op je node aan, dan bewaart je node het wachtwoord.</p>';
+const rpIsLost=k=>!!rpo[k]&&!rpo[k].g&&!!rpLost[k];   // we think we are admin, but the node lost the session
+const rpBeh=(adm,lost,busy)=>busy?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#ff9f0a;display:flex">'+RPKEY+'</span><b>'+_d('Beheerder')+'</b><span class="rcr" style="color:#ff9f0a">'+_d('bezig met inloggen…')+'</span></div></div><p class="cfh rcs">'+_d('De node logt zelf in met het bewaarde wachtwoord.')+'</p>'
+ :adm?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#34c759;display:flex">'+RPKEY+'</span><b>'+_d('Beheerder')+'</b><span class="rcr" style="color:#34c759">'+_d('ingelogd')+'</span>'+RPCH+'</div></div><p class="cfh rcs">'+_d('Tik op Beheerder om het wachtwoord te wijzigen.')+'</p>'
+ :lost?'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:#ff453a;display:flex">'+RPKEY+'</span><b>'+_d('Beheerder')+'</b><span class="rcr" style="color:#ff453a">'+_d('uitgelogd')+'</span>'+RPCH+'</div></div><p class="cfh rcs">'+_d('De node is niet (meer) ingelogd bij deze repeater. Tik op Beheerder om opnieuw in te loggen.')+'</p>'
+ :'<div class="grp rcd" style="padding:0"><div class="rch" id="rpBh"><span style="color:var(--acc);display:flex">'+RPKEY+'</span><b>'+_d('Beheer')+'</b>'+RPCH+'</div></div><p class="cfh rcs">'+_d('Log één keer in als beheerder om te kunnen instellen. Staat de schakelaar Bewaar op je node aan, dan bewaart je node het wachtwoord.')+'</p>';
 function rpNb(j){
  const list=(j.nb||[]).slice().sort((a,b)=>b[2]-a[2]);
  return list.map(x=>{
   const id=x[0],kk=Object.keys(adv).find(a=>a.startsWith(id)),o=kk?adv[kk]:null,snr=x[2]/4,nm=o?o.n:id,n=snr>=5?4:snr>=0?3:snr>=-5?2:1,c=rpCol(snr);
-  return '<div class="rr'+(o?'':' nk')+'"'+(o?' data-k="'+esc(id)+'"':'')+'><div class="rb"><b><span class="nm">'+esc(nm)+'</span></b><small>'+(o?esc(id.slice(0,4).toUpperCase())+' · gehoord '+ago(x[1])+(o.la!=null?' · '+rpMap(o):''):'niet bekend bij jouw node · '+ago(x[1]))+'</small></div><div class="nbv"><span class="sb">'+[0,1,2,3].map(i=>'<i style="height:'+(5+i*3)+'px'+(i<n?';background:'+c:'')+'"></i>').join('')+'</span><small>SNR '+rpD(snr,1)+' dB</small></div>'+(o?RPCH:'<span style="width:16px;flex:none"></span>')+'</div>'}).join('');
+  return '<div class="rr'+(o?'':' nk')+'"'+(o?' data-k="'+esc(id)+'"':'')+'><div class="rb"><b><span class="nm">'+esc(nm)+'</span></b><small>'+(o?esc(id.slice(0,4).toUpperCase())+' · '+_d('gehoord {0}',ago(x[1]))+(o.la!=null?' · '+rpMap(o):''):_d('niet bekend bij jouw node · {0}',ago(x[1])))+'</small></div><div class="nbv"><span class="sb">'+[0,1,2,3].map(i=>'<i style="height:'+(5+i*3)+'px'+(i<n?';background:'+c:'')+'"></i>').join('')+'</span><small>SNR '+rpD(snr,1)+' dB</small></div>'+(o?RPCH:'<span style="width:16px;flex:none"></span>')+'</div>'}).join('');
 }
-const rpRole=r=>r>=2?'beheerder':r===1?'alleen lezen':'gast';
+const rpRole=r=>r>=2?_d('beheerder'):r===1?_d('alleen lezen'):_d('gast');
 function rpLogin(k,nm,kf,chg){
  const my=++rpTok;rpBusy=false;rpCur=k;const k8=kf.slice(0,8),had=!!rpSv[k8];
- $('rp').innerHTML='<div class="rlg"><button type="button" class="rlc" id="rlC">Annuleren</button><div class="rlt">Beheer</div>'
-  +'<div class="gl">Repeater</div><div class="grp" style="padding:0"><div class="kv"><span>Naam</span><span>'+esc(nm)+'</span></div><div class="kv"><span>Type</span><span>Repeater</span></div></div>'
-  +'<div class="gl">Sessie</div><div class="grp" style="padding:0"><div class="kv"><span>Inloggen</span><span style="color:'+(chg?'#34c759':'#ff453a')+'">'+(chg?'ingelogd':'uitgelogd')+'</span></div><div class="kv"><span>Bewaard wachtwoord</span><span>'+(had?'••••••••':'geen')+'</span></div></div>'
-  +'<div class="gl">'+(chg?'Nieuw wachtwoord':'Authenticatie')+'</div><div class="grp" style="padding:12px 16px"><input type="password" id="rpPw" placeholder="Wachtwoord" autocomplete="off" autocapitalize="off" maxlength="60"></div>'
-  +'<div class="grp" style="margin-top:12px"><div class="fl swrow"><span class="t">Bewaar op je node</span><label class="sw"><input type="checkbox" id="rpSv" checked><span class="sl"></span></label></div></div>'
-  +'<p class="cfh" id="rpLm">'+(chg?'Je bent ingelogd. Vul een nieuw wachtwoord in om het bewaarde wachtwoord te vervangen. Het oude blijft staan tot een nieuw wachtwoord werkt.'+(had?' Uitloggen vergeet alleen de sessie: het bewaarde wachtwoord blijft staan.':''):had?'Verbinden met het bewaarde wachtwoord…':'Eén keer invullen. Staat de schakelaar aan, dan bewaart je node het wachtwoord in zijn eigen geheugen (niet op je telefoon) en hoef je het nooit meer in te vullen, ook niet na een herstart van de repeater.')+'</p><button type="button" class="pbtn" id="rpLi">Verbinden</button>'+(chg?'<button type="button" class="pbtn" id="rpOut" style="background:none;color:#ff453a">Uitloggen</button>':'')+'</div>';
+ $('rp').innerHTML='<div class="rlg"><button type="button" class="rlc" id="rlC">'+_d('Annuleren')+'</button><div class="rlt">'+_d('Beheer')+'</div>'
+  +'<div class="gl">'+_d('Repeater')+'</div><div class="grp" style="padding:0"><div class="kv"><span>'+_d('Naam')+'</span><span>'+esc(nm)+'</span></div><div class="kv"><span>'+_d('Type')+'</span><span>'+_d('Repeater')+'</span></div></div>'
+  +'<div class="gl">'+_d('Sessie')+'</div><div class="grp" style="padding:0"><div class="kv"><span>'+_d('Inloggen')+'</span><span style="color:'+(chg?'#34c759':'#ff453a')+'">'+(chg?_d('ingelogd'):_d('uitgelogd'))+'</span></div><div class="kv"><span>'+_d('Bewaard wachtwoord')+'</span><span>'+(had?'••••••••':_d('geen'))+'</span></div></div>'
+  +'<div class="gl">'+(chg?_d('Nieuw wachtwoord'):_d('Authenticatie'))+'</div><div class="grp" style="padding:12px 16px"><input type="password" id="rpPw" placeholder="'+_d('Wachtwoord')+'" autocomplete="off" autocapitalize="off" maxlength="60"></div>'
+  +'<div class="grp" style="margin-top:12px"><div class="fl swrow"><span class="t">'+_d('Bewaar op je node')+'</span><label class="sw"><input type="checkbox" id="rpSv" checked><span class="sl"></span></label></div></div>'
+  +'<p class="cfh" id="rpLm">'+(chg?_d('Je bent ingelogd. Vul een nieuw wachtwoord in om het bewaarde wachtwoord te vervangen. Het oude blijft staan tot een nieuw wachtwoord werkt.')+(had?_d(' Uitloggen vergeet alleen de sessie: het bewaarde wachtwoord blijft staan.'):''):had?_d('Verbinden met het bewaarde wachtwoord…'):_d('Eén keer invullen. Staat de schakelaar aan, dan bewaart je node het wachtwoord in zijn eigen geheugen (niet op je telefoon) en hoef je het nooit meer in te vullen, ook niet na een herstart van de repeater.'))+'</p><button type="button" class="pbtn" id="rpLi">'+_d('Verbinden')+'</button>'+(chg?'<button type="button" class="pbtn" id="rpOut" style="background:none;color:#ff453a">'+_d('Uitloggen')+'</button>':'')+'</div>';
  rpX();$('rlC').onclick=()=>rpDet(k,0);
  const ot=$('rpOut');if(ot)ot.onclick=async()=>{
   if(rpBusy)return;ot.disabled=true;
-  try{const r=await fetch('/api/rptout',{method:'POST'});if(!r.ok)throw 0}catch(e){ot.disabled=false;$('rpLm').textContent='Uitloggen lukte niet: er loopt nog een verzoek. Probeer het zo opnieuw.';return}
-  rpLost[k]=true;delete rpStC[k];rpDet(k,0,1)};
+  try{const r=await fetch('/api/rptout',{method:'POST'});if(!r.ok)throw 0}catch(e){ot.disabled=false;$('rpLm').textContent=_d('Uitloggen lukte niet: er loopt nog een verzoek. Probeer het zo opnieuw.');return}
+  rpLost[k]=true;rpOff[k]=true;delete rpStC[k];rpDet(k,0,1)};   // rpOff: after Uitloggen the node does not log in again by itself until the next login
  $('rpPw').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('rpLi').click()}};
  const run=async(useSaved)=>{
-  const pw=useSaved?'':$('rpPw').value,li=$('rpLi');if((!useSaved&&!pw)||rpBusy)return;rpBusy=true;li.disabled=true;li.textContent='Verbinden…';$('rpLm').textContent='Inloggen…';
+  const pw=useSaved?'':$('rpPw').value,li=$('rpLi');if((!useSaved&&!pw)||rpBusy)return;rpBusy=true;li.disabled=true;li.textContent=_d('Verbinden…');$('rpLm').textContent=_d('Inloggen…');
   const x=await rpReq('login',kf,pw,useSaved);if(my!==rpTok||!$('rpLi'))return;rpBusy=false;$('rpPw').value='';
   if(x&&x.st===2&&x.role>=2){
    if(!useSaved&&$('rpSv').checked)await rpPwSave(kf,pw);   // a working password is kept; we never wipe it ourselves (only the button Bewaard wachtwoord wissen does)
-   delete rpLost[k];rpo[k]={n:nm};rpoSave();delete rpStC[k];rpDet(k,0)}
-  else{li.disabled=false;li.textContent='Verbinden';$('rpLm').textContent=useSaved?'Geen antwoord met het bewaarde wachtwoord. Het blijft bewaard: de repeater kan te ver weg zijn. Vul een nieuw wachtwoord in als het veranderd is.':x&&x.st===2?'Ingelogd, maar niet als beheerder. Controleer het wachtwoord.':x?'Geen antwoord van de repeater. Probeer het opnieuw.':rpErr}
+   delete rpLost[k];delete rpOff[k];rpo[k]={n:nm};rpoSave();delete rpStC[k];rpDet(k,0)}
+  else{li.disabled=false;li.textContent=_d('Verbinden');$('rpLm').textContent=useSaved?_d('Geen antwoord met het bewaarde wachtwoord. Het blijft bewaard: de repeater kan te ver weg zijn. Vul een nieuw wachtwoord in als het veranderd is.'):x&&x.st===2?_d('Ingelogd, maar niet als beheerder. Controleer het wachtwoord.'):x?_d('Geen antwoord van de repeater. Probeer het opnieuw.'):rpErr}
  };
  $('rpLi').onclick=()=>run(false);
  if(had&&!chg)run(true);
@@ -3198,11 +3287,11 @@ function rpLogin(k,nm,kf,chg){
 // one command to the repeater (shared by the CLI terminal and the actions under Instellingen); the answer is added to the log of that repeater
 async function rpCmdRun(k,kf,c){
  const log=rpCli[k]||(rpCli[k]=[]);let e;
- if(rpStC[k]&&rpStC[k].role<2)e={c:c,r:'Je bent als gast verbonden. Log in als beheerder via Beheer op het tabblad Status.',e:1};
+ if(rpStC[k]&&rpStC[k].role<2)e={c:c,r:_d('Je bent als gast verbonden. Log in als beheerder via Beheer op het tabblad Status.'),e:1};
  else{
   const j=await rpReq('cmd',kf,c);
-  if(j&&j.st===2)e={c:c,r:j.txt||'(leeg antwoord)'};
-  else{const m=j?(j.err||'Geen antwoord van de repeater.'):rpErr;e={c:c,r:/inloggen/i.test(m)?'De node is niet meer ingelogd. Log opnieuw in via Beheer.':m+(c==='reboot'||c==='advert'?' (sommige opdrachten geven geen antwoord)':''),e:1,rt:/inloggen/i.test(m)?0:1};if(/inloggen/i.test(m))rpLost[k]=true}
+  if(j&&j.st===2)e={c:c,r:j.txt||_d('(leeg antwoord)')};
+  else{const m=j?(j.err||_d('Geen antwoord van de repeater.')):rpErr;e={c:c,r:/inloggen/i.test(m)?_d('De node is niet meer ingelogd. Log opnieuw in via Beheer.'):m+(c==='reboot'||c==='advert'?_d(' (sommige opdrachten geven geen antwoord)'):''),e:1,rt:/inloggen/i.test(m)?0:1};if(/inloggen/i.test(m))rpLost[k]=true}
   if(c==='reboot'){rpLost[k]=true;delete rpStC[k]}
  }
  log.push(e);if(log.length>60)log.splice(0,log.length-60);
@@ -3212,8 +3301,8 @@ async function rpCmdRun(k,kf,c){
 function rpTermTab(k,kf,nm){
  const log=rpCli[k]||(rpCli[k]=[]),box=document.createElement('div');$('rp').appendChild(box);
  const hist=[];let hi=0,wait=false;
- const HELP="Terminal\n  help\n  clear\n\nAlgemeen\n  ver\n  board\n  role\n  power\n  public.key\n  clock\n  clock sync\n  time <epoch>\n  advert\n  advert.zerohop\n  reboot\n  poweroff\n  clkreboot\n  start ota\n  erase\n\nBuren en statistiek\n  neighbors\n  neighbor.remove <prefix>\n  discover.neighbors\n  stats-core\n  stats-radio\n  stats-packets\n  clear stats\n\nRadio\n  get/set radio <freq>,<bw>,<sf>,<cr>\n  get/set tx <dbm>\n  get/set freq\n  tempradio <freq>,<bw>,<sf>,<cr>,<min>\n  get/set radio.rxgain\n  get/set radio.fem.rxgain\n  get/set radio.fem.txgain\n\nIdentiteit\n  get/set name\n  get/set lat\n  get/set lon\n  get/set owner.info\n  get/set prv.key\n  get/set adc.multiplier\n  password <nieuw>  (beheerder)\n  get/set guest.password\n  get/set ro.password\n  powersaving [on|off]\n\nRouting\n  get/set repeat <on|off>\n  get/set path.hash.mode <0-2>\n  get/set loop.detect <off|minimal|moderate|strict>\n  get/set txdelay\n  get/set direct.txdelay\n  get/set rxdelay\n  get/set dutycycle\n  get/set af\n  get/set int.thresh\n  get/set cad\n  get/set agc.reset.interval\n  get/set multi.acks\n  get/set flood.advert.interval\n  get/set advert.interval\n  get/set flood.max\n  get/set flood.max.unscoped\n  get/set flood.max.advert\n\nToegang\n  setperm <pubkey> <rechten>\n  get acl\n  get/set allow.read.only\n\nRegio's\n  region\n  region list <allowed|denied>\n  region get|put|remove|allowf|denyf <naam>\n  region home [naam]\n  region default [naam]\n  region load\n  region def\n  region save\n\nAlleen als de repeater het ondersteunt\n  gps period|fix|sync|once|setloc|advert\n  get/set advert.loc\n  sensor list|get|set\n  room.post <tekst>\n  get/set bridge.enabled\n  get/set bridge.delay|source|baud|channel\n  eth.status\n\nTyp 'get <naam>' om een waarde te lezen, 'set <naam> <waarde>' om te wijzigen.";
- box.innerHTML='<div class="term" id="rcT"><div id="rcL"></div><div class="pr"><b>&gt;</b><input id="rcI" type="text" maxlength="78" enterkeyhint="send" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="opdracht"></div></div>';
+ const HELP="Terminal\n  help\n  clear\n\n"+_d('Algemeen')+"\n  ver\n  board\n  role\n  power\n  public.key\n  clock\n  clock sync\n  time <epoch>\n  advert\n  advert.zerohop\n  reboot\n  poweroff\n  clkreboot\n  start ota\n  erase\n\n"+_d('Buren en statistiek')+"\n  neighbors\n  neighbor.remove <prefix>\n  discover.neighbors\n  stats-core\n  stats-radio\n  stats-packets\n  clear stats\n\nRadio\n  get/set radio <freq>,<bw>,<sf>,<cr>\n  get/set tx <dbm>\n  get/set freq\n  tempradio <freq>,<bw>,<sf>,<cr>,<min>\n  get/set radio.rxgain\n  get/set radio.fem.rxgain\n  get/set radio.fem.txgain\n\n"+_d('Identiteit')+"\n  get/set name\n  get/set lat\n  get/set lon\n  get/set owner.info\n  get/set prv.key\n  get/set adc.multiplier\n  password "+_d('<nieuw>')+"  (beheerder)\n  get/set guest.password\n  get/set ro.password\n  powersaving [on|off]\n\nRouting\n  get/set repeat <on|off>\n  get/set path.hash.mode <0-2>\n  get/set loop.detect <off|minimal|moderate|strict>\n  get/set txdelay\n  get/set direct.txdelay\n  get/set rxdelay\n  get/set dutycycle\n  get/set af\n  get/set int.thresh\n  get/set cad\n  get/set agc.reset.interval\n  get/set multi.acks\n  get/set flood.advert.interval\n  get/set advert.interval\n  get/set flood.max\n  get/set flood.max.unscoped\n  get/set flood.max.advert\n\n"+_d('Toegang')+"\n  setperm <pubkey> "+_d('<rechten>')+"\n  get acl\n  get/set allow.read.only\n\n"+_d('Regio\'s')+"\n  region\n  region list <allowed|denied>\n  region get|put|remove|allowf|denyf "+_d('<naam>')+"\n  region home "+_d('[naam]')+"\n  region default [naam]\n  region load\n  region def\n  region save\n\nAlleen als de repeater het ondersteunt\n  gps period|fix|sync|once|setloc|advert\n  get/set advert.loc\n  sensor list|get|set\n  room.post <tekst>\n  get/set bridge.enabled\n  get/set bridge.delay|source|baud|channel\n  eth.status\n\nTyp 'get <naam>' om een waarde te lezen, 'set <naam> <waarde>' om te wijzigen.";
+ box.innerHTML='<div class="term" id="rcT"><div id="rcL"></div><div class="pr"><b>&gt;</b><input id="rcI" type="text" maxlength="78" enterkeyhint="send" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="'+_d('opdracht')+'"></div></div>';
  const i=$('rcI'),T=$('rcT'),L=$('rcL');
  // the terminal takes the height that is left on the visible screen (also with the keyboard up); the log scrolls inside it
  const tm=$('cfg').classList.contains('tmode'),fit=()=>{
@@ -3226,8 +3315,8 @@ function rpTermTab(k,kf,nm){
   T.scrollTop=T.scrollHeight;
  };
  const draw=()=>{
-  L.innerHTML='<div class="cl sy">Verbonden met '+esc(nm)+'. Typ help voor de opdrachten.</div>'
-   +log.map((x,n)=>'<div class="cl me">'+esc(x.c)+'</div><div class="cl re'+(x.e?' er':'')+(x.rt?' rt" data-n="'+n:'')+'">'+esc(x.r)+(x.rt?' · tik om opnieuw te proberen':'')+'</div>').join('')
+  L.innerHTML='<div class="cl sy">'+_d('Verbonden met {0}. Typ help voor de opdrachten.',esc(nm))+'</div>'
+   +log.map((x,n)=>'<div class="cl me">'+esc(x.c)+'</div><div class="cl re'+(x.e?' er':'')+(x.rt?' rt" data-n="'+n:'')+'">'+esc(x.r)+(x.rt?' · '+_d('tik om opnieuw te proberen'):'')+'</div>').join('')
    +(wait?'<div class="cl sy">…</div>':'');
   i.disabled=wait;
   fit();
@@ -3253,34 +3342,38 @@ function rpTermTab(k,kf,nm){
  draw();
 }
 // tab Instellingen: read the settings of a repeater and change them, per card. The commands stay hidden; each card says whether it was applied.
-const RPS={
- id:{t:'Identiteit en locatie',sub:'Naam en plaats van de repeater, zoals ze in de advertentie staan.',f:[
-  {k:'name',l:'Naam',g:'get name',s:v=>'set name '+v,ty:'text',ck:v=>v.length>0&&v.length<=30,m:'De naam is 1 tot 30 tekens.'},
-  {k:'lat',l:'Breedtegraad',g:'get lat',s:v=>'set lat '+v,ty:'num',ck:v=>v!==''&&+v>=-90&&+v<=90,m:'Breedtegraad: tussen -90 en 90.'},
-  {k:'lon',l:'Lengtegraad',g:'get lon',s:v=>'set lon '+v,ty:'num',ck:v=>v!==''&&+v>=-180&&+v<=180,m:'Lengtegraad: tussen -180 en 180.'}]},
- rd:{t:'Radio',sub:'Let op: verkeerde radio-instellingen maken de repeater onbereikbaar. Radio-wijzigingen worden pas actief na herstarten.',f:[
-  {k:'freq',l:'Frequentie (MHz)',g:'get radio',rg:0,ty:'num',ck:v=>+v>=300&&+v<=2500,m:'Frequentie: 300 tot 2500 MHz.'},
-  {k:'bw',l:'Bandbreedte (kHz)',g:'get radio',rg:1,ty:'num',ck:v=>+v>=7.8&&+v<=500,m:'Bandbreedte: 7,8 tot 500 kHz.'},
-  {k:'sf',l:'Spreading factor',g:'get radio',rg:2,ty:'num',ck:v=>+v>=5&&+v<=12&&Number.isInteger(+v),m:'Spreading factor: 5 tot 12.'},
-  {k:'cr',l:'Coding rate',g:'get radio',rg:3,ty:'num',ck:v=>+v>=5&&+v<=8&&Number.isInteger(+v),m:'Coding rate: 5 tot 8.'},
-  {k:'tx',l:'Zendvermogen (dBm)',g:'get tx',s:v=>'set tx '+v,ty:'num',ck:v=>+v>=1&&+v<=22&&Number.isInteger(+v),m:'Zendvermogen: 1 tot 22 dBm.'}]},
- gd:{t:'Gedrag',sub:'Of de repeater pakketten doorgeeft en hoe ver.',f:[
-  {k:'repeat',l:'Herhalen',g:'get repeat',s:v=>'set repeat '+v,ty:'seg',o:[['on','Aan'],['off','Uit']]},
-  {k:'loop',l:'Lusdetectie',g:'get loop.detect',s:v=>'set loop.detect '+v,ty:'seg',o:[['off','Uit'],['minimal','Minimaal'],['moderate','Matig'],['strict','Streng']]},
-  {k:'fmax',l:'Maximaal aantal hops (flood)',g:'get flood.max',s:v=>'set flood.max '+v,ty:'num',ck:v=>+v>=0&&+v<=64&&Number.isInteger(+v),m:'Hops: 0 tot 64.'},
-  {k:'fmaxa',l:'Maximaal aantal hops (advert)',g:'get flood.max.advert',s:v=>'set flood.max.advert '+v,ty:'num',ck:v=>+v>=0&&+v<=64&&Number.isInteger(+v),m:'Hops: 0 tot 64.'}]},
- ad:{t:'Advertenties',sub:'Hoe vaak de repeater zich laat horen.',f:[
-  {k:'fi',l:'Flood-advertentie (uren)',g:'get flood.advert.interval',s:v=>'set flood.advert.interval '+v,ty:'num',ck:v=>+v>=3&&+v<=168&&Number.isInteger(+v),m:'Interval: 3 tot 168 uur.'},
-  {k:'zi',l:'Zero-hop advertentie (min)',g:'get advert.interval',s:v=>'set advert.interval '+v,ty:'num',ck:v=>+v===0||(+v>=60&&+v<=240&&Number.isInteger(+v)),m:'Interval: 0 (uit) of 60 tot 240 minuten.'}]},
- ow:{t:'Contactgegevens',sub:'Tekst voor wie de repeater tegenkomt. Een nieuwe regel kan.',f:[
-  {k:'owner',l:'Eigenaar',g:'get owner.info',s:v=>'set owner.info '+v.replace(/\n/g,'|'),ty:'area',ck:v=>v.length<=100,m:'Maximaal 100 tekens.'}]},
- ac:{t:'Toegang',arm:'Tik nogmaals om het beheerderswachtwoord te wijzigen.',sub:'Wachtwoorden van de repeater. Let op: een gastwachtwoord betekent dat gasten alleen nog met dat wachtwoord kunnen kijken, ook jij op het tabblad Status zonder beheer. Leegmaken kan via het tabblad CLI.',f:[
-  {k:'adm',l:'Nieuw beheerderswachtwoord',w:1,s:v=>'password '+v,ok:/^password now/i,ty:'text',ck:v=>/^\S{1,15}$/.test(v),m:'Wachtwoord: 1 tot 15 tekens, zonder spaties.'},
-  {k:'gp',l:'Gastwachtwoord',g:'get guest.password',s:v=>'set guest.password '+v,ty:'text',ck:v=>/^\S{1,15}$/.test(v),m:'Wachtwoord: 1 tot 15 tekens, zonder spaties.'},
-  {k:'rp',l:'Alleen-lezen wachtwoord',g:'get ro.password',s:v=>'set ro.password '+v,ty:'text',ck:v=>/^\S{1,15}$/.test(v),m:'Wachtwoord: 1 tot 15 tekens, zonder spaties.'},
-  {k:'ro',l:'Alleen-lezen aan',g:'get allow.read.only',s:v=>'set allow.read.only '+v,ty:'seg',o:[['on','Aan'],['off','Uit']]}]},
- rg:{t:"Regio's",sub:"Waar de repeater pakketten voor doorstuurt. Een regio die op Uit staat, wordt niet doorgestuurd.",f:[]}
+const rpCkPw=v=>/^\S{1,15}$/.test(v),rpMPw=_d('Wachtwoord: 1 tot 15 tekens, zonder spaties.'),rpCkHop=v=>+v>=0&&+v<=64&&Number.isInteger(+v),rpMHop=_d('Hops: 0 tot 64.');   // checks that several fields share
+let RPS;function rpsMake(){RPS={
+ id:{t:_d('Identiteit en locatie'),sub:_d('Naam en plaats van de repeater, zoals ze in de advertentie staan.'),f:[
+  {k:'name',l:_d('Naam'),g:'get name',ty:'text',ck:v=>v.length>0&&v.length<=30,m:_d('De naam is 1 tot 30 tekens.')},
+  {k:'lat',l:_d('Breedtegraad'),g:'get lat',ty:'num',ck:v=>v!==''&&+v>=-90&&+v<=90,m:_d('Breedtegraad: tussen -90 en 90.')},
+  {k:'lon',l:_d('Lengtegraad'),g:'get lon',ty:'num',ck:v=>v!==''&&+v>=-180&&+v<=180,m:_d('Lengtegraad: tussen -180 en 180.')}]},
+ rd:{t:_d('Radio'),sub:_d('Let op: verkeerde radio-instellingen maken de repeater onbereikbaar. Radio-wijzigingen worden pas actief na herstarten.'),f:[
+  {k:'freq',l:_d('Frequentie (MHz)'),g:'get radio',rg:0,ty:'num',ck:v=>+v>=300&&+v<=2500,m:_d('Frequentie: 300 tot 2500 MHz.')},
+  {k:'bw',l:_d('Bandbreedte (kHz)'),g:'get radio',rg:1,ty:'num',ck:v=>+v>=7.8&&+v<=500,m:_d('Bandbreedte: 7,8 tot 500 kHz.')},
+  {k:'sf',l:_d('Spreading factor'),g:'get radio',rg:2,ty:'num',ck:v=>+v>=5&&+v<=12&&Number.isInteger(+v),m:_d('Spreading factor: 5 tot 12.')},
+  {k:'cr',l:_d('Coding rate'),g:'get radio',rg:3,ty:'num',ck:v=>+v>=5&&+v<=8&&Number.isInteger(+v),m:_d('Coding rate: 5 tot 8.')},
+  {k:'tx',l:_d('Zendvermogen (dBm)'),g:'get tx',ty:'num',ck:v=>+v>=1&&+v<=22&&Number.isInteger(+v),m:_d('Zendvermogen: 1 tot 22 dBm.')}]},
+ gd:{t:_d('Gedrag'),sub:_d('Of de repeater pakketten doorgeeft en hoe ver.'),f:[
+  {k:'repeat',l:_d('Herhalen'),g:'get repeat',ty:'seg',o:[['on',_d('Aan')],['off',_d('Uit')]]},
+  {k:'loop',l:_d('Lusdetectie'),g:'get loop.detect',ty:'seg',o:[['off',_d('Uit')],['minimal',_d('Minimaal')],['moderate',_d('Matig')],['strict',_d('Streng')]]},
+  {k:'fmax',l:_d('Maximaal aantal hops (flood)'),g:'get flood.max',ty:'num',ck:rpCkHop,m:rpMHop},
+  {k:'fmaxa',l:_d('Maximaal aantal hops (advert)'),g:'get flood.max.advert',ty:'num',ck:rpCkHop,m:rpMHop}]},
+ ad:{t:_d('Advertenties'),sub:_d('Hoe vaak de repeater zich laat horen.'),f:[
+  {k:'fi',l:_d('Flood-advertentie (uren)'),g:'get flood.advert.interval',ty:'num',ck:v=>+v>=3&&+v<=168&&Number.isInteger(+v),m:_d('Interval: 3 tot 168 uur.')},
+  {k:'zi',l:_d('Zero-hop advertentie (min)'),g:'get advert.interval',ty:'num',ck:v=>+v===0||(+v>=60&&+v<=240&&Number.isInteger(+v)),m:_d('Interval: 0 (uit) of 60 tot 240 minuten.')}]},
+ ow:{t:_d('Contactgegevens'),sub:_d('Tekst voor wie de repeater tegenkomt. Een nieuwe regel kan.'),f:[
+  {k:'owner',l:_d('Eigenaar'),g:'get owner.info',s:v=>'set owner.info '+v.replace(/\n/g,'|'),ty:'area',ck:v=>v.length<=100,m:_d('Maximaal 100 tekens.')}]},
+ ac:{t:_d('Toegang'),arm:_d('Tik nogmaals om het beheerderswachtwoord te wijzigen.'),sub:_d('Wachtwoorden van de repeater. Let op: een gastwachtwoord betekent dat gasten alleen nog met dat wachtwoord kunnen kijken, ook jij op het tabblad Status zonder beheer. Leegmaken kan via het tabblad CLI.'),f:[
+  {k:'adm',l:_d('Nieuw beheerderswachtwoord'),w:1,s:v=>'password '+v,ok:/^password now/i,ty:'text',ck:rpCkPw,m:rpMPw},
+  {k:'gp',l:_d('Gastwachtwoord'),g:'get guest.password',ty:'text',ck:rpCkPw,m:rpMPw},
+  {k:'rp',l:_d('Alleen-lezen wachtwoord'),g:'get ro.password',ty:'text',ck:rpCkPw,m:rpMPw},
+  {k:'ro',l:_d('Alleen-lezen aan'),g:'get allow.read.only',ty:'seg',o:[['on',_d('Aan')],['off',_d('Uit')]]}]},
+ rg:{t:_d('Regio\'s'),sub:_d('Waar de repeater pakketten voor doorstuurt. Een regio die op Uit staat, wordt niet doorgestuurd.'),f:[]}
 };
+}
+// a field that has a "get x" and no own command of its own is set with "set x <value>" (the radio fields have their own way: they are set together)
+(function(){const o=rpsMake;rpsMake=function(){o();Object.values(RPS).forEach(c=>c.f.forEach(f=>{if(!f.s&&f.rg==null&&/^get /.test(f.g||''))f.s=v=>'set '+f.g.slice(4)+' '+v}))}})();rpsMake();
 const rpCfg={};   // per repeater: field -> value as the repeater has it; 'at' per card
 function rpSetTab(k,kf,nm){
  const box=document.createElement('div');$('rp').appendChild(box);
@@ -3292,27 +3385,30 @@ function rpSetTab(k,kf,nm){
   const st=f.ty==='text';   // a text value can be long: label above, field over the full width
   return '<div class="kv ri"'+(st?' style="display:block;padding:12px 16px;height:auto"':'')+'><span'+(st?' style="display:block;margin-bottom:8px"':'')+'>'+f.l+'</span><input data-f="'+f.k+'" type="text" inputmode="'+(f.ty==='num'?'decimal':'text')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(v==null?'':v)+'" placeholder="—" '+(st?'style="width:100%;text-align:left;background:rgba(120,120,128,.14);border-radius:10px;padding:10px 12px;box-sizing:border-box" ':'')+(c?'':'disabled')+'></div>';
  };
+ const foot=id=>'<div class="rcn rfoot" style="border:0;border-top:1px solid var(--ln);display:flex;gap:12px;align-items:center;justify-content:space-between"><span class="rmsg" data-m="'+id+'"></span><button type="button" class="pg" data-ap="'+id+'" disabled>Toepassen</button></div>';   // message + Toepassen under every card
+ const hint=t=>'<p class="cfh" style="margin:14px 18px">'+t+'</p>';
+ const openCard=id=>{open[id]=1;const e=$('rc_s_'+id);e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+'s_'+id]=true};   // fold a card open and remember it
  const body=id=>{
   if(id==='rg')return rgBody();
   const c=RPS[id],have=c.f.every(f=>cfg[f.k]!=null);
-  return (have?'':'<p class="cfh" style="margin:14px 18px">Tik op het ververs-icoon om de instellingen uit te lezen.</p>')
-   +(have?c.f.map(f=>fld(f,true)).join('')+'<div class="rcn rfoot" style="border:0;border-top:1px solid var(--ln);display:flex;gap:12px;align-items:center;justify-content:space-between"><span class="rmsg" data-m="'+id+'"></span><button type="button" class="pg" data-ap="'+id+'" disabled>Toepassen</button></div>':'');
+  return (have?'':hint(_d('Tik op het ververs-icoon om de instellingen uit te lezen.')))
+   +(have?c.f.map(f=>fld(f,true)).join('')+foot(id):'');
  };
  const card=id=>rpCard('s_'+id,RPS[id].t,{rf:1,open:!!open[id],body:body(id),sub:RPS[id].sub});
  const draw=()=>{
   box.innerHTML=Object.keys(RPS).map(card).join('')
-   +'<div class="gl">Acties</div><div class="grp rcd" style="padding:0">'
-   +'<div class="rr" data-a="advert"><div class="rb"><b><span class="nm">Advertentie verzenden</span></b><small>De repeater laat zich horen</small></div>'+RPCH+'</div>'
-   +'<div class="rr" data-a="clock sync"><div class="rb"><b><span class="nm">Tijd synchroniseren</span></b><small>Zet de klok van de repeater gelijk met deze node</small></div>'+RPCH+'</div>'
-   +'<div class="rr" data-a="reboot"><div class="rb"><b><span class="nm" style="color:#ff453a">Apparaat herstarten</span></b><small id="rcRs">Daarna moet je opnieuw inloggen</small></div></div></div>'
+   +'<div class="gl">'+_d('Acties')+'</div><div class="grp rcd" style="padding:0">'
+   +'<div class="rr" data-a="advert"><div class="rb"><b><span class="nm">'+_d('Advertentie verzenden')+'</span></b><small>'+_d('De repeater laat zich horen')+'</small></div>'+RPCH+'</div>'
+   +'<div class="rr" data-a="clock sync"><div class="rb"><b><span class="nm">'+_d('Tijd synchroniseren')+'</span></b><small>'+_d('Zet de klok van de repeater gelijk met deze node')+'</small></div>'+RPCH+'</div>'
+   +'<div class="rr" data-a="reboot"><div class="rb"><b><span class="nm" style="color:#ff453a">'+_d('Apparaat herstarten')+'</span></b><small id="rcRs">'+_d('Daarna moet je opnieuw inloggen')+'</small></div></div></div>'
    +'<p class="cfh rcs" id="rcAm" style="min-height:1em">'+aMsg+'</p>'
-   +'<p class="cfh">Eigen opdrachten typ je op het tabblad CLI.</p>';
+   +'<p class="cfh">'+_d('Eigen opdrachten typ je op het tabblad CLI.')+'</p>';
   rpHelp();wire();
  };
  const msg=(id,t,cls)=>{const e=box.querySelector('.rmsg[data-m="'+id+'"]');if(e){e.textContent=t;e.style.color=cls==='ok'?'#34c759':cls==='er'?'#ff9f0a':'var(--mut)'}};
  const cur=id=>{if(id==='rg')return rgCur();const o={};RPS[id].f.forEach(f=>{const e=box.querySelector('#rc_s_'+id+' [data-f="'+f.k+'"]');if(!e)return;o[f.k]=f.ty==='seg'?((e.querySelector('.sg.on')||{dataset:{}}).dataset.v):e.value.trim()});return o};
  const dirty=id=>{if(id==='rg')return rgDirty();const o=cur(id);return RPS[id].f.some(f=>o[f.k]!==undefined&&String(o[f.k])!==String(cfg[f.k]))};
- const upd=id=>{const b=box.querySelector('[data-ap="'+id+'"]');if(b){b.disabled=!dirty(id)||rpBusy;b.textContent='Toepassen';armed=0}msg(id,'')};
+ const upd=id=>{const b=box.querySelector('[data-ap="'+id+'"]');if(b){b.disabled=!dirty(id)||rpBusy;b.textContent=_d('Toepassen');armed=0}msg(id,'')};
  const guest=()=>rpStC[k]&&rpStC[k].role<2;
  const run=async c=>{const j=await rpReq('cmd',kf,c);return j&&j.st===2?{ok:1,t:(j.txt||'').replace(/^>\s*/,'')}:{ok:0,t:j?(!j.err||/geen antwoord/i.test(j.err)?rpNoAns(j):j.err):rpErr}};
  const lock=(b,id)=>{rpBusy=b;box.style.pointerEvents=b?'none':'';box.querySelectorAll('.rcf').forEach(x=>{x.disabled=b;x.classList.remove('sp')});const f=b&&id&&$('rc_s_'+id)&&$('rc_s_'+id).querySelector('.rcf');if(f)f.classList.add('sp')};   // like the Status tab: the icon of the group that is being read turns, the others wait
@@ -3320,11 +3416,11 @@ function rpSetTab(k,kf,nm){
  const rgName=s=>/^[A-Za-z0-9_#*-]{1,30}$/.test(s);
  const rgTxt=(l,key,v,ph)=>'<div class="kv ri" style="display:block;padding:12px 16px;height:auto"><span style="display:block;margin-bottom:8px">'+l+'</span><input data-f="'+key+'" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(v||'')+'" placeholder="'+ph+'" style="width:100%;text-align:left;background:rgba(120,120,128,.14);border-radius:10px;padding:10px 12px;box-sizing:border-box"></div>';
  function rgBody(){
-  if(!cfg.rgL)return '<p class="cfh" style="margin:14px 18px">Tik op het ververs-icoon om de regio\'s uit te lezen.</p>';
-  const rows=cfg.rgL.map(r=>'<div class="kv ri"><span style="padding-left:'+(r.d*14)+'px;min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(r.n)+(r.h?' <small style="color:var(--mut)">thuis</small>':'')+'</span><span class="sgw" data-f="r:'+esc(r.n)+'"><button type="button" class="sg'+(r.f?' on':'')+'" data-v="1">Aan</button><button type="button" class="sg'+(r.f?'':' on')+'" data-v="0">Uit</button></span></div>').join('');
-  return rows+(cfg.rgCut?'<p class="cfh" style="margin:10px 18px 0">De lijst is te lang voor één antwoord van de repeater: een deel ontbreekt.</p>':'')
-   +rgTxt('Thuisregio','home',cfg.rgHome,'naam van een bestaande regio')+rgTxt('Standaardscope','def',cfg.rgDef,'leeg = geen')+rgTxt('Nieuwe regio toevoegen','new','','bijvoorbeeld nl-ge')
-   +'<div class="rcn rfoot" style="border:0;border-top:1px solid var(--ln);display:flex;gap:12px;align-items:center;justify-content:space-between"><span class="rmsg" data-m="rg"></span><button type="button" class="pg" data-ap="rg" disabled>Toepassen</button></div>';
+  if(!cfg.rgL)return hint(_d('Tik op het ververs-icoon om de regio\'s uit te lezen.'));
+  const rows=cfg.rgL.map(r=>'<div class="kv ri"><span style="padding-left:'+(r.d*14)+'px;min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(r.n)+(r.h?' <small style="color:var(--mut)">'+_d('thuis')+'</small>':'')+'</span><span class="sgw" data-f="r:'+esc(r.n)+'"><button type="button" class="sg'+(r.f?' on':'')+'" data-v="1">'+_d('Aan')+'</button><button type="button" class="sg'+(r.f?'':' on')+'" data-v="0">'+_d('Uit')+'</button></span></div>').join('');
+  return rows+(cfg.rgCut?'<p class="cfh" style="margin:10px 18px 0">'+_d('De lijst is te lang voor één antwoord van de repeater: een deel ontbreekt.')+'</p>':'')
+   +rgTxt(_d('Thuisregio'),'home',cfg.rgHome,_d('naam van een bestaande regio'))+rgTxt(_d('Standaardscope'),'def',cfg.rgDef,_d('leeg = geen'))+rgTxt(_d('Nieuwe regio toevoegen'),'new','',_d('bijvoorbeeld nl-ge'))
+   +foot('rg');
  }
  function rgCur(){
   const e=$('rc_s_rg'),o={reg:{}};if(!e)return o;
@@ -3340,7 +3436,7 @@ function rpSetTab(k,kf,nm){
   const a=await run('region');if(!a.ok)return a.t;
   const L=[];
   String(a.t).split('\n').forEach(s=>{const m=/^( *)(\S+?)(\^?)( F)?\s*$/.exec(s);if(m)L.push({d:m[1].length,n:m[2],h:!!m[3],f:!!m[4]})});
-  if(!L.length)return 'De repeater gaf geen regio-lijst terug.';
+  if(!L.length)return _d('De repeater gaf geen regio-lijst terug.');
   const h=await run('region home'),d=await run('region default');
   if(!h.ok)return h.t;if(!d.ok)return d.t;
   cfg.rgL=L;cfg.rgCut=String(a.t).length>=155;
@@ -3350,68 +3446,68 @@ function rpSetTab(k,kf,nm){
  }
  async function rgRead(){
   if(rpBusy)return;const my=rpTok;
-  if(guest()){msg('rg','Je bent als gast verbonden. Log in als beheerder via Beheer.','er');return}
-  open.rg=1;const e=$('rc_s_rg');e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+'s_rg']=true;
+  if(guest()){msg('rg',_d('Je bent als gast verbonden. Log in als beheerder via Beheer.'),'er');return}
+  openCard('rg');
   lock(true,'rg');const m=await rgFetch();if(my!==rpTok||!box.isConnected)return;lock(false);
   if(m){fail('rg',m);return}
-  redraw('rg','Uitgelezen '+rpHm(Date.now()),'');
+  redraw('rg',_d('Uitgelezen {0}',rpHm(Date.now())),'');
  }
  async function rgApply(){
   if(rpBusy)return;const my=rpTok;
-  if(guest()){msg('rg','Je bent als gast verbonden.','er');return}
+  if(guest()){msg('rg',_d('Je bent als gast verbonden.'),'er');return}
   const o=rgCur(),cmds=[];
-  for(const n of [o.home,o.def,o.new])if(n&&!rgName(n)){msg('rg','Gebruik alleen letters, cijfers, - en _ in een regionaam.','er');return}
+  for(const n of [o.home,o.def,o.new])if(n&&!rgName(n)){msg('rg',_d('Gebruik alleen letters, cijfers, - en _ in een regionaam.'),'er');return}
   if(o.new)cmds.push('region put '+o.new);
   cfg.rgL.forEach(r=>{if(o.reg[r.n]!==undefined&&o.reg[r.n]!==!!r.f)cmds.push((o.reg[r.n]?'region allowf ':'region denyf ')+r.n)});
   if(o.home!==(cfg.rgHome||'')&&o.home)cmds.push('region home '+o.home);
   if(o.def!==(cfg.rgDef||''))cmds.push('region default '+(o.def||'<null>'));
   cmds.push('region save');
-  lock(true,'rg');msg('rg','Toepassen…');let bad='';
-  for(const c of cmds){const r=await run(c);if(my!==rpTok||!box.isConnected)return;if(!r.ok||/^err/i.test(r.t)){bad=r.t||'Geen bevestiging van de repeater.';break}}
+  lock(true,'rg');msg('rg',_d('Toepassen…'));let bad='';
+  for(const c of cmds){const r=await run(c);if(my!==rpTok||!box.isConnected)return;if(!r.ok||/^err/i.test(r.t)){bad=r.t||_d('Geen bevestiging van de repeater.');break}}
   if(!bad){const m=await rgFetch();if(my!==rpTok||!box.isConnected)return;if(m)bad=m}
   lock(false);
-  if(bad){redraw('rg','✗ Niet toegepast: '+bad,'er');return}
-  redraw('rg','✓ Toegepast en opgeslagen','ok');
+  if(bad){redraw('rg',_d('✗ Niet toegepast: {0}',bad),'er');return}
+  redraw('rg',_d('✓ Toegepast en opgeslagen'),'ok');
  }
  async function read(id){
   if(id==='rg')return rgRead();
   if(rpBusy)return;const c=RPS[id],my=rpTok;
-  if(guest()){msg(id,'Je bent als gast verbonden. Log in als beheerder via Beheer.','er');return}
-  open[id]=1;const e=$('rc_s_'+id);e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+'s_'+id]=true;
+  if(guest()){msg(id,_d('Je bent als gast verbonden. Log in als beheerder via Beheer.'),'er');return}
+  openCard(id);
   lock(true,id);const gets=[...new Set(c.f.filter(f=>!f.w).map(f=>f.g))];let n=0;c.f.forEach(f=>{if(f.w)cfg[f.k]=''});
   for(const g of gets){
    const r=await run(g);if(my!==rpTok||!box.isConnected)return;n++;
    if(!r.ok||/^(unknown|error|\?\?)/i.test(r.t)){lock(false);fail(id,r.t);return}
    c.f.filter(f=>f.g===g).forEach(f=>{cfg[f.k]=f.rg!=null?(r.t.split(',')[f.rg]||'').trim():r.t.trim()});
   }
-  lock(false);cfg['at_'+id]=Date.now();redraw(id,'Uitgelezen '+rpHm(Date.now()),'');
+  lock(false);cfg['at_'+id]=Date.now();redraw(id,_d('Uitgelezen {0}',rpHm(Date.now())),'');
  }
  const fail=(id,t)=>{const e=$('rc_s_'+id);e.querySelector('.rcb').hidden=false;if(!e.querySelector('.rmsg')){e.querySelector('.rcb').innerHTML='<p class="cfh" style="margin:14px 18px;color:#ff453a">'+esc(t)+'</p>';return}msg(id,t,'er');const m=e.querySelector('.rmsg[data-m="'+id+'"]');if(m)m.style.color='#ff453a'};
  const redraw=(id,t,cls)=>{const e=$('rc_s_'+id);e.querySelector('.rcb').innerHTML=body(id);e.querySelector('.rcb').hidden=false;bindCard(id);msg(id,t,cls)};
  async function apply(id){
   if(id==='rg')return rgApply();
   if(rpBusy)return;const c=RPS[id],o=cur(id),my=rpTok;
-  if(guest()){msg(id,'Je bent als gast verbonden.','er');return}
+  if(guest()){msg(id,_d('Je bent als gast verbonden.'),'er');return}
   for(const f of c.f)if(f.ck&&String(o[f.k])!==String(cfg[f.k])&&!f.ck(o[f.k])){msg(id,f.m,'er');return}
   const radioCh=c.f.some(f=>f.rg!=null&&String(o[f.k])!==String(cfg[f.k]));
   const b=box.querySelector('[data-ap="'+id+'"]');
   const arm=radioCh||c.f.some(f=>f.w&&o[f.k]);
-  if(arm&&!armed){armed=1;b.textContent='Zeker weten?';msg(id,c.arm||'Tik nogmaals om de radio te wijzigen.','er');setTimeout(()=>{if(armed&&box.isConnected){armed=0;b.textContent='Toepassen';msg(id,'')}},5000);return}
+  if(arm&&!armed){armed=1;b.textContent=_d('Zeker weten?');msg(id,c.arm||_d('Tik nogmaals om de radio te wijzigen.'),'er');setTimeout(()=>{if(armed&&box.isConnected){armed=0;b.textContent=_d('Toepassen');msg(id,'')}},5000);return}
   armed=0;
   const cmds=[];
   if(radioCh)cmds.push(['radio','set radio '+c.f.filter(f=>f.rg!=null).map(f=>o[f.k]).join(',')]);
   c.f.forEach(f=>{if(f.s&&String(o[f.k])!==String(cfg[f.k]))cmds.push([f.k,f.s(o[f.k]),f.ok])});
-  lock(true,id);msg(id,'Toepassen…');let bad='';
+  lock(true,id);msg(id,_d('Toepassen…'));let bad='';
   for(const [key,cmd,okre] of cmds){
    const r=await run(cmd);if(my!==rpTok||!box.isConnected)return;
-   if(!r.ok||!(okre||/^ok/i).test(r.t)){bad=r.t||'Geen bevestiging van de repeater.';break}
+   if(!r.ok||!(okre||/^ok/i).test(r.t)){bad=r.t||_d('Geen bevestiging van de repeater.');break}
    if(key==='radio')c.f.filter(f=>f.rg!=null).forEach(f=>cfg[f.k]=o[f.k]);else cfg[key]=o[key];
   }
   lock(false);
   if(!bad)c.f.forEach(f=>{if(f.w){cfg[f.k]='';const e=box.querySelector('#rc_s_'+id+' [data-f="'+f.k+'"]');if(e)e.value=''}});
   upd(id);
-  if(bad){msg(id,'✗ Niet toegepast: '+bad,'er');return}
-  msg(id,'✓ Toegepast'+(radioCh?'. Actief na herstarten van de repeater.':''),'ok');
+  if(bad){msg(id,_d('✗ Niet toegepast: {0}',bad),'er');return}
+  msg(id,_d('✓ Toegepast')+(radioCh?_d('. Actief na herstarten van de repeater.'):''),'ok');
   const bb=box.querySelector('[data-ap="'+id+'"]');if(bb)bb.disabled=true;
   if(o.name!==undefined&&id==='id'&&rpo[k]){rpo[k].n=o.name;rpoSave()}
  }
@@ -3422,13 +3518,13 @@ function rpSetTab(k,kf,nm){
   const ap=e.querySelector('[data-ap]');if(ap)ap.onclick=()=>apply(id);
  };
  async function act(c){
-  if(c==='reboot'){if(!armed){armed=1;$('rcRs').textContent='Tik nogmaals om te bevestigen';$('rcRs').style.color='#ff453a';setTimeout(()=>{armed=0;const s=$('rcRs');if(s){s.textContent='Daarna moet je opnieuw inloggen';s.style.color=''}},4000);return}armed=0}
-  if(rpBusy)return;const my=rpTok;lock(true);$('rcAm').style.color='';$('rcAm').textContent='Bezig…';
+  if(c==='reboot'){if(!armed){armed=1;$('rcRs').textContent=_d('Tik nogmaals om te bevestigen');$('rcRs').style.color='#ff453a';setTimeout(()=>{armed=0;const s=$('rcRs');if(s){s.textContent=_d('Daarna moet je opnieuw inloggen');s.style.color=''}},4000);return}armed=0}
+  if(rpBusy)return;const my=rpTok;lock(true);$('rcAm').style.color='';$('rcAm').textContent=_d('Bezig…');
   const r=await rpCmdRun(k,kf,c);if(my!==rpTok||!box.isConnected)return;lock(false);
   const A=$('rcAm');
-  if(r.e&&r.r.indexOf('Geen antwoord')===0)A.textContent=(c==='reboot'?'De opdracht is verstuurd. De repeater herstart, log daarna opnieuw in.':'Geen bevestiging ontvangen. De opdracht kan toch zijn uitgevoerd.'),A.style.color='#ff9f0a';
+  if(r.e&&(/^Geen antwoord/.test(r.r)||r.r.indexOf(_d('Geen antwoord van de repeater.'))===0))A.textContent=(c==='reboot'?_d('De opdracht is verstuurd. De repeater herstart, log daarna opnieuw in.'):_d('Geen bevestiging ontvangen. De opdracht kan toch zijn uitgevoerd.')),A.style.color='#ff9f0a';
   else if(r.e)A.textContent='✗ '+r.r,A.style.color='#ff9f0a';
-  else A.textContent=c==='advert'?'✓ Advertentie verzonden':c==='clock sync'?'✓ Tijd gesynchroniseerd':'✓ Herstart opdracht verstuurd. Log daarna opnieuw in.',A.style.color='#34c759';
+  else A.textContent=c==='advert'?_d('✓ Advertentie verzonden'):c==='clock sync'?_d('✓ Tijd gesynchroniseerd'):_d('✓ Herstart opdracht verstuurd. Log daarna opnieuw in.'),A.style.color='#34c759';
   aMsg=A.textContent;
  }
  const wire=()=>{
@@ -3446,10 +3542,10 @@ function rpRoute(k,nm){
  ++rpTok;rpBusy=false;rpCur=k;
  const cur=rpv[k]||'',reps=Object.keys(adv).filter(x=>adv[x].y===2&&!x.startsWith(k)).sort((a,b)=>((rpo[b.slice(0,8)]?1:0)-(rpo[a.slice(0,8)]?1:0))||(adv[b].t||0)-(adv[a].t||0));
  const row=(v,t,s)=>'<div class="rr" data-v="'+v+'"><div class="rb"><b><span class="nm">'+esc(t)+'</span></b><small>'+esc(s)+'</small></div>'+(cur===v?'<span style="color:var(--acc);font-size:20px">✓</span>':'')+'</div>';
- $('rp').innerHTML='<div class="rlg"><button type="button" class="rlc" id="rlC">Annuleren</button><div class="rlt">Pad</div>'
-  +'<div class="gl">Repeater</div><div class="grp" style="padding:0"><div class="kv"><span>Naam</span><span>'+esc(nm)+'</span></div></div>'
-  +'<div class="gl">Route</div><div class="grp" style="padding:0">'+row('','Automatisch','Laat het mesh de route zoeken (flood)')+reps.map(x=>row(x.slice(0,2),adv[x].n,x.slice(0,8)+(adv[x].h===0?' · direct':adv[x].h?' · '+adv[x].h+' hop'+(adv[x].h>1?'s':''):'')+(rpo[x.slice(0,8)]?' · mijn repeater':''))).join('')+'</div>'
-  +'<p class="cfh">Het verzoek gaat dan eerst naar de gekozen repeater en van daaruit naar '+esc(nm)+'. De keuze wordt op deze telefoon onthouden.</p></div>';
+ $('rp').innerHTML='<div class="rlg"><button type="button" class="rlc" id="rlC">'+_d('Annuleren')+'</button><div class="rlt">'+_d('Pad')+'</div>'
+  +'<div class="gl">'+_d('Repeater')+'</div><div class="grp" style="padding:0"><div class="kv"><span>'+_d('Naam')+'</span><span>'+esc(nm)+'</span></div></div>'
+  +'<div class="gl">'+_d('Route')+'</div><div class="grp" style="padding:0">'+row('',_d('Automatisch'),_d('Laat het mesh de route zoeken (flood)'))+reps.map(x=>row(x.slice(0,2),adv[x].n,x.slice(0,8)+(adv[x].h===0?' · '+_d('direct'):adv[x].h?' · '+(adv[x].h>1?_d('{0} hops',adv[x].h):_d('{0} hop',adv[x].h)):'')+(rpo[x.slice(0,8)]?' · '+_d('mijn repeater'):''))).join('')+'</div>'
+  +'<p class="cfh">'+_d('Het verzoek gaat dan eerst naar de gekozen repeater en van daaruit naar {0}. De keuze wordt op deze telefoon onthouden.',esc(nm))+'</p></div>';
  rpX();$('rlC').onclick=()=>rpDet(k,0);
  $('rp').querySelectorAll('.rr[data-v]').forEach(e=>e.onclick=()=>{const v=e.dataset.v;if(v)rpv[k]=v;else delete rpv[k];rpvSave();delete rpStC[k];rpDet(k,0)});
 }
@@ -3468,27 +3564,27 @@ function rpDet(k,tab,auto){
  const kf=Object.keys(adv).find(x=>x.startsWith(k))||k,o=adv[kf]||{},nm=(rpo[k]&&rpo[k].n)||o.n||'?',adm=()=>!!rpo[k]&&!rpo[k].g&&!rpLost[k],tm=tab===2&&adm();
  $('cfg').classList.toggle('tmode',tm);
  if(rpCurT[k]!==tab){if(rpCurT[k]!==undefined)rpPrevT[k]=rpCurT[k];rpCurT[k]=tab}
- let h='<div class="rhd"><div class="n">'+esc(nm)+'</div><div class="i">ID '+esc(k)+' · Repeater'+rpHs(o.h)+'</div></div>';
- h+='<div class="rpc">'+['Status','Instellingen','CLI'].map((t,i)=>'<button type="button" data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+t+'</button>').join('')+'</div>';
- if(tm)h='<div class="tmb"><button type="button" class="tmx" id="tmX" aria-label="Terug"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'+h.slice(h.indexOf('<div class="rpc">'))+'</div>';
+ let h='<div class="rhd"><div class="n">'+esc(nm)+'</div><div class="i">ID '+esc(k)+' · Repeater'+(o.h==null?'':o.h===0?' · '+_d('advert direct gehoord'):' · '+_d('advert {0}',(o.h===1?_d('{0} hop',o.h):_d('{0} hops',o.h))))+(rpv[k]?' · '+_d('eigen route'):'')+'</div></div>';
+ h+='<div class="rpc">'+[_d('Status'),_d('Instellingen'),'CLI'].map((t,i)=>'<button type="button" data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+t+'</button>').join('')+'</div>';
+ if(tm)h='<div class="tmb"><button type="button" class="tmx" id="tmX" aria-label="'+_d('Terug')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'+h.slice(h.indexOf('<div class="rpc">'))+'</div>';
  const chips=()=>$('rp').querySelectorAll('.rpc button').forEach(b=>b.onclick=()=>rpDet(k,+b.dataset.t));
  if(tab>=1&&adm()){$('rp').innerHTML=h;chips();if(tm)$('tmX').onclick=()=>rpDet(k,rpPrevT[k]===1?1:0);(tab===1?rpSetTab:rpTermTab)(k,kf,nm);rpX();return}
- if(tab>=1){h+='<div class="grp" style="padding:26px 22px;text-align:center"><div style="font-size:17px;font-weight:600">'+(tab===1?'Instellingen':'CLI')+'</div><div style="margin:8px 0 0;font-size:14px;color:var(--mut)">'+(adm()?'Volgt in een volgende versie.':'Log eerst in als beheerder via Beheer op het tabblad Status.')+'</div></div>';
+ if(tab>=1){h+='<div class="grp" style="padding:26px 22px;text-align:center"><div style="font-size:17px;font-weight:600">'+(tab===1?_d('Instellingen'):'CLI')+'</div><div style="margin:8px 0 0;font-size:14px;color:var(--mut)">'+(adm()?_d('Volgt in een volgende versie.'):_d('Log eerst in als beheerder via Beheer op het tabblad Status.'))+'</div></div>';
   $('rp').innerHTML=h;chips();rpHelp();rpX();return}
  const sc=rpStC[k],nc=rpNbC[k],hm=t=>rpHm(t);
  const rw=(a,b)=>'<div class="kv"><span>'+a+'</span><span>'+b+'</span></div>',now=Math.floor(Date.now()/1000);
- const nbBody=()=>!nc?'<p class="cfh" style="margin:14px 18px">Nog niet opgehaald. Tik op het ververs-icoon voor de 6 sterkste buren.</p>':!nc.nb.length?'<p class="cfh" style="margin:14px 18px">Deze repeater heeft nog geen buren gehoord.</p>':'<div class="rcn">De '+nc.nb.length+' sterkste van '+nc.tot+' · bijgewerkt '+hm(nc.at)+'</div>'+rpNb(nc)+(nc.nb.length<nc.tot?'<button type="button" class="rcl" id="rpNbM">Toon meer ('+(nc.tot-nc.nb.length)+')</button>':'');
- const verBody=()=>rpVer[k]?'<div class="kv" style="min-height:58px"><span>Firmware</span><span style="text-align:right;word-break:break-word">'+esc(rpVer[k].t)+'<small>Bijgewerkt '+hm(rpVer[k].at)+'</small></span></div>':'<p class="cfh" style="margin:14px 18px">Nog niet opgehaald. Tik op het ververs-icoon.</p>';
- const ciBody=()=>rw('Naam',esc(nm))+rw('ID',esc(k))+rw('Rol','<span id="rpRo">'+(rpStC[k]?rpRole(rpStC[k].role):adm()?'beheerder':rpo[k]?'gast':'onbekend')+'</span>')+(o.t?rw('Laatst gehoord',ago(now-o.t)):'')+(o.la!=null?rw('Locatie',rpD(o.la,4)+', '+rpD(o.lo,4)+' '+rpMap(o)):'')+(rpStC[k]&&rpStC[k].fw?rw('Firmware-niveau',rpStC[k].fw):'')
-  +'<div class="png"><div style="flex:1" id="rpPr"><div>Direct bereik</div><small>Test of de repeater jou direct hoort</small></div><button type="button" class="pg" id="rpPg">Ping</button></div>';
+ const nbBody=()=>!nc?'<p class="cfh" style="margin:14px 18px">'+_d('Nog niet opgehaald. Tik op het ververs-icoon voor de 6 sterkste buren.')+'</p>':!nc.nb.length?'<p class="cfh" style="margin:14px 18px">'+_d('Deze repeater heeft nog geen buren gehoord.')+'</p>':'<div class="rcn">'+_d('De {0} sterkste van {1} · bijgewerkt {2}',nc.nb.length,nc.tot,hm(nc.at))+'</div>'+rpNb(nc)+(nc.nb.length<nc.tot?'<button type="button" class="rcl" id="rpNbM">'+_d('Toon meer ({0})',(nc.tot-nc.nb.length))+'</button>':'');
+ const verBody=()=>rpVer[k]?'<div class="kv" style="min-height:58px"><span>'+_d('Firmware')+'</span><span style="text-align:right;word-break:break-word">'+esc(rpVer[k].t)+'<small>'+_d('Bijgewerkt {0}',hm(rpVer[k].at))+'</small></span></div>':'<p class="cfh" style="margin:14px 18px">'+_d('Nog niet opgehaald. Tik op het ververs-icoon.')+'</p>';
+ const ciBody=()=>rw(_d('Naam'),esc(nm))+rw('ID',esc(k))+rw(_d('Rol'),'<span id="rpRo">'+(rpStC[k]?rpRole(rpStC[k].role):adm()?_d('beheerder'):rpo[k]?_d('gast'):_d('onbekend'))+'</span>')+(o.t?rw(_d('Laatst gehoord'),ago(now-o.t)):'')+(o.la!=null?rw(_d('Locatie'),rpD(o.la,4)+', '+rpD(o.lo,4)+' '+rpMap(o)):'')+(rpStC[k]&&rpStC[k].fw?rw(_d('Firmware-niveau'),rpStC[k].fw):'')
+  +'<div class="png"><div style="flex:1" id="rpPr"><div>'+_d('Direct bereik')+'</div><small>'+_d('Test of de repeater jou direct hoort')+'</small></div><button type="button" class="pg" id="rpPg">'+_d('Ping')+'</button></div>';
  h+='<div id="rpBhW">'+rpBeh(adm(),rpIsLost(k))+'</div>'
-  +rpCard('st','Status',{rf:1,open:!!rpOpen[k+'st']&&!!sc,body:sc?rpStRows(sc,rpStP[k]):'<p class="cfh" style="margin:14px 18px">Nog niet opgehaald. Tik op het ververs-icoon.</p>',sub:'Wordt alleen op verzoek opgehaald, zodat het mesh rustig blijft.'})
-  +rpCard('nb','Buren',{rf:1,right:nc?nc.tot:'',open:!!rpOpen[k+'nb']&&!!nc,body:nbBody(),sub:'Andere repeaters die deze repeater direct hoort.'})
-  +rpCard('ci','Contactinfo',{open:!!rpOpen[k+'ci'],body:ciBody(),sub:'Naam, rol, locatie en een test van het directe bereik.'})
-  +rpCard('vr','Versie',{rf:1,open:!!rpOpen[k+'vr']&&!!rpVer[k],body:verBody(),sub:'Vraagt de repeater om zijn firmwareversie (opdracht ver).'})
-  +'<div class="gl">Pad</div><div class="grp rcd" style="padding:0"><div class="rch" id="rpPd"><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:600">'+esc(rpVia(k))+'</div><small style="color:var(--mut);font-size:13px">'+(rpv[k]?'Eigen route. Tik om te wijzigen of te herstellen.':'Automatisch. Tik om zelf een route te kiezen.')+'</small></div>'+RPCH+'</div></div>'
-  +(rpSv[k]?'<button type="button" class="pbtn" id="rpFg" style="background:none;color:var(--mut)">Bewaard wachtwoord wissen</button>':'')
-  +(rpo[k]&&rpo[k].g?'<button type="button" class="pbtn" id="rpRm" style="background:none;color:var(--mut)">Uit mijn lijst halen</button>':'');
+  +rpCard('st',_d('Status'),{rf:1,open:!!rpOpen[k+'st']&&!!sc,body:sc?rpStRows(sc,rpStP[k]):'<p class="cfh" style="margin:14px 18px">'+_d('Nog niet opgehaald. Tik op het ververs-icoon.')+'</p>',sub:_d('Wordt alleen op verzoek opgehaald, zodat het mesh rustig blijft.')})
+  +rpCard('nb',_d('Buren'),{rf:1,right:nc?nc.tot:'',open:!!rpOpen[k+'nb']&&!!nc,body:nbBody(),sub:_d('Andere repeaters die deze repeater direct hoort.')})
+  +rpCard('ci',_d('Contactinfo'),{open:!!rpOpen[k+'ci'],body:ciBody(),sub:_d('Naam, rol, locatie en een test van het directe bereik.')})
+  +rpCard('vr',_d('Versie'),{rf:1,open:!!rpOpen[k+'vr']&&!!rpVer[k],body:verBody(),sub:_d('Vraagt de repeater om zijn firmwareversie (opdracht ver).')})
+  +'<div class="gl">'+_d('Pad')+'</div><div class="grp rcd" style="padding:0"><div class="rch" id="rpPd"><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:600">'+esc(rpVia(k))+'</div><small style="color:var(--mut);font-size:13px">'+(rpv[k]?_d('Eigen route. Tik om te wijzigen of te herstellen.'):_d('Automatisch. Tik om zelf een route te kiezen.'))+'</small></div>'+RPCH+'</div></div>'
+  +(rpSv[k]?'<button type="button" class="pbtn" id="rpFg" style="background:none;color:var(--mut)">'+_d('Bewaard wachtwoord wissen')+'</button>':'')
+  +(rpo[k]&&rpo[k].g?'<button type="button" class="pbtn" id="rpRm" style="background:none;color:var(--mut)">'+_d('Uit mijn lijst halen')+'</button>':'');
  $('rp').innerHTML=h;chips();rpHelp();rpX();
  const alive=()=>my===rpTok&&$('rc_st'),cb=id=>$('rc_'+id).querySelector('.rcb');
  const setOpen=id=>{const e=$('rc_'+id);e.querySelector('.rcb').hidden=false;e.querySelector('.rcv').classList.add('up');rpOpen[k+id]=true};
@@ -3501,7 +3597,7 @@ function rpDet(k,tab,auto){
  $('rp').querySelectorAll('.rch[data-c]').forEach(e=>e.onclick=ev=>{if(ev.target.closest('.rcf'))return;const b=e.parentNode.querySelector('.rcb');b.hidden=!b.hidden;e.querySelector('.rcv').classList.toggle('up',!b.hidden);rpOpen[k+e.dataset.c]=!b.hidden});
  $('rp').querySelectorAll('.rcf').forEach(e=>e.onclick=ev=>{ev.stopPropagation();if(e.dataset.f==='st')status();else if(e.dataset.f==='vr')verGo();else nbGo(false)});
  async function status(){
-  if(rpBusy)return;busy(true,'st');setOpen('st');const old=rpStC[k]?rpStRows(rpStC[k],rpStP[k]):'';cb('st').innerHTML='<p class="cfh" style="margin:14px 18px">Status ophalen…</p>'+old;
+  if(rpBusy)return;busy(true,'st');setOpen('st');const old=rpStC[k]?rpStRows(rpStC[k],rpStP[k]):'';cb('st').innerHTML='<p class="cfh" style="margin:14px 18px">'+_d('Status ophalen…')+'</p>'+old;
   const j=await rpReq('status',kf,'');if(!alive())return;
   if(j&&j.st===2){if(rpStC[k])rpStP[k]=rpStC[k];j.at=Date.now();rpStC[k]=j;cb('st').innerHTML=rpStRows(j,rpStP[k]);role(j);
    busy(false,'st')}
@@ -3514,25 +3610,25 @@ function rpDet(k,tab,auto){
   $('rpBhW').innerHTML=rpBeh(adm(),rpIsLost(k));rpHelp();bind();const r=$('rpRo');if(r)r.textContent=rpRole(j.role);
  }
 async function verGo(){
-  if(rpBusy)return;busy(true,'vr');setOpen('vr');const old=rpVer[k]?verBody():'';cb('vr').innerHTML='<p class="cfh" style="margin:14px 18px">Versie ophalen…</p>';
+  if(rpBusy)return;busy(true,'vr');setOpen('vr');const old=rpVer[k]?verBody():'';cb('vr').innerHTML='<p class="cfh" style="margin:14px 18px">'+_d('Versie ophalen…')+'</p>';
   const fail=m=>{cb('vr').innerHTML='<p class="cfh" style="margin:14px 18px">'+esc(m)+'</p>'+old};
-  if(!rpStC[k]&&!adm()){const l=await rpReq('login',kf,'');if(!alive())return;if(!l||l.st!==2){busy(false,'vr');fail(l?'Inloggen als gast lukte niet.':rpErr);return}}   // a guest login first (blank password)
+  if(!rpStC[k]&&!adm()){const l=await rpReq('login',kf,'');if(!alive())return;if(!l||l.st!==2){busy(false,'vr');fail(l?_d('Inloggen als gast lukte niet.'):rpErr);return}}   // a guest login first (blank password)
   const v=await rpReq('cmd',kf,'ver');if(!alive())return;busy(false,'vr');
   if(v&&v.st===2&&v.txt){rpVer[k]={t:v.txt,at:Date.now()};cb('vr').innerHTML=verBody()}
-  else{const m=v?(v.err||''):rpErr;fail(/inloggen/i.test(m)?'De node is niet meer ingelogd. Log opnieuw in via Beheer.':v?'Geen antwoord. Sommige repeaters geven de versie alleen aan beheerders.':m)}
+  else{const m=v?(v.err||''):rpErr;fail(/inloggen/i.test(m)?_d('De node is niet meer ingelogd. Log opnieuw in via Beheer.'):v?_d('Geen antwoord. Sommige repeaters geven de versie alleen aan beheerders.'):m)}
  }
  async function nbGo(add){
   if(rpBusy)return;const c=rpNbC[k];busy(true,'nb');setOpen('nb');
   const j=await rpReq('nb',kf,add&&c?String(c.nb.length):'0');if(!alive())return;busy(false,'nb');
   if(j&&j.st===2){rpNbC[k]={tot:j.tot,nb:add&&c?c.nb.concat(j.nb):j.nb,at:Date.now()};nc2()}
-  else{let m=$('rpNbE');if(!m){cb('nb').insertAdjacentHTML('afterbegin','<p class="cfh" id="rpNbE" style="margin:12px 18px"></p>');m=$('rpNbE')}m.textContent=j?'Geen antwoord van de repeater. Probeer het opnieuw.':rpErr}
+  else{let m=$('rpNbE');if(!m){cb('nb').insertAdjacentHTML('afterbegin','<p class="cfh" id="rpNbE" style="margin:12px 18px"></p>');m=$('rpNbE')}m.textContent=j?_d('Geen antwoord van de repeater. Probeer het opnieuw.'):rpErr}
  }
- function nc2(){const c=rpNbC[k];cb('nb').innerHTML=!c.nb.length?'<p class="cfh" style="margin:14px 18px">Deze repeater heeft nog geen buren gehoord.</p>':'<div class="rcn">De '+c.nb.length+' sterkste van '+c.tot+' · bijgewerkt '+hm(c.at)+'</div>'+rpNb(c)+(c.nb.length<c.tot?'<button type="button" class="rcl" id="rpNbM">Toon meer ('+(c.tot-c.nb.length)+')</button>':'');$('rc_nb').querySelector('.rcr').textContent=c.tot;bind()}
+ function nc2(){const c=rpNbC[k];cb('nb').innerHTML=!c.nb.length?'<p class="cfh" style="margin:14px 18px">'+_d('Deze repeater heeft nog geen buren gehoord.')+'</p>':'<div class="rcn">'+_d('De {0} sterkste van {1} · bijgewerkt {2}',c.nb.length,c.tot,hm(c.at))+'</div>'+rpNb(c)+(c.nb.length<c.tot?'<button type="button" class="rcl" id="rpNbM">'+_d('Toon meer ({0})',(c.tot-c.nb.length))+'</button>':'');$('rc_nb').querySelector('.rcr').textContent=c.tot;bind()}
  async function ping(){
-  if(rpBusy)return;busy(true);const pg=$('rpPg');pg.textContent='…';$('rpPr').innerHTML='<div>Bezig…</div><small>Even wachten, een ping kan tot ongeveer 10 s duren</small>';
-  const j=await rpReq('ping',kf);if(!alive())return;pg.textContent='Ping';busy(false);
-  if(j&&j.st===2)$('rpPr').innerHTML='<div class="okc">Direct bereik</div><small>SNR heen '+rpD(j.so,1)+' dB · terug '+rpD(j.sb,1)+' dB · '+rpD(j.ms/1000,1)+' s</small>';
-  else $('rpPr').innerHTML='<div>Geen direct antwoord</div><small>'+esc(j?'De repeater antwoordde niet direct. Hij kan te ver weg zijn of alleen via andere repeaters bereikbaar.':rpErr)+'</small>';
+  if(rpBusy)return;busy(true);const pg=$('rpPg');pg.textContent='…';$('rpPr').innerHTML='<div>'+_d('Bezig…')+'</div><small>'+_d('Even wachten, een ping kan tot ongeveer 10 s duren')+'</small>';
+  const j=await rpReq('ping',kf);if(!alive())return;pg.textContent=_d('Ping');busy(false);
+  if(j&&j.st===2)$('rpPr').innerHTML='<div class="okc">'+_d('Direct bereik')+'</div><small>'+_d('SNR heen {0} dB · terug {1} dB · {2} s',rpD(j.so,1),rpD(j.sb,1),rpD(j.ms/1000,1))+'</small>';
+  else $('rpPr').innerHTML='<div>'+_d('Geen direct antwoord')+'</div><small>'+esc(j?_d('De repeater antwoordde niet direct. Hij kan te ver weg zijn of alleen via andere repeaters bereikbaar.'):rpErr)+'</small>';
   rpPC[k]=$('rpPr').innerHTML;
  }
  $('rpPg').onclick=ping;if(rpPC[k])$('rpPr').innerHTML=rpPC[k];
@@ -3545,5 +3641,20 @@ $('rp').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.t
 $('rptabs').children[0].onclick=()=>rpTab(0);$('rptabs').children[1].onclick=()=>rpTab(1);
 $('f_rpt').onchange=()=>{try{localStorage.setItem('dwst_rpt',$('f_rpt').checked?'1':'0')}catch(e){}rpApply()};
 rpApply();
+
+/* language choice: changes the page right away */
+(function(){
+ let v='auto';try{v=localStorage.getItem('dwst_lang')||'auto'}catch(e){}
+ $('f_lang').value=LNG[v]?v:'auto';
+ $('f_lang').onchange=()=>{
+  try{localStorage.setItem('dwst_lang',$('f_lang').value)}catch(e){}
+  lang=langPick();applyLang();rpsMake();
+  if(typeof ovMode!=='undefined'&&ovMode==='cfg')$('ovt').textContent=_t('s.title');
+  if(stS){sysInfo(stS);$('pidt').textContent=_t('s.nodeid',stS.id)}
+  ntHint();pushUi();lkKey='';lkDraw();
+  const sel=$('f_net'),o=sel.options[0];if(o&&o.value==='')o.textContent=_t('s.pick');
+ };
+ applyLang();
+})();
 </script></body></html>
 )rawliteral";

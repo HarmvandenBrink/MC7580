@@ -52,6 +52,8 @@ The node is deliberately **dumb and frugal**: it keeps as little as possible and
 | `app/icon.h` | The logo (180×180 PNG) as bytes, for the phone's home screen |
 | `src/` | The MeshCore core (`Mesh`, `Dispatcher`, `Packet`, `Identity`) and `src/helpers/` (among others `BaseChatMesh`, the radio driver, `IdentityStore`) |
 | `variants/heltec_v3/` | Pins and radio settings of the Heltec V3 (`target.h`) |
+| `variants/heltec_v4/` | The same for the Heltec V4 (not tested), with the power-amplifier control from MeshCore |
+| `boards/` | Board description for PlatformIO (`heltec_v4.json`, from MeshCore) |
 | `lib/ed25519/` | Cryptography for keys and signatures |
 | `arch/esp32/` | Own copy of AsyncElegantOTA (updating through `/update`) |
 | `platformio.ini` | Build settings: board, radio pins, `-D` flags, libraries |
@@ -221,7 +223,7 @@ For the page, the node does what the official MeshCore app does for a repeater. 
 - `startWifi()`: tries your wifi (20 seconds). If that fails, the node starts the open access point `MC7580-Setup` for the first setup. If a wifi name is stored and nobody has visited the setup page for 5 minutes, the node restarts to try again (for example after a power cut where the router is still starting up). If login is on, the node starts the emergency network instead after a failed start (see `fbTick()`).
 - `fbTick()` / `fbStart()` / `fbStop()`: emergency network `MC7580` (open, only with a login password). After 60 s without wifi: AP+STA mode, automatic reconnect off. Every 120 s an asynchronous scan, only if no phone is on the emergency network; if the stored wifi is seen, `WiFi.begin()`, and once connected the emergency network goes off (NTP and mDNS again). Without a login password the emergency network stops. `ap_mode` (setup network) stays separate; the "ap" field in `/api/state` stays tied to that.
 - `WiFi.setSleep(false)`: no wifi sleep mode, so the page answers immediately.
-- The clock comes from NTP (`ntppool1.time.nl`, etc.) and is updated every 5 minutes. Without internet the page sets the clock through the phone's time (`pending_browser_time`).
+- The clock comes from NTP (`ntppool1.time.nl`, etc.; `ntpStart()`). `ntp_ok` is only set when an NTP server really answers (the SNTP callback, `ntp_got`), not because the system clock is filled in: that already gets a start date at boot. If it fails, there is a new attempt every 5 minutes and `ntpWhy()` writes the reason to the log. Until then the page sets the clock to the phone's time: through `/api/time` (`pending_set_time`) and when sending (`pending_browser_time`).
 - OLED (128×64): shows the name, the wifi network and the IP address for the first 30 seconds. The PRG button wakes it again. Only redraw when something changes (`oled_key`), to spare flicker and I²C traffic.
 
 ### Security of the web side
@@ -235,7 +237,7 @@ For the page, the node does what the official MeshCore app does for a repeater. 
 The ESP32-S3 has two cores. An **idle hook** counts how often the idle task runs; the less often, the busier the core. A hook that asks to "keep running" keeps the core awake, so it is only on for 0.1 second per second. The 100% reference point is measured at start-up and grows with the highest idle speed of the last five minutes, so a start that was too low corrects itself. The averages over 1, 5 and 15 minutes work like the load averages on Linux. This decides how full the CPU bars in the settings are.
 
 ### The console (`runCmd`)
-The commands (`help`, `advert`, `get`/`set`, `version`, `uptime`, `heap`, `flash`, `cpu`, `wifi`, `radio`, `msgs`, `status`, `reboot`, `settings.lock`/`unlock`, `get`/`set crosssite`) are plain text comparisons. Commands that change something (`set`, `reboot`) do not work if the node is locked. The output goes into a ring buffer (`LogPrint`, 6 kB) that also goes to the serial port; the page reads it through `/api/log?pos=`.
+The commands (`help`, `advert`, `get`/`set`, `version`, `uptime`, `heap`, `flash`, `cpu`, `wifi`, `radio`, `msgs`, `status`, `reboot`, `settings.lock`/`unlock`, `get`/`set crosssite`, `get`/`set radio.rxgain`, on the V4 also `radio.fem.rxgain`) are plain text comparisons. Commands that change something (`set`, `reboot`) do not work if the node is locked. The output goes into a ring buffer (`LogPrint`, 6 kB) that also goes to the serial port; the page reads it through `/api/log?pos=`.
 
 ### `setup()` and `loop()` in order
 `setup()`: idle hooks and CPU calibration, create the mutex, start board and radio, mount SPIFFS, read everything in (`loadPrefs`, `loadReps`, `loadConvs`, `loadRetryPrefs`, `loadStore`, `loadKeys`, `loadLock`), start the mesh and set conversations as contacts, apply radio settings, fill the watch lists, start display and wifi, register routes.
@@ -277,7 +279,7 @@ Radio → `logRxRaw` (signal) → `logRx` (RX log, watch lists) → the mesh dec
 | Login password (only a hash; the file exists = login on) and the keys of logged-in phones (4 × 16 bytes) | Node, flash | `/loginpw`, `/sess` | yes |
 | Auto-retry on/off | Node, flash | `/retry` | yes |
 | Path hash size (1 to 3) | Node, flash | `/pathhash` (2 bytes) | yes |
-| Radio extras (transmit power, CAD, `crosssite`) | Node, flash | `/radiox` (3 bytes) | yes |
+| Radio extras (transmit power, CAD, `crosssite`, receive gain: `radio.rxgain`, V4: `radio.fem.rxgain`) | Node, flash | `/radiox` (5 bytes) | yes |
 | Favourites (groups) and your own list of regions | Node, flash | `/favs.json` | yes |
 | Region per group (`gs_name`/`gs_scope`, max `GS_MAX` = 16) | Node, flash | `/gscope` | yes |
 | Push (ntfy): server and topic; state per group or conversation | Node, flash | `/ntfy`, `/ntfyg` | yes |
@@ -322,7 +324,7 @@ Everything the page needs. All POST routes go through `denyCross`. Whatever chan
 | `GET /api/msg?i=` | Details of one message: path, echoes, signal |
 | `GET /api/seen` | What the node hears on the radio: counters per group and region |
 | `POST /api/watch` | The names the node must recognise |
-| `GET/POST /api/push`, `POST /api/pushmode`, `POST /api/pushtest` | Push (ntfy): server and topic (`/ntfy`), state per group or conversation (`/ntfyg`: `0`/`1`/`2` + name, only what differs from the default: group `2` = only on @name, conversation `0`; an old group state `1` counts as `2`, conversation = `@` + 8 hex), test notification. `pushNote()` is called after `addMsg` in both receive hooks; a small queue (4) and a short task (`pushTask`, 10 kB stack) do the sending with `HTTPClient` (https without certificate check, `http://` also works). There is no RAM table: the state is read from the file for each message |
+| `GET/POST /api/push`, `POST /api/pushmode`, `POST /api/pushtest` | Push (ntfy): server and topic (`/ntfy`), state per group or conversation (`/ntfyg`: `0`/`1`/`2` + name, only what differs from the default: group `2` = only on @name, conversation `1`; an old group state `1` counts as `2`, conversation = `@` + 8 hex), test notification. `pushNote()` is called after `addMsg` in both receive hooks; a small queue (4) and a short task (`pushTask`, 10 kB stack) do the sending with `HTTPClient` (https without certificate check, `http://` also works). There is no RAM table: the state is read from the file for each message |
 | `GET/POST /api/favs` | Keep favourites on the node (`/favs.json`), so they are on every phone |
 | `POST /api/store` | Which groups listen along in the background |
 | `POST /api/switch` | Switch group (`channel`), set the region of a group (`scopeset=1&scope=…&for=`) or the default region (`defset=1&scope=…`) |
@@ -341,6 +343,8 @@ Everything the page needs. All POST routes go through `denyCross`. Whatever chan
 | `POST /api/rptout` | The node forgets the session at the repeater; the saved password stays |
 | `POST /api/send` | Send a group message |
 | `POST /api/settings` | Save settings and restart |
+| `GET /api/id/pub` | The public key only, for the identity screen |
+| `POST /api/time` | The phone's time (`t`); only counts while NTP does not work |
 | `POST /api/id/export`, `/api/id/import` | Backup and restore of the key |
 | `GET /api/auth`, `POST /api/login`, `/api/logout`, `/api/loginset` | Logging in (own password, separate from `settings.lock`). All other routes (except `/`, `/ping` and the icons) return `401` if login is on and the cookie `mc` is missing (`denyAuth` at the top of every route). In the page a wrapped `fetch` catches every `401` and shows `#lgn`; `#lkb` is the lock at the top left |
 | `GET /api/log?after=`, `GET /api/rx`, `POST /api/cmd` | The console: log, RX log and commands |

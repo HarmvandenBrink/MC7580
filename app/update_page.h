@@ -1,7 +1,7 @@
 #pragma once
 #include <pgmspace.h>
 
-// the page at /update: choose mc7580-upgrade.bin, upload with progress, wait until the node is back (own style; the upload itself is handled by AsyncElegantOTA)
+// the page at /update: choose the upgrade file of your board (mc7580-v3-upgrade.bin or mc7580-v4-upgrade.bin), upload with progress, wait until the node is back (own style; the upload itself is handled by AsyncElegantOTA)
 static const char UPDATE_PAGE[] PROGMEM = R"rawliteral(<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,8 +10,8 @@ static const char UPDATE_PAGE[] PROGMEM = R"rawliteral(<!DOCTYPE html>
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>MC7580 update</title>
 <style>
-:root{--bg:#f2f2f7;--cd:#fff;--fg:#1b1b1b;--mu:#6b6b6b;--bt:#e5e5ea;--ln:rgba(60,60,67,.18);--ac:#5a55c3;--ok:#34c759;--er:#d9372b}
-:root[data-theme=dark]{--bg:#000;--cd:#1c1c1e;--fg:#f2f2f7;--mu:#8e8e93;--bt:#2c2c2e;--ln:rgba(255,255,255,.14);--er:#ff6b61}
+:root{--bg:#f2f2f7;--cd:#fff;--fg:#1b1b1b;--mu:#6b6b6b;--bt:#e5e5ea;--ln:rgba(60,60,67,.18);--ac:#5a55c3;--lk:#5a55c3;--ok:#34c759;--er:#d9372b}
+:root[data-theme=dark]{--lk:#9b97f5;--bg:#000;--cd:#1c1c1e;--fg:#f2f2f7;--mu:#8e8e93;--bt:#2c2c2e;--ln:rgba(255,255,255,.14);--er:#ff6b61}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
 main{max-width:480px;margin:0 auto}
@@ -26,7 +26,7 @@ header h1{font-size:17px;font-weight:600;margin:0}
 #drop{display:block;background:var(--cd);border-radius:18px;padding:26px 16px;text-align:center;border:1.5px dashed var(--ln);cursor:pointer}
 #drop.on{border-color:var(--ac)}
 #drop svg{color:var(--mu)}
-#drop b{font-weight:400;color:var(--ac)}
+#drop b{font-weight:400;color:var(--lk);white-space:nowrap}
 #drop small{display:block;color:var(--mu);font-size:13px;margin-top:4px}
 #fn{font-size:15px;margin-top:8px;word-break:break-all}
 .note{font-size:13px;color:var(--mu);margin:12px 4px 0}
@@ -46,28 +46,83 @@ header h1{font-size:17px;font-weight:600;margin:0}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("dwst_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 </head><body><main>
-<header><button id="x" type="button" aria-label="Terug naar de chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>Firmware-update</h1><span class="sp"></span></header>
-<div class="card"><div class="row"><span>Nu geïnstalleerd</span><span id="vc">...</span></div><div class="row"><span>Gebouwd</span><span id="vb">...</span></div></div>
+<header><button id="x" type="button" aria-label="Terug naar de chat" data-ia="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 data-i="h">Firmware-update</h1><span class="sp"></span></header>
+<div class="card"><div class="row"><span data-i="cur">Nu geïnstalleerd</span><span id="vc">...</span></div><div class="row"><span data-i="blt">Gebouwd</span><span id="vb">...</span></div></div>
 <section id="s1">
-<label id="drop" for="fi"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></svg><div id="fn">Kies het bestand <b>mc7580-upgrade.bin</b><small>Of sleep het hierheen</small></div></label>
+<label id="drop" for="fi"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></svg><div id="fn" data-ih="pick"></div></label>
 <input type="file" id="fi" accept=".bin,application/octet-stream" hidden>
-<div class="note">Na het uploaden controleert de node het bestand en start zichzelf opnieuw op. Instellingen en berichten blijven bewaard.</div>
+<div class="note" data-i="n1">Na het uploaden controleert de node het bestand en start zichzelf opnieuw op. Instellingen blijven bewaard. De node vergeet de berichten; wat je op dit apparaat al hebt gelezen, blijft hier staan.</div>
 </section>
-<section id="s2" hidden><div class="pan"><div class="cap" style="font-size:15px;color:var(--fg)"><span id="pn">firmware.bin</span><span id="ps" style="color:var(--mu)"></span></div><div class="bar"><i id="pb"></i></div><div class="cap"><span id="pt">Uploaden</span><span id="pp">0%</span></div></div><div class="note">Sluit deze pagina niet en haal de stroom er niet af.</div></section>
-<section id="s3" hidden><div class="pan done"><div class="ck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 id="dt">Update gelukt</h2><p id="dm"></p></div></section>
+<section id="s2" hidden><div class="pan"><div class="cap" style="font-size:15px;color:var(--fg)"><span id="pn">firmware.bin</span><span id="ps" style="color:var(--mu)"></span></div><div class="bar"><i id="pb"></i></div><div class="cap"><span id="pt"></span><span id="pp">0%</span></div></div><div class="note" data-i="n2">Sluit deze pagina niet en haal de stroom er niet af.</div></section>
+<section id="s3" hidden><div class="pan done"><div class="ck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 id="dt" data-i="ok">Update gelukt</h2><p id="dm"></p></div></section>
 <div id="er" role="alert"></div>
-<button type="button" class="btn" id="go">Update starten</button>
-<button type="button" class="btn off" id="rl" hidden>Even wachten...</button>
+<button type="button" class="btn" id="go" data-i="go">Update starten</button>
+<button type="button" class="btn off" id="rl" hidden data-i="wait">Even wachten...</button>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let file=null,busy=false;
-const fmt=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.round(n/1024)+' KB';
+const L={
+nl:{back:'Terug naar de chat',h:'Firmware-update',cur:'Nu geïnstalleerd',blt:'Gebouwd',unk:'onbekend',
+ pick:'Kies het upgrade-bestand voor jouw bord <b>mc7580-v3-upgrade.bin</b> of <b>mc7580-v4-upgrade.bin</b><small>Of sleep het hierheen</small>',
+ n1:'Na het uploaden controleert de node het bestand en start zichzelf opnieuw op. Instellingen blijven bewaard. De node vergeet de berichten; wat je op dit apparaat al hebt gelezen, blijft hier staan.',n2:'Sluit deze pagina niet en haal de stroom er niet af.',
+ ok:'Update gelukt',go:'Update starten',wait:'Even wachten...',up:'Uploaden',inst:'Installeren',chkf:'Bestand controleren',rst:'De node start opnieuw op',
+ merged:'Dit is het bestand voor de eerste keer flashen. Kies het bestand met upgrade in de naam.',
+ other:'Dit bestand is voor de Heltec {0}, maar deze node is een Heltec {1}. Kies mc7580-{2}-upgrade.bin.',
+ v4only:'Deze node is een Heltec V4. Kies mc7580-v4-upgrade.bin.',
+ nofile:'Kies eerst het upgrade-bestand voor jouw bord.',
+ nofw:'Dit lijkt geen firmware-bestand voor de node (het upgrade-bestand van jouw bord).',
+ locked:'De node is vergrendeld. Ontgrendel eerst de instellingen in de chat (opdracht unlock <wachtwoord>) en probeer het opnieuw.',
+ refused:'De node weigerde het bestand ({0}).',noconn:'Geen verbinding met de node.',
+ gone:'De node reageert niet meer. Wacht even en open de pagina opnieuw.',back2:'De node draait weer. Herlaad de chat om de nieuwe versie te gebruiken.',reload:'Chat herladen',loc:'nl-NL',dec:','},
+en:{back:'Back to the chat',h:'Firmware update',cur:'Currently installed',blt:'Built',unk:'unknown',
+ pick:'Choose the upgrade file for your board <b>mc7580-v3-upgrade.bin</b> or <b>mc7580-v4-upgrade.bin</b><small>Or drag it here</small>',
+ n1:'After uploading, the node checks the file and restarts itself. Settings are kept. The node forgets the messages; what you have already read on this device stays here.',n2:'Do not close this page and do not remove the power.',
+ ok:'Update successful',go:'Start update',wait:'Please wait...',up:'Uploading',inst:'Installing',chkf:'Checking file',rst:'The node is restarting',
+ merged:'This is the file for the first flash. Choose the file with upgrade in its name.',
+ other:'This file is for the Heltec {0}, but this node is a Heltec {1}. Choose mc7580-{2}-upgrade.bin.',
+ v4only:'This node is a Heltec V4. Choose mc7580-v4-upgrade.bin.',
+ nofile:'First choose the upgrade file for your board.',
+ nofw:'This does not look like a firmware file for the node (the upgrade file for your board).',
+ locked:'The node is locked. First unlock the settings in the chat (command unlock <password>) and try again.',
+ refused:'The node refused the file ({0}).',noconn:'No connection to the node.',
+ gone:'The node no longer responds. Wait a moment and open the page again.',back2:'The node is running again. Reload the chat to use the new version.',reload:'Reload chat',loc:'en-GB',dec:'.'},
+de:{back:'Zurück zum Chat',h:'Firmware-Update',cur:'Aktuell installiert',blt:'Erstellt',unk:'unbekannt',
+ pick:'Wähle die Upgrade-Datei für dein Board <b>mc7580-v3-upgrade.bin</b> oder <b>mc7580-v4-upgrade.bin</b><small>Oder ziehe sie hierher</small>',
+ n1:'Nach dem Hochladen prüft der Node die Datei und startet sich selbst neu. Einstellungen bleiben erhalten. Der Node vergisst die Nachrichten; was du auf diesem Gerät schon gelesen hast, bleibt hier.',n2:'Schließe diese Seite nicht und trenne die Stromversorgung nicht.',
+ ok:'Update erfolgreich',go:'Update starten',wait:'Bitte warten...',up:'Hochladen',inst:'Installieren',chkf:'Datei wird geprüft',rst:'Der Node startet neu',
+ merged:'Das ist die Datei für das erste Flashen. Wähle die Datei mit upgrade im Namen.',
+ other:'Diese Datei ist für das Heltec {0}, aber dieser Node ist ein Heltec {1}. Wähle mc7580-{2}-upgrade.bin.',
+ v4only:'Dieser Node ist ein Heltec V4. Wähle mc7580-v4-upgrade.bin.',
+ nofile:'Wähle zuerst die Upgrade-Datei für dein Board.',
+ nofw:'Das sieht nicht nach einer Firmware-Datei für den Node aus (die Upgrade-Datei für dein Board).',
+ locked:'Der Node ist gesperrt. Entsperre zuerst die Einstellungen im Chat (Befehl unlock <Passwort>) und versuche es erneut.',
+ refused:'Der Node hat die Datei abgelehnt ({0}).',noconn:'Keine Verbindung zum Node.',
+ gone:'Der Node antwortet nicht mehr. Warte einen Moment und öffne die Seite erneut.',back2:'Der Node läuft wieder. Lade den Chat neu, um die neue Version zu verwenden.',reload:'Chat neu laden',loc:'de-DE',dec:','}};
+let lang='nl';
+(function(){let p='auto';try{p=localStorage.getItem('dwst_lang')||'auto'}catch(e){}if(!L[p]){const n=String(navigator.language||'nl').slice(0,2).toLowerCase();p=L[n]?n:'en'}lang=p})();
+const t=(k,...a)=>{let x=L[lang][k];a.forEach((v,i)=>{x=x.replace('{'+i+'}',v)});return x};
+document.documentElement.lang=lang;
+document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=t(e.dataset.ih)});
+document.querySelectorAll('[data-ia]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.ia))});
+$('pt').textContent=t('up');
+let file=null,busy=false,board='';   // board: v3 or v4, from /api/state (empty: unknown, then nothing is checked)
+/* a file for the other board, or the file for the first flash, is refused before anything is sent */
+function chk(n){
+ n=(n||'').toLowerCase();
+ if(n.indexOf('merged')>=0)return t('merged');
+ if(!board)return '';
+ const o=board==='v4'?'v3':'v4';
+ if(n.indexOf('-'+o+'-')>=0)return t('other',o.toUpperCase(),board.toUpperCase(),board);
+ if(board==='v4'&&n.indexOf('-v4-')<0)return t('v4only');
+ return '';
+}
+const fmt=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',t('dec'))+' MB':Math.round(n/1024)+' KB';
 const err=t=>{$('er').textContent=t||''};
-async function ver(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;const s=await r.json();$('vc').textContent=s.gc||'onbekend';const d=s.gb?new Date(s.gb*1000):null;$('vb').textContent=d?d.toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'-')+' '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):'onbekend'}catch(e){}}
+async function ver(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;const s=await r.json();board=s.hw?(/V4/i.test(s.hw)?'v4':'v3'):'';if(file)err(chk(file.name));$('vc').textContent=[(s.gv||'').replace(/^MC7580 v?/,''),s.gc].filter(Boolean).join(' · ')||t('unk');const d=s.gb?new Date(s.gb*1000):null;$('vb').textContent=d?d.toLocaleDateString(t('loc'),{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'-')+' '+d.toLocaleTimeString(t('loc'),{hour:'2-digit',minute:'2-digit'}):t('unk')}catch(e){}}
 ver();
 $('x').onclick=()=>{if(!busy)location.href='/'};
-function pick(f){err('');if(!f)return;file=f;$('fn').innerHTML='';$('fn').textContent=f.name+' ('+fmt(f.size)+')'}
+function pick(f){err('');if(!f)return;file=f;err(chk(f.name));$('fn').innerHTML='';$('fn').textContent=f.name+' ('+fmt(f.size)+')'}
 $('fi').onchange=()=>pick($('fi').files[0]);
 const dr=$('drop');
 ['dragenter','dragover'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.add('on')}));
@@ -99,28 +154,29 @@ const show=n=>{['s1','s2','s3'].forEach((k,i)=>$(k).hidden=i+1!==n)};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function up(){
  if(busy)return;
- if(!file){err('Kies eerst het bestand mc7580-upgrade.bin.');return}
+ if(!file){err(t('nofile'));return}
+ {const c=chk(file.name);if(c){err(c);return}}
  err('');
  const buf=await file.arrayBuffer();
- if(buf.byteLength<100000||new Uint8Array(buf)[0]!==0xE9){err('Dit lijkt geen firmware-bestand voor de node (mc7580-upgrade.bin).');return}
+ if(buf.byteLength<100000||new Uint8Array(buf)[0]!==0xE9){err(t('nofw'));return}
  busy=true;$('go').hidden=true;show(2);$('pn').textContent=file.name;$('ps').textContent=fmt(file.size);
- $('pt').textContent='Bestand controleren';await sleep(30);
+ $('pt').textContent=t('chkf');await sleep(30);
  const sum=md5(buf);
  const fd=new FormData();fd.append('MD5',sum);fd.append('file',new Blob([buf]),'firmware');
  const x=new XMLHttpRequest();x.open('POST','/update');
- x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=Math.round(e.loaded/e.total*100);$('pb').style.width=p+'%';$('pp').textContent=p+'%';$('pt').textContent=p<100?'Uploaden':'Installeren'};
+ x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=Math.round(e.loaded/e.total*100);$('pb').style.width=p+'%';$('pp').textContent=p+'%';$('pt').textContent=p<100?t('up'):t('inst')};
  let sent=false,rs=false;stopRs=false;const go2=()=>{if(!rs){rs=true;restart()}};
  /* start waiting as soon as the file is in: the node often restarts before it answers, and then the answer never comes */
  x.upload.onload=()=>{sent=true;go2()};
- x.onload=()=>{if(x.status===200)go2();else{stopRs=true;fail(x.status===403?'De node is vergrendeld. Ontgrendel eerst de instellingen in de chat (opdracht unlock <wachtwoord>) en probeer het opnieuw.':'De node weigerde het bestand ('+(x.responseText||x.status)+').')}};
- x.onerror=()=>{if(sent)go2();else fail('Geen verbinding met de node.')};
+ x.onload=()=>{if(x.status===200)go2();else{stopRs=true;fail(x.status===403?t('locked'):t('refused',x.responseText||x.status))}};
+ x.onerror=()=>{if(sent)go2();else fail(t('noconn'))};
  x.send(fd);
 }
 function fail(t){busy=false;show(1);$('go').hidden=false;err(t)}
 /* the node restarts by itself after the upload: wait until it is gone and back again */
 let stopRs=false;
 async function restart(){
- $('pb').style.width='100%';$('pp').textContent='100%';$('pt').textContent='De node start opnieuw op';
+ $('pb').style.width='100%';$('pp').textContent='100%';$('pt').textContent=t('rst');
  const t0=Date.now();let down=false;
  for(;;){
   await sleep(1000);
@@ -129,11 +185,11 @@ async function restart(){
   try{const c=new AbortController();const to=setTimeout(()=>c.abort(),1500);const r=await fetch('/ping?'+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(to);ok=r.ok}catch(e){}
   if(!ok)down=true;
   if(ok&&(down||Date.now()-t0>15000))break;
-  if(Date.now()-t0>120000){fail('De node reageert niet meer. Wacht even en open de pagina opnieuw.');return}
+  if(Date.now()-t0>120000){fail(t('gone'));return}
  }
  busy=false;show(3);ver();
- $('dm').textContent='De node draait weer. Herlaad de chat om de nieuwe versie te gebruiken.';
- const b=$('rl');b.hidden=false;b.className='btn';b.textContent='Chat herladen';
+ $('dm').textContent=t('back2');
+ const b=$('rl');b.hidden=false;b.className='btn';b.textContent=t('reload');
  b.onclick=()=>location.replace('/?v='+Date.now());
 }
 $('go').onclick=up;

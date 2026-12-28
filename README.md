@@ -4,6 +4,10 @@
 
 Chat via LoRa-mesh, vanuit je browser. MC7580 is firmware voor de **Heltec V3** die van het apparaatje een kleine chat-server maakt: je verbindt met je eigen wifi, opent een webpagina op je telefoon of computer en praat mee met **MeshCore**-groepen, of stuurt een **privébericht** naar iemand anders in de mesh. Er is geen app, account of internet voor nodig.
 
+> **Over dit project.** MC7580 is een eigen project, gemaakt voor mezelf op een **Heltec V3**: iets wat ik zelf graag wilde hebben. Ik deel de code omdat anderen er misschien ook plezier van hebben, of het kunnen gebruiken als idee of als beginpunt voor iets mooiers. Het is geen product en er is geen garantie of ondersteuning.
+>
+> **Getest is alleen de Heltec V3.** Omdat er naar gevraagd is, staat er ook een bouw voor de **Heltec V4** (met OLED) bij. Die is gemaakt met de pinnen en radio-aansturing uit MeshCore, maar **nog niet getest op een echte V4**. Gebruik hem op eigen risico, en laat gerust weten wat wel of niet werkt.
+
 <p align="center">
 <img src="docs/groep.png" width="23%" alt="Een groepsgesprek">
 <img src="docs/groepenlijst.png" width="23%" alt="De lijst met groepen">
@@ -14,12 +18,12 @@ Chat via LoRa-mesh, vanuit je browser. MC7580 is firmware voor de **Heltec V3** 
 <sub>De voorbeeldschermen zijn anoniem: de namen en berichten zijn verzonnen.</sub>
 
 ## Wat heb je nodig
-- Een **Heltec V3** met antenne (alleen dit apparaat wordt ondersteund)
+- Een **Heltec V3** met antenne (getest), of een **Heltec V4 met OLED** (niet getest, zie hierboven)
 - Een wifi-netwerk thuis
 - Een telefoon of computer met een browser
 
 ## Snel starten
-1. **Flash de firmware.** Download `mc7580-merged.bin` bij [Releases](../../releases) en zet die op je Heltec V3 (stap voor stap in [TECHNISCH.md](TECHNISCH.md#flashen-en-updaten)).
+1. **Flash de firmware.** Download bij [Releases](../../releases) `mc7580-v3-merged.bin` voor de Heltec V3, of `mc7580-v4-merged.bin` voor de Heltec V4 (niet getest), en zet die op je apparaat (stap voor stap in [TECHNISCH.md](TECHNISCH.md#flashen-en-updaten)). Neem altijd het bestand dat bij jouw bord hoort: de bestanden voor V3 en V4 zijn niet uitwisselbaar.
 2. **Verbind met wifi.** Kies op je telefoon het netwerk `MC7580-Setup`, open <http://192.168.4.1> en kies je eigen wifi.
    Valt je wifi later weg (router of stroom uit) en staat inloggen met wachtwoord aan, dan zet de node na ongeveer een minuut een open noodnetwerk `MC7580` aan, bereikbaar op <http://192.168.4.1>. Elke 2 minuten zoekt hij je wifi (nooit zolang er een telefoon op het noodnetwerk zit) en schakelt terug zodra hij die ziet. Zonder wachtwoord komt er geen noodnetwerk.
 3. **Chat.** Open daarna <http://mc7580.local> in je browser. Kies een naam bij de instellingen en je kunt meepraten. Twee nodes op één netwerk? Geef ze elk een eigen hostnaam (Instellingen → Wifi, met Expert aan): bij `dwst` is het adres <http://dwst.local>. Leeg laten betekent `mc7580`.
@@ -63,10 +67,12 @@ Zet bij Instellingen, in de groep **Expert**, **Repeaterbeheer** aan (dat kan oo
 - Bij de instellingen vind je je naam, de radio, wifi en een back-up van je sleutel. De lijst met adverts die je gehoord hebt (*Adverts bekijken*) staat onder je gesprekken.
 - Op het kleine schermpje van de Heltec zie je de eerste 30 seconden het wifi-netwerk en het adres.
 - **Drukte-streep:** onder de statusregel bovenin zie je een dunne streep die laat zien hoe druk het in de lucht is. De node telt de zendtijd van alle pakketten die hij de laatste minuut hoorde, van alle groepen. De kleur gaat van groen (onder 5%) via geel (5 tot 10%) en oranje (10 tot 15%) naar rood (boven 15%). Het is een schatting van wat jouw node ontvangt, dus geen meting van het hele netwerk. Op een computer zie je het percentage als je de muis boven de streep houdt.
+- **Taal:** de pagina is er in het Nederlands, Engels en Duits (Instellingen → Weergave → *Taal*). Op *Automatisch* volgt hij de taal van je telefoon. De keuze geldt per telefoon of computer. Het log en sommige meldingen van de node zelf blijven Nederlands.
+- **Klok:** de node haalt de tijd via internet (NTP). Werkt dat niet, dan zie je bovenin een rood kruisje ✗ in plaats van het groene vinkje. De pagina zet dan de klok van de node op de tijd van je telefoon, en in het log (filter op *NTP*) staat waarom NTP niet werkt: geen wifi, geen DNS of een NTP-server die niet antwoordt.
 - **Meldingen:** ga naar Instellingen → Meldingen.
   - **Browsermeldingen:** zet de schakelaar aan en je hoort een toon en ziet het aantal nieuwe berichten in de titel van het tabblad. Dit werkt alleen zolang de pagina open staat. Op een iPhone of iPad pauzeert iOS de pagina zodra je naar een andere app gaat of het scherm vergrendelt.
   - **Push naar je telefoon (optioneel):** wil je ook een melding als de pagina dicht is, dan kan dat via de gratis app **ntfy** van een derde partij. Installeer de app, vul bij *Push naar je telefoon* een server (bijvoorbeeld ntfy.sh) en een topic in, en de node stuurt de melding daarheen. Zonder die gegevens doet de node niets met internet.
-    - **Per groep of gesprek:** bij een groep krijg je alleen een push als iemand jou met @naam noemt (schakelaar *Push bij @naam* in het uitklapmenu van de groep, standaard aan). Een privégesprek stuurt bij elk bericht een push als je dat daar aanzet (standaard uit).
+    - **Per groep of gesprek:** bij een groep krijg je alleen een push als iemand jou met @naam noemt (schakelaar *Push bij @naam* in het uitklapmenu van de groep, standaard aan). Een privégesprek stuurt bij elk bericht een push, tenzij je dat daar uitzet (standaard aan zodra push aan staat).
     - **Privacy:** de melding bevat nooit de tekst of de afzender, alleen "Je bent genoemd in #groep" of "Nieuw privébericht". De verbinding is versleuteld, maar het certificaat van de server wordt niet gecontroleerd.
 - **Instellingen opgeruimd:** de groepen in Instellingen (Radio, Berichten, Meldingen, Weergave, Wifi, Beveiliging en Expert) staan dicht. Tik op een groep om hem open te klappen; er is steeds maar één groep open.
 - **Opslaan en herstarten:** wat je in de instellingen aanpast (schuiven en velden) geldt pas als je op *Opslaan en herstarten* tikt. Verlaat je het menu zonder op te slaan, dan springt alles terug. Alleen wat er *Werkt direct* bij heeft (meldingen in deze browser, Expert, Repeaterbeheer en de drie beveiligingsschuiven) werkt direct. De donkere modus wisselt meteen op het scherm en wordt bewaard bij opslaan.
@@ -104,5 +110,6 @@ Wil je de code lezen of aanpassen? In [CODE.md](CODE.md) staat wat elk onderdeel
 **Testers en meedenkers:**
 - **KH**: testen en het nalezen van de Engelse tekst
 - **MSJL**: de opmerking over de Nederlandse NTP-server
+- **Claude** (Anthropic): de vele uren samen en de geweldige discussies tijdens het bouwen
 
 MC7580 is gebouwd op [MeshCore](https://github.com/meshcore-dev/MeshCore) (MIT, Scott Powell / rippleradios.com) en gebruikt onder meer RadioLib, ESPAsyncWebServer, de Adafruit SSD1306/GFX-bibliotheken, Crypto, RTClib en Orson Peters' ed25519 (zie `lib/ed25519/license.txt`), elk onder hun eigen licentie. Alle code in de webpagina is zelf geschreven. De vormgeving is geïnspireerd door bekende chat-apps, maar er is geen code, lettertype of beeldmateriaal van andere apps gebruikt, en MC7580 heeft er geen verband mee.

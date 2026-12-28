@@ -18,13 +18,15 @@ Dit document hoort bij de [README](README.md). Daar staat wat MC7580 is en hoe j
 - [Diagnose: API-pagina's](#diagnose-api-paginas)
 
 ## Flashen en updaten
-De eerste keer flash je het **volledige** bestand `mc7580-merged.bin` op adres `0x0` van de Heltec V3 (ESP32-S3), via USB. Dat kan met een webflasher die een eigen `.bin` accepteert, of met `esptool`:
+De eerste keer flash je het **volledige** bestand `mc7580-v3-merged.bin` op adres `0x0` van de Heltec V3 (ESP32-S3), via USB. Dat kan met een webflasher die een eigen `.bin` accepteert, of met `esptool`:
 
 ```
-esptool.py --chip esp32s3 write_flash 0x0 mc7580-merged.bin
+esptool.py --chip esp32s3 write_flash 0x0 mc7580-v3-merged.bin
 ```
 
-Daarna kun je updaten zonder kabel: open `http://mc7580.local/update` (of het IP-adres van je node, of Instellingen → Expert → *Update*) en kies `mc7580-upgrade.bin`. De pagina laat zien welke versie er nu op staat, toont de voortgang en controleert het bestand (controlesom); als de node weer bereikbaar is, wordt de knop *Chat herladen* actief. Je instellingen, sleutel en gesprekken blijven dan bewaard. Berichten staan in het werkgeheugen en verdwijnen bij het herstarten.
+**Heltec V4 (niet getest):** neem `mc7580-v4-merged.bin` (eerste keer) en `mc7580-v4-upgrade.bin` (updates). Flash altijd het bestand dat bij je bord hoort; een V3-bestand op een V4 (of andersom) werkt niet goed. Zie [Heltec V4](#heltec-v4-niet-getest).
+
+Daarna kun je updaten zonder kabel: open `http://mc7580.local/update` (of het IP-adres van je node, of Instellingen → Expert → *Update*) en kies `mc7580-v3-upgrade.bin`. De pagina laat zien welke versie er nu op staat, toont de voortgang en controleert het bestand (controlesom); als de node weer bereikbaar is, wordt de knop *Chat herladen* actief. Je instellingen, sleutel en gesprekken blijven dan bewaard. Berichten staan in het werkgeheugen en verdwijnen bij het herstarten.
 
 **Eerste start:** verbind met wifi `MC7580-Setup`, ga naar <http://192.168.4.1> en kies je netwerk. Daarna is de node bereikbaar op <http://mc7580.local>.
 
@@ -34,10 +36,24 @@ Maak vóór een update een back-up van je sleutel (Instellingen → sleutel back
 
 ## Bouwen
 GitHub → Actions → **Build MC7580** → Run workflow. Download daarna het artefact `MC7580-heltec-v3`:
-- `mc7580-merged.bin`: voor de eerste keer flashen (adres `0x0`)
-- `mc7580-upgrade.bin`: voor updates via de webpagina (`/update`)
+- `mc7580-v3-merged.bin`: voor de eerste keer flashen (adres `0x0`)
+- `mc7580-v3-upgrade.bin`: voor updates via de webpagina (`/update`)
 
-Bij een tag zoals `v3.0` maakt de workflow ook een release met beide bestanden. De code is C++ voor PlatformIO (Arduino, ESP32-S3) op basis van MeshCore 1.19. De webpagina zit als één bestand in `app/web_page.h` (gewone HTML, CSS en JavaScript, zonder externe bibliotheken). Bij het bouwen wordt de pagina met gzip ingepakt (ongeveer 3,4 keer kleiner) en zo in de firmware gezet; de browser pakt hem zelf weer uit.
+Dezelfde bouw maakt ook de Heltec V4 (artefact `MC7580-heltec-v4-NIET-GETEST` met `mc7580-v4-merged.bin` en `mc7580-v4-upgrade.bin`). Mislukt die bouw, dan gaan de V3-bouw en de release gewoon door.
+
+Bij een tag zoals `v3.0` maakt de workflow ook een release met alle beschikbare bestanden. De code is C++ voor PlatformIO (Arduino, ESP32-S3) op basis van MeshCore 1.19. De webpagina zit als één bestand in `app/web_page.h` (gewone HTML, CSS en JavaScript, zonder externe bibliotheken). Bij het bouwen wordt de pagina met gzip ingepakt (ongeveer 3,4 keer kleiner) en zo in de firmware gezet; de browser pakt hem zelf weer uit.
+
+## Heltec V4 (niet getest)
+De V4-bouw (`MC7580_V4` in `platformio.ini`) is gemaakt met de pinnen en de aansturing van de zendversterker uit MeshCore (`variants/heltec_v4/`, overgenomen van MeshCore). Hij is **niet getest op een echte Heltec V4**: dat een V4 hem start, de radio werkt en het scherm aangaat is nog niet gezien. Alleen de variant met OLED is voorbereid, de TFT-variant niet.
+
+Wat anders is dan op de V3:
+- **Zendvermogen:** de V4 heeft een extra versterker. De waarde bij *Zendvermogen* is wat de radiochip uitgeeft; de versterker maakt er meer van. De standaard is daarom **10** (ongeveer 22 dBm bij de antenne volgens MeshCore) in plaats van 22 zoals op de V3. Een hogere waarde stuurt de versterker verder aan; let zelf op de toegestane zendvermogens.
+- **Scherm:** de stroom voor het schermpje (Vext) staat op de V4 aan met een hoog signaal, op de V3 met een laag.
+- **Versterker:** de V4.2 en V4.3 hebben een andere versterkerchip. De firmware herkent die zelf bij het opstarten.
+- **Ontvangstversterker:** alleen de V4.3 kan de extra ontvangstversterker (LNA) schakelen. Net als bij MeshCore staat hij **standaard uit**. Aan of uit zet je in de console met `set radio.fem.rxgain on` of `off` (`get radio.fem.rxgain` toont de stand), of met de schakelaar *Ontvangstversterker (V4.3)* bij Instellingen (met Expert aan). De keuze blijft bewaard. Op een V4.2 en op de V3 bestaat die schakelaar niet. Nog niet getest.
+- Onder Instellingen staat bij de versie welk bord het is, en bij de V4 `niet getest op dit bord`.
+
+Werkt er iets niet, meld het dan gerust.
 
 ## Toegang en vergrendelen
 Standaard is er **geen inlog**: iedereen die op jouw wifi zit en het adres kent, kan lezen, schrijven en de instellingen wijzigen. Wil je dat niet, zet dan de vergrendeling aan in de [console](#console), of met de schakelaar *Instellingen vergrendelen* bij Instellingen → Beveiliging (zichtbaar met Expert aan):
@@ -150,7 +166,7 @@ Bij Instellingen staat *Browsermeldingen*. Staat dat aan, dan gebeurt dit zolang
 Een tabblad op de achtergrond vraagt zelf niet om nieuwe berichten. Staat *Browsermeldingen* aan, dan kijkt de pagina daarom elke 5 seconden of er iets bij is gekomen. Dat kost de node bijna niets.
 
 **Push (ntfy), optioneel.** Onder Instellingen → Meldingen vul je zelf een server (bijvoorbeeld `ntfy.sh`) en een topic in. De node stuurt dan zelf een https-verzoek naar die server en de ntfy-app van een derde partij op je telefoon toont de melding, ook als de pagina dicht is. Zonder server en topic doet de node niets met internet. Er zijn geen standaardwaarden.
-- **Groep:** alleen een push als iemand jou met @naam noemt (schakelaar *Push bij @naam* in het uitklapmenu van de groep, standaard aan). **Privégesprek:** een push bij elk bericht als je dat in het uitklapmenu van het gesprek aanzet (standaard uit).
+- **Groep:** alleen een push als iemand jou met @naam noemt (schakelaar *Push bij @naam* in het uitklapmenu van de groep, standaard aan). **Privégesprek:** een push bij elk bericht, tenzij je dat in het uitklapmenu van het gesprek uitzet (standaard aan zodra push aan staat).
 - De melding bevat nooit de berichttekst of de afzender, alleen "Je bent genoemd in #groep" of "Nieuw privébericht".
 - De verbinding is versleuteld, maar het certificaat van de server wordt niet gecontroleerd; de node kan dus niet zien of hij met de echte server praat.
 - Het topic werkt als wachtwoord: wie het kent, kan meelezen en nepmeldingen sturen. Kies een topic dat niemand kan raden.
