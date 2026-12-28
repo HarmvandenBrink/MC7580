@@ -69,7 +69,7 @@ Under Settings (*Instellingen*), in the **Expert** group, turn on **Repeaterbehe
 ### Good to know
 - Your phone keeps the latest messages, even if you switch the node off.
 - In the settings you find your name, the radio, wifi and a backup of your key. The list of adverts you have heard (*Adverts bekijken*) is under your conversations.
-- On the Heltec's small screen you see the wifi network and the address for the first 30 seconds.
+- On the Heltec's small screen you see the wifi network and the address for the first 30 seconds. Choose another time, or always on, under Settings → Display → *Node screen*; the PRG button wakes it.
 - **Busy bar:** below the status line at the top there is a thin bar that shows how busy the air is. The node adds up the airtime of all packets it heard in the last minute, from all groups. The colour goes from green (under 5%) through yellow (5 to 10%) and orange (10 to 15%) to red (over 15%). It is an estimate of what your node receives, not a measurement of the whole network. On a computer you see the percentage when you hover over the bar.
 - **Language:** the page is available in Dutch, English and German (Settings → Display → *Language*). On *Automatic* it follows the language of your phone. The choice applies per phone or computer. The log and some messages from the node itself stay in Dutch.
 - **Clock:** the node gets the time from the internet (NTP). If that does not work, you see a red cross ✗ at the top instead of the green tick. The page then sets the node's clock to your phone's time, and the log (filter on *NTP*) says why NTP fails: no wifi, no DNS, or an NTP server that does not answer.

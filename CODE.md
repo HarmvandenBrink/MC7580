@@ -222,7 +222,7 @@ De node doet voor de pagina wat de officiële MeshCore-app voor een repeater doe
 - `fbTick()` / `fbStart()` / `fbStop()`: noodnetwerk `MC7580` (open, alleen met inlogwachtwoord). Na 60 s zonder wifi: modus AP+STA, automatisch opnieuw verbinden uit. Elke 120 s een asynchrone scan, alleen als er geen telefoon op het noodnetwerk zit; wordt de opgeslagen wifi gezien dan `WiFi.begin()`, en bij verbinding gaat het noodnetwerk uit (NTP en mDNS opnieuw). Zonder inlogwachtwoord stopt het noodnetwerk. `ap_mode` (setupnetwerk) blijft apart; het "ap"-veld in `/api/state` blijft daaraan gekoppeld.
 - `WiFi.setSleep(false)`: geen wifi-slaapstand, zodat de pagina direct antwoordt.
 - De klok komt van NTP (`ntppool1.time.nl`, enz.; `ntpStart()`). `ntp_ok` wordt alleen gezet als een NTP-server echt antwoordt (terugroepfunctie van SNTP, `ntp_got`), niet omdat de systeemklok gevuld is: die krijgt bij het opstarten al een begindatum. Lukt het niet, dan volgt elke 5 minuten een nieuwe poging en zet `ntpWhy()` de reden in het log. Tot die tijd zet de pagina de klok op de tijd van de telefoon: via `/api/time` (`pending_set_time`) en bij het versturen (`pending_browser_time`).
-- OLED (128×64): toont de eerste 30 seconden de naam, het wifi-netwerk en het IP-adres. De PRG-knop wekt hem weer. Alleen opnieuw tekenen als er iets verandert (`oled_key`), om flikkeren en I²C-verkeer te sparen.
+- OLED (128×64): toont de naam, het wifi-netwerk en het IP-adres, zo lang als `oled_secs` (`set screen`, standaard 30 seconden, 0 = altijd aan). De PRG-knop wekt hem weer. Alleen opnieuw tekenen als er iets verandert (`oled_key`), om flikkeren en I²C-verkeer te sparen.
 
 ### Beveiliging van de webkant
 - **`host_name` / `hostNorm()` / `hostLoad()` / `hostSave()`**: de hostnaam van de node op het netwerk (`<naam>.local`). Staat in een eigen bestand `/hostname` (leeg of weg = `mc7580`), zodat de opgeslagen instellingen niet veranderen. `hostNorm` laat alleen `a-z`, `0-9` en `-` over. Gebruikt door `WiFi.setHostname`, `MDNS.begin` en het OLED-scherm; de pagina zet hem met de rest van de instellingen en hij werkt na het herstarten. Een naam zonder punt of met `.local` slaagt in `crossSite()`.
@@ -277,6 +277,7 @@ Radio → `logRxRaw` (signaal) → `logRx` (RX-log, kijklijsten) → de mesh ont
 | Inlogwachtwoord (alleen een hash; het bestand bestaat = inloggen aan) en de sleutels van ingelogde telefoons (4 × 16 bytes) | Node, flash | `/loginpw`, `/sess` | ja |
 | Auto-herhalen aan/uit | Node, flash | `/retry` | ja |
 | Pad-hashgrootte (1 tot 3) | Node, flash | `/pathhash` (2 bytes) | ja |
+| Hoe lang het scherm aan blijft (seconden, 0 = altijd) | Node, flash | `/screen` (3 bytes) | ja |
 | Radio-extra's (zendvermogen, CAD, `crosssite`, versterking: `radio.rxgain`, V4: `radio.fem.rxgain`) | Node, flash | `/radiox` (5 bytes) | ja |
 | Favorieten (groepen) en je eigen lijst met regio's | Node, flash | `/favs.json` | ja |
 | Regio per groep (`gs_name`/`gs_scope`, max `GS_MAX` = 16) | Node, flash | `/gscope` | ja |

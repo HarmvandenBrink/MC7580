@@ -65,7 +65,7 @@ Zet bij Instellingen, in de groep **Expert**, **Repeaterbeheer** aan (dat kan oo
 ### Handig om te weten
 - Je telefoon bewaart de laatste berichten, ook als je de node uitzet.
 - Bij de instellingen vind je je naam, de radio, wifi en een back-up van je sleutel. De lijst met adverts die je gehoord hebt (*Adverts bekijken*) staat onder je gesprekken.
-- Op het kleine schermpje van de Heltec zie je de eerste 30 seconden het wifi-netwerk en het adres.
+- Op het kleine schermpje van de Heltec zie je de eerste 30 seconden het wifi-netwerk en het adres. Een andere tijd, of altijd aan, kies je bij Instellingen → Weergave → *Scherm van de node*; de PRG-knop wekt het.
 - **Drukte-streep:** onder de statusregel bovenin zie je een dunne streep die laat zien hoe druk het in de lucht is. De node telt de zendtijd van alle pakketten die hij de laatste minuut hoorde, van alle groepen. De kleur gaat van groen (onder 5%) via geel (5 tot 10%) en oranje (10 tot 15%) naar rood (boven 15%). Het is een schatting van wat jouw node ontvangt, dus geen meting van het hele netwerk. Op een computer zie je het percentage als je de muis boven de streep houdt.
 - **Taal:** de pagina is er in het Nederlands, Engels en Duits (Instellingen → Weergave → *Taal*). Op *Automatisch* volgt hij de taal van je telefoon. De keuze geldt per telefoon of computer. Het log en sommige meldingen van de node zelf blijven Nederlands.
 - **Klok:** de node haalt de tijd via internet (NTP). Werkt dat niet, dan zie je bovenin een rood kruisje ✗ in plaats van het groene vinkje. De pagina zet dan de klok van de node op de tijd van je telefoon, en in het log (filter op *NTP*) staat waarom NTP niet werkt: geen wifi, geen DNS of een NTP-server die niet antwoordt.

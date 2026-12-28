@@ -23,6 +23,9 @@
 #include <helpers/IdentityStore.h>
 #include <helpers/TransportKeyStore.h>
 #include <target.h>
+#ifdef HELTEC_LORA_V4
+#include <TxPower.h>          // antenna power <-> chip setting, from variants/heltec_v4
+#endif
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #define SSD1306_NO_SPLASH
@@ -36,7 +39,19 @@
 /* ---- radio extras set from the console: TX power and channel activity detection (CAD, listen before talk) ---- */
 #define RADIOX_FILE "/radiox"
 static volatile bool cad_on = false;                 // read by the mesh (getCADEnabled)
+#ifdef HELTEC_LORA_V4
+// V4: tx_dbm is the power at the antenna; the amplifier behind the radio chip is counted in (see TxPower.h)
+static int8_t tx_dbm = V4_ANT_DEFAULT;
+static bool txKct() { return board.loRaFEMControl.getFEMType() == KCT8103L_PA; }   // V4.3; known after board.begin()
+static int txMin() { return v4AntMin(txKct()); }
+static int txMax() { return V4_ANT_MAX; }
+static int8_t txChip(int dbm) { return v4ChipPower(dbm, txKct()); }
+#else
 static int8_t tx_dbm = LORA_TX_POWER;
+static int txMin() { return -9; }
+static int txMax() { return 22; }
+static int8_t txChip(int dbm) { return (int8_t)dbm; }
+#endif
 static volatile bool cross_read = false;             // console: set crosssite on = reading messages also needs the cross-site check (see denyRead)
 static volatile int pending_tx = -100;               // applied by loop(), the radio is only touched from there
 static bool rx_boost = true;                         // SX126x boosted receive gain (MeshCore: radio.rxgain), on by default like the build setting
@@ -50,7 +65,7 @@ static void loadRadioX() {
   if (!f) return;
   int8_t t = 0; uint8_t c = 0;
   if (f.read((uint8_t*)&t, 1) == 1 && f.read(&c, 1) == 1) {
-    if (t >= -9 && t <= 22) tx_dbm = t;
+    if (t >= txMin() && t <= txMax()) tx_dbm = t;
     cad_on = c ? true : false;
     uint8_t g = 0;
     if (f.read(&g, 1) == 1) cross_read = g ? true : false;   // older files have no third byte: off
@@ -2398,7 +2413,7 @@ static void startWifi() {
   }
 }
 
-// ---- OLED (128x64, I2C): shows the wifi name and ip address for the first 30 s after start ----
+// ---- OLED (128x64, I2C): shows the wifi name and ip address after start, for as long as set (oled_secs) ----
 #define OLED_ADDR   0x3C
 #define OLED_RESET  21
 #ifdef HELTEC_LORA_V4
@@ -2407,12 +2422,30 @@ static void startWifi() {
   #define HW_TESTED true
 #endif
 #define OLED_VEXT   36          // the pin that powers the display (and other extras)
-#ifdef HELTEC_LORA_V4
-  #define OLED_VEXT_ON  HIGH    // Heltec V4: HIGH = on
-#else
-  #define OLED_VEXT_ON  LOW     // Heltec V3: LOW = on
-#endif
-#define OLED_SECS   30
+#define OLED_VEXT_ON  LOW       // LOW = on, on the V3 and on the V4
+// how long the display stays on, in seconds (0 = always). A file of its own: a fixed marker and the value, low byte first
+#define OLED_FILE   "/screen"
+static const uint16_t OLED_CHOICES[] = {10, 30, 60, 300, 0};
+static volatile uint16_t oled_secs = 30;
+static bool oledSecsOk(long v) {
+  for (uint16_t c : OLED_CHOICES) if (v == (long)c) return true;
+  return false;
+}
+static void oledSave() {
+  File f = SPIFFS.open(OLED_FILE, "w");
+  if (!f) return;
+  uint8_t b[3] = {0x53, (uint8_t)(oled_secs & 0xFF), (uint8_t)(oled_secs >> 8)};
+  f.write(b, sizeof(b));
+  f.close();
+}
+static void oledLoad() {
+  File f = SPIFFS.open(OLED_FILE, "r");
+  if (!f) return;
+  uint8_t b[3];
+  if (f.read(b, sizeof(b)) == sizeof(b) && b[0] == 0x53 && oledSecsOk(b[1] | (b[2] << 8))) oled_secs = b[1] | (b[2] << 8);
+  f.close();
+}
+static String oledSecsText() { return oled_secs ? String((unsigned)oled_secs) + " seconden" : String("altijd aan"); }
 static Adafruit_SSD1306 oled(128, 64, &Wire, OLED_RESET);
 static bool oled_on = false;
 static bool oled_ready = false;           // wifi start-up has finished
@@ -2433,7 +2466,9 @@ static void oledOn() {
 static void oledOff() {
   if (!oled_on) return;
   oled.ssd1306_command(SSD1306_DISPLAYOFF);
+#ifndef HELTEC_LORA_V4          // the V4 only puts the display to sleep and leaves this power on, as MeshCore does
   digitalWrite(OLED_VEXT, !OLED_VEXT_ON);
+#endif
   oled_on = false;
 }
 
@@ -2468,8 +2503,10 @@ static void oledDraw() {
 
 static void oledInit() {
   oledOn();
-  oled_until = millis() + OLED_SECS * 1000UL;
+  oled_until = millis() + oled_secs * 1000UL;
   pinMode(0, INPUT_PULLUP);   // PRG button wakes the display again
+  Wire.beginTransmission(OLED_ADDR);
+  DLOG.printf("[mc7580] scherm: %s, tijd: %s\n", Wire.endTransmission() == 0 ? "gevonden" : "geen antwoord", oledSecsText().c_str());
   if (oled_on) {
     oled.clearDisplay();
     oled.setTextColor(SSD1306_WHITE);
@@ -2485,11 +2522,11 @@ static void oledTick() {
   last = millis();
   if (oled_wake || digitalRead(0) == LOW) {
     oled_wake = false;
-    oled_until = millis() + OLED_SECS * 1000UL;
+    oled_until = millis() + oled_secs * 1000UL;
     oledOn();
   }
   if (!oled_on) return;
-  if ((int32_t)(millis() - oled_until) > 0) { oledOff(); return; }
+  if (oled_secs && (int32_t)(millis() - oled_until) > 0) { oledOff(); return; }
   oledDraw();
 }
 
@@ -2883,7 +2920,11 @@ static String runCmd(String c) {
       "get cad       CAD aan of uit?\n"
       "set cad on|off\n"
       "get tx        zendvermogen (dBm)\n"
+#ifdef HELTEC_LORA_V4
+      "set tx N      vermogen aan de antenne, t/m 28 dBm\n"
+#else
       "set tx N      -9 tot 22 dBm\n"
+#endif
       "get crosssite stand tonen\n"
       "set crosssite on|off\n"
       "status        overzicht van de node\n"
@@ -2895,7 +2936,9 @@ static String runCmd(String c) {
       "msgs          aantal berichten\n"
       "uptime        looptijd\n"
       "version       versie en bouwtijd\n"
-      "display       scherm 30 s aan\n"
+      "display       scherm aanzetten\n"
+      "get screen    hoe lang het scherm aan blijft\n"
+      "set screen N  10, 30, 60 of 300 seconden, 0 = altijd aan\n"
       "reboot        herstarten\n"
       "clear         scherm leegmaken\n"
       "rpt           repeater testen\n"
@@ -2920,14 +2963,19 @@ static String runCmd(String c) {
     String k = c.length() > 4 ? c.substring(4) : String("");
     k.trim();
     if (k == "cad") { snprintf(b, sizeof(b), "cad %s\n", cad_on ? "on" : "off"); o = b; }
+#ifdef HELTEC_LORA_V4
+    else if (k == "tx") { snprintf(b, sizeof(b), "tx %d dbm aan de antenne (radiochip %d)\n", (int)tx_dbm, (int)txChip(tx_dbm)); o = b; }
+#else
     else if (k == "tx") { snprintf(b, sizeof(b), "tx %d dbm\n", (int)tx_dbm); o = b; }
+#endif
     else if (k == "crosssite") { snprintf(b, sizeof(b), "crosssite %s\n", cross_read ? "on" : "off"); o = b; }
+    else if (k == "screen") o = "screen " + oledSecsText() + "\n";
     else if (k == "radio.rxgain") { snprintf(b, sizeof(b), "radio.rxgain %s\n", rx_boost ? "on" : "off"); o = b; }
 #ifdef HELTEC_LORA_V4
     else if (k == "radio.fem.rxgain") { o = board.femLnaControllable() ? (String("radio.fem.rxgain ") + (fem_rx ? "on" : "off") + "\n") : String("radio.fem.rxgain: deze V4 heeft geen schakelbare ontvangstversterker\n"); }
-    else o = "get cad | get tx | get crosssite | get radio.rxgain | get radio.fem.rxgain\n";
+    else o = "get cad | get tx | get screen | get crosssite | get radio.rxgain | get radio.fem.rxgain\n";
 #else
-    else o = "get cad | get tx | get crosssite | get radio.rxgain\n";
+    else o = "get cad | get tx | get screen | get crosssite | get radio.rxgain\n";
 #endif
   } else if (c.startsWith("set ") && isLocked()) {
     o = "vergrendeld: typ eerst unlock <wachtwoord>\n";
@@ -2948,11 +2996,21 @@ static String runCmd(String c) {
       saveRadioX();
       snprintf(b, sizeof(b), "crosssite %s (bewaard)\n", cross_read ? "on" : "off");
       o = b;
+    } else if (key == "screen" && val.length()) {
+      char* endp = NULL;
+      long v = strtol(val.c_str(), &endp, 10);
+      if (endp == val.c_str() || *endp || !oledSecsOk(v)) o = "screen moet 10, 30, 60, 300 of 0 (altijd aan) zijn\n";
+      else {
+        oled_secs = (uint16_t)v;
+        oledSave();
+        oled_wake = true;   // loop() turns the display on and starts counting
+        o = "screen " + oledSecsText() + " (bewaard)\n";
+      }
     } else if (key == "tx" && val.length()) {
       char* endp = NULL;
       long v = strtol(val.c_str(), &endp, 10);
       if (endp == val.c_str() || *endp) o = "tx moet een heel getal zijn, bijvoorbeeld set tx 14\n";
-      else if (v < -9 || v > 22) o = "tx moet tussen -9 en 22 dbm liggen\n";
+      else if (v < txMin() || v > txMax()) { snprintf(b, sizeof(b), "tx moet tussen %d en %d dbm liggen\n", txMin(), txMax()); o = b; }
       else {
         tx_dbm = (int8_t)v;
         pending_tx = (int)v;
@@ -2976,16 +3034,16 @@ static String runCmd(String c) {
         snprintf(b, sizeof(b), "radio.fem.rxgain %s (bewaard)\n", fem_rx ? "on" : "off");
         o = b;
       }
-    } else o = "set cad on|off | set tx -9..22 | set crosssite on|off | set radio.rxgain on|off | set radio.fem.rxgain on|off\n";
+    } else o = "set cad on|off | set tx <dbm> (t/m 28, aan de antenne) | set screen 10|30|60|300|0 | set crosssite on|off | set radio.rxgain on|off | set radio.fem.rxgain on|off\n";
 #else
-    } else o = "set cad on|off | set tx -9..22 | set crosssite on|off | set radio.rxgain on|off\n";
+    } else o = "set cad on|off | set tx -9..22 | set screen 10|30|60|300|0 | set crosssite on|off | set radio.rxgain on|off\n";
 #endif
   } else if (c == "version") {
     snprintf(b, sizeof(b), "%s commit %s, gebouwd %lu (unix)\n", FIRMWARE_VER_TEXT, GIT_COMMIT, (unsigned long)BUILD_EPOCH);
     o = b;
   } else if (c == "display") {
     oled_wake = true;
-    o = "scherm gaat aan voor 30 seconden\n";
+    o = "scherm gaat aan (" + oledSecsText() + ")\n";
   } else if (c == "uptime") {
     unsigned u = millis() / 1000;
     snprintf(b, sizeof(b), "%ud %02uh %02um %02us\n", u / 86400, (u / 3600) % 24, (u / 60) % 60, u % 60);
@@ -3393,8 +3451,10 @@ static void setupWeb() {
     if (lora_rx_ms) j += "\"lr\":" + String((int)lora_rssi) + ",\"ls\":" + String(lora_snr, 1) + ",\"la\":" + String((unsigned)((millis() - lora_rx_ms) / 1000)) + ",";
     j += "\"id\":\"" + String(id) + "\",\"ip\":\"" + ip + "\",";
     j += "\"ph\":" + String(path_hash_bytes) + ",";
+    j += "\"os\":" + String((unsigned)oled_secs) + ",";   // display: seconds, 0 = always on
     j += "\"tx\":" + String((int)tx_dbm) + ",\"cad\":" + String(cad_on ? "true" : "false") + ",\"xs\":" + String(cross_read ? "true" : "false") + ",\"lo\":" + String(lock_on ? "true" : "false") + ",\"li\":" + String(login_on ? "true" : "false") + ",";
 #ifdef HELTEC_LORA_V4
+    j += "\"txr\":[" + String(txMin()) + "," + String(txMax()) + "],";   // the range of tx on this board, at the antenna; without it the page uses -9..22
     if (board.femLnaControllable()) j += "\"fe\":" + String(fem_rx ? "true" : "false") + ",";   // only present when the board can switch its receive amplifier
 #endif
     j += "\"ar\":" + String(retry_prefs.on ? "true" : "false") + ",\"lk\":" + String(isLocked() ? "true" : "false") + ",";
@@ -4389,6 +4449,7 @@ void setup() {
   loadConvs();
   loadRetryPrefs();
   loadPathHash();
+  oledLoad();
   loadStore();
   gsLoad();
   loadKeys();
@@ -4405,7 +4466,7 @@ void setup() {
 
   radio_driver.setParams(prefs.freq, prefs.bw, prefs.sf, prefs.cr);
   loadRadioX();
-  radio_driver.setTxPower(tx_dbm);
+  radio_driver.setTxPower(txChip(tx_dbm));
   if (!rx_boost) radio_driver.setRxBoostedGainMode(false);   // the build default is on
 #ifdef HELTEC_LORA_V4
   if (fem_rx && board.femLnaControllable()) board.setLoRaFemLnaEnabled(true);
@@ -4419,6 +4480,7 @@ void setup() {
   startWifi();
   if (ap_mode && prefs.ssid[0] && login_on) { ap_mode = false; fbStart(); }   // wifi was not found at start: emergency network instead of the setup network
   oled_ready = true;
+  oled_until = millis() + oled_secs * 1000UL;   // count from here: a slow wifi start must not use up the time the address is shown
   oledDraw();
   setupWeb();
   DLOG.printf("%s ready, channel %s scope %s\n", FIRMWARE_VER_TEXT, prefs.channel, groupScope(prefs.channel).length() ? groupScope(prefs.channel).c_str() : "(none)");
@@ -4577,7 +4639,7 @@ void loop() {
   retryTick();
 
   if (pending_tx != -100) {
-    radio_driver.setTxPower((int8_t)pending_tx);
+    radio_driver.setTxPower(txChip(pending_tx));
     pending_tx = -100;
   }
   if (pending_boost >= 0) {

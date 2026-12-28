@@ -224,7 +224,7 @@ For the page, the node does what the official MeshCore app does for a repeater. 
 - `fbTick()` / `fbStart()` / `fbStop()`: emergency network `MC7580` (open, only with a login password). After 60 s without wifi: AP+STA mode, automatic reconnect off. Every 120 s an asynchronous scan, only if no phone is on the emergency network; if the stored wifi is seen, `WiFi.begin()`, and once connected the emergency network goes off (NTP and mDNS again). Without a login password the emergency network stops. `ap_mode` (setup network) stays separate; the "ap" field in `/api/state` stays tied to that.
 - `WiFi.setSleep(false)`: no wifi sleep mode, so the page answers immediately.
 - The clock comes from NTP (`ntppool1.time.nl`, etc.; `ntpStart()`). `ntp_ok` is only set when an NTP server really answers (the SNTP callback, `ntp_got`), not because the system clock is filled in: that already gets a start date at boot. If it fails, there is a new attempt every 5 minutes and `ntpWhy()` writes the reason to the log. Until then the page sets the clock to the phone's time: through `/api/time` (`pending_set_time`) and when sending (`pending_browser_time`).
-- OLED (128×64): shows the name, the wifi network and the IP address for the first 30 seconds. The PRG button wakes it again. Only redraw when something changes (`oled_key`), to spare flicker and I²C traffic.
+- OLED (128×64): shows the name, the wifi network and the IP address for the time in `oled_secs` (`set screen`, 30 seconds by default, 0 = always on). The PRG button wakes it again. Only redraw when something changes (`oled_key`), to spare flicker and I²C traffic.
 
 ### Security of the web side
 - **`host_name` / `hostNorm()` / `hostLoad()` / `hostSave()`**: the name of the node on the network (`<name>.local`). It lives in its own file `/hostname` (empty or missing = `mc7580`), so the stored settings do not change. `hostNorm` keeps only `a-z`, `0-9` and `-`. Used by `WiFi.setHostname`, `MDNS.begin` and the OLED screen; the page sends it with the other settings and it takes effect after the restart. A name without a dot or ending in `.local` passes `crossSite()`.
@@ -279,6 +279,7 @@ Radio → `logRxRaw` (signal) → `logRx` (RX log, watch lists) → the mesh dec
 | Login password (only a hash; the file exists = login on) and the keys of logged-in phones (4 × 16 bytes) | Node, flash | `/loginpw`, `/sess` | yes |
 | Auto-retry on/off | Node, flash | `/retry` | yes |
 | Path hash size (1 to 3) | Node, flash | `/pathhash` (2 bytes) | yes |
+| Time the display stays on (seconds, 0 = always) | Node, flash | `/screen` (3 bytes) | yes |
 | Radio extras (transmit power, CAD, `crosssite`, receive gain: `radio.rxgain`, V4: `radio.fem.rxgain`) | Node, flash | `/radiox` (5 bytes) | yes |
 | Favourites (groups) and your own list of regions | Node, flash | `/favs.json` | yes |
 | Region per group (`gs_name`/`gs_scope`, max `GS_MAX` = 16) | Node, flash | `/gscope` | yes |
