@@ -2407,11 +2407,7 @@ static void startWifi() {
   #define HW_TESTED true
 #endif
 #define OLED_VEXT   36          // the pin that powers the display (and other extras)
-#ifdef HELTEC_LORA_V4
-  #define OLED_VEXT_ON  HIGH    // Heltec V4: HIGH = on
-#else
-  #define OLED_VEXT_ON  LOW     // Heltec V3: LOW = on
-#endif
+#define OLED_VEXT_ON  LOW       // LOW = on, on the V3 and on the V4
 #define OLED_SECS   30
 static Adafruit_SSD1306 oled(128, 64, &Wire, OLED_RESET);
 static bool oled_on = false;
@@ -2433,7 +2429,9 @@ static void oledOn() {
 static void oledOff() {
   if (!oled_on) return;
   oled.ssd1306_command(SSD1306_DISPLAYOFF);
+#ifndef HELTEC_LORA_V4          // the V4 only puts the display to sleep and leaves this power on, as MeshCore does
   digitalWrite(OLED_VEXT, !OLED_VEXT_ON);
+#endif
   oled_on = false;
 }
 

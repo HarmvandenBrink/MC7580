@@ -50,7 +50,7 @@ The V4 build (`MC7580_V4` in `platformio.ini`) is made with the pins and the pow
 
 What differs from the V3:
 - **Transmit power:** the V4 has an extra amplifier. The value at *Transmit power* is what the radio chip outputs; the amplifier makes more of it. The default is therefore **10** (about 22 dBm at the antenna according to MeshCore) instead of 22 as on the V3. A higher value drives the amplifier harder; mind the transmit powers you are allowed to use.
-- **Screen:** the power for the little screen (Vext) is switched on with a high signal on the V4, and with a low one on the V3.
+- **Screen:** the power for the little screen (Vext) is switched on with a low signal, the same as on the V3. When the time is up the V4 only puts the screen to sleep; the V3 also cuts its power.
 - **Amplifier:** the V4.2 and V4.3 have a different amplifier chip. The firmware recognises it by itself at start-up.
 - **Receive amplifier:** only the V4.3 can switch the extra receive amplifier (LNA). As in MeshCore it is **off by default**. Switch it with `set radio.fem.rxgain on` or `off` in the console (`get radio.fem.rxgain` shows the state), or with the switch *Ontvangstversterker (V4.3)* (receive amplifier) under Settings (with Expert on). The choice is kept. The V4.2 and the V3 do not have that switch. Not tested yet.
 - Under Settings the version line shows which board it is, and on the V4 `niet getest op dit bord` (not tested on this board).

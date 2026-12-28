@@ -48,7 +48,7 @@ De V4-bouw (`MC7580_V4` in `platformio.ini`) is gemaakt met de pinnen en de aans
 
 Wat anders is dan op de V3:
 - **Zendvermogen:** de V4 heeft een extra versterker. De waarde bij *Zendvermogen* is wat de radiochip uitgeeft; de versterker maakt er meer van. De standaard is daarom **10** (ongeveer 22 dBm bij de antenne volgens MeshCore) in plaats van 22 zoals op de V3. Een hogere waarde stuurt de versterker verder aan; let zelf op de toegestane zendvermogens.
-- **Scherm:** de stroom voor het schermpje (Vext) staat op de V4 aan met een hoog signaal, op de V3 met een laag.
+- **Scherm:** de voeding van het schermpje (Vext) gaat aan met een laag signaal, net als op de V3. Na afloop zet de V4 het scherm alleen in slaapstand; de V3 haalt er ook de voeding af.
 - **Versterker:** de V4.2 en V4.3 hebben een andere versterkerchip. De firmware herkent die zelf bij het opstarten.
 - **Ontvangstversterker:** alleen de V4.3 kan de extra ontvangstversterker (LNA) schakelen. Net als bij MeshCore staat hij **standaard uit**. Aan of uit zet je in de console met `set radio.fem.rxgain on` of `off` (`get radio.fem.rxgain` toont de stand), of met de schakelaar *Ontvangstversterker (V4.3)* bij Instellingen (met Expert aan). De keuze blijft bewaard. Op een V4.2 en op de V3 bestaat die schakelaar niet. Nog niet getest.
 - Onder Instellingen staat bij de versie welk bord het is, en bij de V4 `niet getest op dit bord`.
